@@ -1,0 +1,29 @@
+name: Montra Radar reliability checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Syntax checks
+        run: |
+          node --check app.js
+          node --check reliability.js
+          node --check api/montra.js
+          node --check api/stream.js
+          node --check scripts/capture-market-snapshot.mjs
+      - name: Reliability regression tests
+        run: node --test tests/*.test.cjs

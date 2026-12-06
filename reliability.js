@@ -39,7 +39,19 @@
     return ["tokens", "launches", "totalTokens", "total", "holders", "totalHolders", "swaps", "trades", "volume24hUsd", "volume24h"]
       .some(key => source[key] !== undefined && source[key] !== null && source[key] !== "");
   }
-  const api = { retryDelay, tokenRows, isAddress, eventKey, rows, validStats };
+  function readSnapshot(storage, key, prefix = "montra-radar:v1:") {
+    try {
+      const parsed = JSON.parse(storage.getItem(prefix + key) || "null");
+      if (!parsed || typeof parsed.savedAt !== "string" || !Number.isFinite(Date.parse(parsed.savedAt)) || parsed.value == null) return null;
+      return parsed;
+    } catch { return null; }
+  }
+  function writeSnapshot(storage, key, value, prefix = "montra-radar:v1:", now = new Date().toISOString()) {
+    if (value == null) return false;
+    try { storage.setItem(prefix + key, JSON.stringify({ savedAt: now, value })); return true; }
+    catch { return false; }
+  }
+  const api = { retryDelay, tokenRows, isAddress, eventKey, rows, validStats, readSnapshot, writeSnapshot };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.MontraReliability = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);

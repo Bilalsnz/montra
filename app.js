@@ -114,7 +114,7 @@ async function renderArchive(){
     select.innerHTML=snapshots.map((item,i)=>'<option value="'+esc(item.file)+'" '+(i===0?"selected":"")+'>'+esc(item.week)+'</option>').join("");
     select.disabled=false;
     async function show(file){
-      const result=await fetch("/"+file.replace(/^\\//,""),{cache:"no-store"});
+      const result=await fetch("/"+file.replace(/^\//,""),{cache:"no-store"});
       if(!result.ok)throw new Error("Snapshot file unavailable");
       const snapshot=await result.json();
       root.innerHTML=(snapshot.entries||[]).map(row=>'<div class="rank-row"><span class="rank-number">#'+count(row.rank)+'</span><span class="rank-token">'+esc(row.symbol||"—")+'<small>'+esc(row.name||"")+'</small></span><span class="rank-mcap">'+usd(row.marketCapUsd)+'</span><span class="rank-change">'+(row.change24hPct==null?"—":(row.change24hPct>0?"+":"")+Number(row.change24hPct).toFixed(2)+"%")+'</span></div>').join("")

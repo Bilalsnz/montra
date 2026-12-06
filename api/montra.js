@@ -2,7 +2,6 @@ const UPSTREAMS = ["https://api.montraxyz.com", "https://api.montramarkets.xyz"]
 const ALLOWED = [
   /^\/api\/tokens$/,
   /^\/api\/stats$/,
-  /^\/api\/wallets\/0x[a-fA-F0-9]{40}\/(?:holdings|trades|launches)$/
 ];
 const QUERY_KEYS = new Set(["sort", "limit", "page", "search", "stage", "quote"]);
 const SORT_VALUES = new Set(["trending", "volume", "marketCap", "gainers", "newest"]);

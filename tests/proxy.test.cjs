@@ -21,7 +21,10 @@ test("proxy rejects arbitrary paths without contacting upstream", async () => {
   let calls = 0;
   const result = await invoke({ path: "https://attacker.example/" }, async () => { calls++; });
   assert.equal(result.status, 400);
-  assert.equal(calls, 0);\n  const walletPath = await invoke({ path: "/api/wallets/0x000000000000000000000000000000000000dEaD/holdings" }, async () => { calls++; });\n  assert.equal(walletPath.status, 400);\n  assert.equal(calls, 0);
+  assert.equal(calls, 0);
+  const walletPath = await invoke({ path: "/api/wallets/0x000000000000000000000000000000000000dEaD/holdings" }, async () => { calls++; });
+  assert.equal(walletPath.status, 400);
+  assert.equal(calls, 0);
 });
 test("proxy retries HTTP 429 and returns a validated JSON envelope", async () => {
   let calls = 0;

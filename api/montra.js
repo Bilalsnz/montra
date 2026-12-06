@@ -1,8 +1,8 @@
-const UPSTREAM = "https://api.montramarkets.xyz";
+const UPSTREAMS = ["https://api.montraxyz.com", "https://api.montramarkets.xyz"];
 const ALLOWED = [
-  /^\/api\/tokens$/,
-  /^\/api\/stats$/,
-  /^\/api\/wallets\/0x[a-fA-F0-9]{40}\/(?:holdings|trades|launches)$/
+  /^\\/api\\/tokens$/,
+  /^\\/api\\/stats$/,
+  /^\\/api\\/wallets\\/0x[a-fA-F0-9]{40}\\/(?:holdings|trades|launches)$/
 ];
 
 function json(res, status, body, headers = {}) {
@@ -24,7 +24,7 @@ module.exports = async function handler(req, res) {
     const value = req.query[key];
     if (typeof value === "string" && value.length <= 120) query.set(key, value);
   }
-  const url = UPSTREAM + rawPath + (query.size ? "?" + query.toString() : "");
+  const suffix = query.size ? "?" + query.toString() : "";
   const cacheSeconds = rawPath === "/api/stats" ? 45 : 20;
   const cacheHeaders = {
     "Cache-Control": `public, s-maxage=${cacheSeconds}, stale-while-revalidate=180`,
@@ -33,36 +33,44 @@ module.exports = async function handler(req, res) {
   };
 
   let lastError;
-  for (let attempt = 0; attempt < 3; attempt++) {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 10000);
-    try {
-      const upstream = await fetch(url, {
-        method: "GET",
-        headers: { Accept: "application/json" },
-        signal: controller.signal
-      });
-      if (upstream.status === 429 || upstream.status >= 500) {
-        lastError = new Error(`Montra returned HTTP ${upstream.status}`);
-        const retryAfter = Number(upstream.headers.get("retry-after"));
-        if (attempt < 2) await new Promise((resolve) => setTimeout(resolve, Math.min(retryAfter > 0 ? retryAfter * 1000 : 350 * (2 ** attempt), 2500)));
-        continue;
+  for (const host of UPSTREAMS) {
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 10000);
+      try {
+        const upstream = await fetch(host + rawPath + suffix, {
+          method: "GET",
+          headers: { Accept: "application/json" },
+          signal: controller.signal
+        });
+        if (upstream.status === 429 || upstream.status >= 500) {
+          lastError = new Error(`${host} returned HTTP ${upstream.status}`);
+          const retryAfter = Number(upstream.headers.get("retry-after"));
+          if (attempt === 0) await new Promise((resolve) => setTimeout(resolve, Math.min(retryAfter > 0 ? retryAfter * 1000 : 350, 2000)));
+          continue;
+        }
+        if (!upstream.ok) {
+          lastError = new Error(`${host} returned HTTP ${upstream.status}`);
+          break;
+        }
+        const contentType = upstream.headers.get("content-type") || "";
+        if (!contentType.includes("json")) {
+          lastError = new Error(`${host} returned a non-JSON response`);
+          break;
+        }
+        const payload = await upstream.json();
+        return json(res, 200, {
+          data: payload,
+          source: "Montra public API",
+          upstreamHost: new URL(host).host,
+          fetchedAt: new Date().toISOString()
+        }, cacheHeaders);
+      } catch (error) {
+        lastError = error;
+        if (attempt === 0) await new Promise((resolve) => setTimeout(resolve, 300));
+      } finally {
+        clearTimeout(timer);
       }
-      if (!upstream.ok) {
-        const detail = await upstream.text().catch(() => "");
-        return json(res, upstream.status, { error: `Montra returned HTTP ${upstream.status}`, detail: detail.slice(0, 300) }, { "Cache-Control": "no-store" });
-      }
-      const contentType = upstream.headers.get("content-type") || "";
-      if (!contentType.includes("json")) {
-        return json(res, 502, { error: "Montra returned a non-JSON response" }, { "Cache-Control": "no-store" });
-      }
-      const payload = await upstream.json();
-      return json(res, 200, { data: payload, source: "Montra public API", fetchedAt: new Date().toISOString() }, cacheHeaders);
-    } catch (error) {
-      lastError = error;
-      if (attempt < 2) await new Promise((resolve) => setTimeout(resolve, 300 * (2 ** attempt)));
-    } finally {
-      clearTimeout(timer);
     }
   }
   return json(res, 503, {

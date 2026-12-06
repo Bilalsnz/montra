@@ -122,8 +122,9 @@ function connectStream(){
     let t;try{t=JSON.parse(e.data)}catch{return;}
     const buy=!!t.isBuy;
     addFeed({type:"market",icon:buy?"↗":"↘",title:(buy?"Buy":"Sell")+" · "+short(t.token),desc:"Wallet "+short(t.sender)+" · tx "+short(t.txHash)+" · block "+(t.block??"—"),time:new Date(Number(t.t)||Date.now()).toLocaleTimeString()});
-    const n=Number($("#metricTrades").textContent.replace(/,/g,""));
-    if(Number.isFinite(n))$("#metricTrades").textContent=count(n+1);
+    window.__liveTradeEvents=(window.__liveTradeEvents||0)+1;
+    const liveCount=$("#liveSessionTrades");
+    if(liveCount)liveCount.textContent=count(window.__liveTradeEvents);
   });
   stream.onerror=()=>{$("#streamStatus").textContent="reconnecting";};
 }
@@ -136,10 +137,14 @@ async function refresh(){
     ]);
     const list=tokenList(tokenPayload);
     markets=list.map(normalize);
+    const indexedTotal=toNum(tokenPayload?.total ?? tokenPayload?.pagination?.total ?? tokenPayload?.meta?.total);
+    $("#metricMarkets").textContent=count(indexedTotal ?? list.length);
+    const tokenFoot=document.querySelectorAll(".metric-foot small")[0];
+    if(tokenFoot)tokenFoot.textContent=indexedTotal===null?"loaded page · total unavailable":"total indexed by Montra";
     writeCache("markets",markets);
     if(statsPayload){latestStats=statsPayload;renderMetrics(statsPayload);writeCache("stats",statsPayload);}
-    renderMarkets();
     setState(true,"Live market data received through Montra Radar's server-side proxy. Cached snapshots are retained if the upstream API goes offline.");
+    renderMarkets();
     connectStream();
   }catch(err){
     const cachedMarkets=readCache("markets"),cachedStats=readCache("stats");
@@ -167,9 +172,8 @@ async function lookupWallet(){
       api("/api/wallets/"+input+"/launches").catch(()=>null)
     ]);
     if(!holdings&&!trades&&!launches)throw new Error("Wallet endpoints are not responding on the current API host.");
-    const h=holdings?.holdings||holdings?.tokens||holdings?.data||[];
-    const t=trades?.trades||trades?.data||[];
-    const l=launches?.launches||launches?.tokens||launches?.data||[];
+    const asRows=value=>Array.isArray(value)?value:(Array.isArray(value?.holdings)?value.holdings:Array.isArray(value?.trades)?value.trades:Array.isArray(value?.launches)?value.launches:Array.isArray(value?.tokens)?value.tokens:Array.isArray(value?.data)?value.data:[]);
+    const h=asRows(holdings), t=asRows(trades), l=asRows(launches);
     out.innerHTML='<div class="wallet-summary"><b>'+esc(short(input))+'</b><span>Holdings: '+count(h.length)+'</span><span>Recent trades: '+count(t.length)+'</span><span>Launches: '+count(l.length)+'</span></div><p>These are indexed market-activity results, not Season 2 points. <a href="https://montra.exchange/airdrop/" target="_blank" rel="noreferrer">Check official points ↗</a></p>';
   }catch(e){
     out.textContent=e.message+" You can still check Season 2 points on Montra's official page.";

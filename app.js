@@ -249,21 +249,13 @@ async function refresh(){
     if(statsFoot&&statsResult.status!=="fulfilled"&&!readCache("stats"))statsFoot.textContent="STATS UNAVAILABLE";
   }finally{refreshInFlight=false;if(btn)btn.disabled=false;}
 }
-async function lookupWallet(){
+function lookupWallet(){
   const input=$("#walletInput").value.trim(),out=$("#walletResult");
-  if(!window.MontraReliability.isAddress(input)){out.textContent="Enter a valid EVM wallet address (0x followed by 40 hexadecimal characters).";return;}
-  out.textContent="Checking indexed wallet activity…";
-  const paths=["holdings","trades","launches"];
-  const results=await Promise.all(paths.map(async key=>{try{return {key,rows:await api("/api/wallets/"+input+"/"+key),ok:true};}catch(error){return {key,rows:null,ok:false,error:error.message};}}));
-  const parseRows=(value,key)=>window.MontraReliability.rows(value,key);
-  const parsed=results.map(result=>({...result,items:result.ok?parseRows(result.rows,result.key):null}));
-  if(parsed.every(item=>!item.ok||item.items===null)){
-    out.textContent="Wallet activity endpoints are unavailable or returned unsupported data. No zero balances or activity counts are assumed. Check Season 2 points on Montra's official checker.";
+  if(!window.MontraReliability.isAddress(input)){
+    out.textContent="Enter a valid EVM wallet address (0x followed by 40 hexadecimal characters).";
     return;
   }
-  const line=(key,label)=>{const item=parsed.find(x=>x.key===key);return "<span>"+label+": "+(item?.items===null?"Unavailable":count(item.items.length))+"</span>";};
-  const errors=parsed.filter(x=>!x.ok||x.items===null).map(x=>x.key+" unavailable");
-  out.innerHTML='<div class="wallet-summary"><b>'+esc(short(input))+'</b>'+line("holdings","Holdings")+line("trades","Recent trades")+line("launches","Launches")+'</div><p>Retrieved '+new Date().toLocaleString()+'. '+(errors.length?"Partial result: "+esc(errors.join(", "))+ ". ":"")+"Source: Montra public API proxy. These are market-activity results, not Season 2 points. <a href=\"https://montra.exchange/airdrop/\" target=\"_blank\" rel=\"noreferrer\">Check official points ↗</a></p>";
+  out.innerHTML='<div class="empty-state"><b>Wallet-specific activity is not available from the documented public REST API.</b><p>Radar will not label general market trades or token listings as this wallet’s holdings. Use Montra’s official points checker for campaign points and wallet-related eligibility.</p><a href="https://montra.exchange/airdrop/" target="_blank" rel="noreferrer">Open official points checker ↗</a></div>';
 }
 function init(){
   renderArchive();renderPoints();renderFeed();renderMarkets();

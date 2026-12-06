@@ -32,10 +32,10 @@ test("stream endpoint rejects non-GET requests", async () => {
   assert.equal(res.headers.allow, "GET");
 });
 test("stream probe confirms a valid SSE upstream", async () => {
-  const result = await probe(async () => new Response("data: ping\\n\\n", { status: 200, headers: { "content-type": "text/event-stream" } }));
+  const result = await probe(async () => new Response("data: ping\n\n", { status: 200, headers: { "content-type": "text/event-stream" } }));
   assert.equal(result.res.statusCode, 200);
   assert.equal(result.body.status, "connected");
-  assert.match(result.body.upstreamHost, /api\\.montra/);
+  assert.match(result.body.upstreamHost, /api\.montra/);
   assert.equal(result.res.headers["cache-control"], "no-store");
 });
 test("stream probe falls back to the compatibility host after primary failure", async () => {
@@ -43,7 +43,7 @@ test("stream probe falls back to the compatibility host after primary failure", 
   const result = await probe(async () => {
     calls++;
     if (calls === 1) throw new Error("primary unavailable");
-    return new Response("data: ping\\n\\n", { status: 200, headers: { "content-type": "text/event-stream" } });
+    return new Response("data: ping\n\n", { status: 200, headers: { "content-type": "text/event-stream" } });
   });
   assert.equal(result.res.statusCode, 200);
   assert.equal(calls, 2);
@@ -62,7 +62,7 @@ test("SSE proxy validates upstream, forwards Last-Event-ID and streams events", 
     if (calls === 1) return new Response("not SSE", { status: 200, headers: { "content-type": "application/json" } });
     return new Response(new ReadableStream({
       start(controller) {
-        controller.enqueue(new TextEncoder().encode("event: trade\\ndata: {\\"txHash\\":\\"0xabc\\"}\\n\\n"));
+        controller.enqueue(new TextEncoder().encode("event: trade\ndata: {\"txHash\":\"0xabc\"}\n\n"));
         controller.close();
       }
     }), { status: 200, headers: { "content-type": "text/event-stream" } });
@@ -72,14 +72,14 @@ test("SSE proxy validates upstream, forwards Last-Event-ID and streams events", 
     assert.equal(calls, 2);
     assert.equal(lastEventId, "event-42");
     assert.equal(res.statusCode, 200);
-    assert.match(res.headers["content-type"], /text\\/event-stream/);
+    assert.match(res.headers["content-type"], /text\/event-stream/);
     assert.match(Buffer.concat(res.chunks).toString(), /event: trade/);
     assert.equal(res.ended, true);
   });
 });
 test("SSE backpressure wait is released when the client closes", async () => {
   await withFetch(async () => new Response(new ReadableStream({
-    start(controller) { controller.enqueue(new TextEncoder().encode("data: first\\n\\n")); }
+    start(controller) { controller.enqueue(new TextEncoder().encode("data: first\n\n")); }
   }), { status: 200, headers: { "content-type": "text/event-stream" } }), async () => {
     const res = recorder({ backpressure: true });
     const running = handler({ method: "GET", query: {}, headers: {} }, res);

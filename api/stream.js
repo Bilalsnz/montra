@@ -99,7 +99,17 @@ module.exports = async function handler(req, res) {
       const { done, value } = await reader.read();
       if (done) break;
       if (!res.write(Buffer.from(value))) {
-        await new Promise(resolve => res.once("drain", resolve));
+        // A disconnected client may never emit "drain". Release the reader wait
+        // on either signal so serverless work is not left hanging.
+        await new Promise(resolve => {
+          const finish = () => {
+            res.removeListener("drain", finish);
+            res.removeListener("close", finish);
+            resolve();
+          };
+          res.once("drain", finish);
+          res.once("close", finish);
+        });
       }
     }
     if (!res.destroyed) res.end();

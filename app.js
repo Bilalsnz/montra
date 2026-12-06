@@ -1,7 +1,6 @@
 // Montra Radar — no fabricated production data.
 // API host is named by the current official docs. Route shapes below are
 // documented in Montra's earlier public API reference and are runtime-checked.
-const API_BASE = "https://api.montraxyz.com";
 const API_POLL_MS = 60_000;
 const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -24,7 +23,8 @@ async function api(path,timeout=15000){
   const ctl=new AbortController(), timer=setTimeout(()=>ctl.abort(),timeout);
   try{
     const url="/api/montra?path="+encodeURIComponent(path.split("?")[0]);
-    const urlSearch=new URLSearchParams();\n    const query=path.includes("?")?new URLSearchParams(path.split("?")[1]):new URLSearchParams();
+    const urlSearch=new URLSearchParams();
+    const query=path.includes("?")?new URLSearchParams(path.split("?")[1]):new URLSearchParams();
     query.forEach((value,key)=>urlSearch.set(key,value));
     const requestUrl=url+(urlSearch.size?"&"+urlSearch.toString():"");
     const res=await fetch(requestUrl,{method:"GET",headers:{Accept:"application/json"},signal:ctl.signal,cache:"no-store"});

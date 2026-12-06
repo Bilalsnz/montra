@@ -19,11 +19,7 @@ function readCache(key){
 function writeCache(key,value){
   try { localStorage.setItem(CACHE_PREFIX+key,JSON.stringify({savedAt:new Date().toISOString(),value})); } catch {}
 }
-function retryDelay(response,attempt){
-  const header=response?.headers?.get("retry-after");
-  if(header){const seconds=Number(header);if(Number.isFinite(seconds))return Math.min(10000,Math.max(0,seconds*1000));const date=Date.parse(header);if(Number.isFinite(date))return Math.min(10000,Math.max(0,date-Date.now()));}
-  return Math.min(4000,350*Math.pow(2,attempt));
-}
+const retryDelay=window.MontraReliability.retryDelay;
 const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 async function api(path,timeout=12000){
   const url="/api/montra?path="+encodeURIComponent(path.split("?")[0]);
@@ -61,12 +57,7 @@ function setState(state,message,when){
   const label=$("#markets .source-label");
   if(label)label.textContent=state==="live"?"SOURCE · MONTRA API":state==="stale"?"SOURCE · LAST SNAPSHOT":"SOURCE · UNAVAILABLE";
 }
-function tokenList(payload){
-  if(Array.isArray(payload))return payload;
-  if(Array.isArray(payload?.tokens))return payload.tokens;
-  if(Array.isArray(payload?.data))return payload.data;
-  throw new Error("The token endpoint returned an unknown response shape.");
-}
+function tokenList(payload){return window.MontraReliability.tokenRows(payload);}
 function normalize(t){
   return {
     address:t.address||t.token||"",symbol:t.symbol||"UNKNOWN",name:t.name||t.symbol||"Unnamed token",
@@ -170,9 +161,8 @@ function setFeedStatus(mode){
   const source=document.querySelector("#activity .panel-bottom .source-label");if(source)source.textContent="FEED · "+text;
 }
 function emitTrade(t){
-  const tx=t.txHash||t.transactionHash||t.id||"";
-  const log=t.logIndex??t.log_index??"";
-  const key=tx?(tx+":"+log):"";
+  const tx=t.txHash||t.transactionHash||t.transaction_hash||t.id||"";
+  const key=window.MontraReliability.eventKey(t);
   if(!key||seenEvents.has(key))return;
   seenEvents.add(key);if(seenEvents.size>1500)seenEvents.delete(seenEvents.values().next().value);
   const buy=!!(t.isBuy??t.is_buy);
@@ -271,15 +261,11 @@ async function refresh(){
 }
 async function lookupWallet(){
   const input=$("#walletInput").value.trim(),out=$("#walletResult");
-  if(!/^0x[a-fA-F0-9]{40}$/.test(input)){out.textContent="Enter a valid EVM wallet address (0x followed by 40 hexadecimal characters).";return;}
+  if(!window.MontraReliability.isAddress(input)){out.textContent="Enter a valid EVM wallet address (0x followed by 40 hexadecimal characters).";return;}
   out.textContent="Checking indexed wallet activity…";
   const paths=["holdings","trades","launches"];
   const results=await Promise.all(paths.map(async key=>{try{return {key,rows:await api("/api/wallets/"+input+"/"+key),ok:true};}catch(error){return {key,rows:null,ok:false,error:error.message};}}));
-  const parseRows=(value,key)=>{
-    if(Array.isArray(value))return value;
-    for(const field of [key,"items","tokens","data"])if(Array.isArray(value?.[field]))return value[field];
-    return null;
-  };
+  const parseRows=(value,key)=>window.MontraReliability.rows(value,key);
   const parsed=results.map(result=>({...result,items:result.ok?parseRows(result.rows,result.key):null}));
   if(parsed.every(item=>!item.ok||item.items===null)){
     out.textContent="Wallet activity endpoints are unavailable or returned unsupported data. No zero balances or activity counts are assumed. Check Season 2 points on Montra's official checker.";

@@ -232,7 +232,7 @@ async function refresh(){
     }else marketMessage=marketResult.reason?.message||"Market request failed.";
     if(marketStatus!=="live"){
       const cached=readCache("markets");
-      if(cached?.value?.length){markets=cached.value;marketStatus="stale";marketTimestamp=cached.savedAt;marketMessage=marketMessage+" Showing the last valid market snapshot from "+new Date(cached.savedAt).toLocaleString()+".";}
+      if(Array.isArray(cached?.value)&&cached.value.length){markets=cached.value;marketStatus="stale";marketTimestamp=cached.savedAt;marketMessage=marketMessage+" Showing the last valid market snapshot from "+new Date(cached.savedAt).toLocaleString()+".";}
       else {markets=[];marketStatus="offline";marketMessage=marketMessage+" No cached market snapshot is available.";}
     }
     if(statsResult.status==="fulfilled"){

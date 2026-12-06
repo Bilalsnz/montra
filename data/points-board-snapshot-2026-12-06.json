@@ -1,0 +1,59 @@
+{
+  "capturedAt": "2026-12-06T20:42:00+01:00",
+  "source": "https://montra.exchange/airdrop/",
+  "sourceLabel": "Official Montra Season 2 board",
+  "note": "A dated public-page snapshot, not a live API response. Points and rankings can change and remain subject to Montra review.",
+  "season": "Season 2",
+  "entries": [
+    {
+      "rank": 1,
+      "wallet": "0xe827d8…9a5f",
+      "points": 285893
+    },
+    {
+      "rank": 2,
+      "wallet": "0xe4419c…f8b3",
+      "points": 206980
+    },
+    {
+      "rank": 3,
+      "wallet": "0xe281b0…5ffd",
+      "points": 190838
+    },
+    {
+      "rank": 4,
+      "wallet": "0x6f7c8c…56cc",
+      "points": 190379
+    },
+    {
+      "rank": 5,
+      "wallet": "0x93764f…929d",
+      "points": 184725
+    },
+    {
+      "rank": 6,
+      "wallet": "0xfacad2…7f66",
+      "points": 184609
+    },
+    {
+      "rank": 7,
+      "wallet": "0x33ac94…178b",
+      "points": 177043
+    },
+    {
+      "rank": 8,
+      "wallet": "0x7d33ff…e82c",
+      "points": 174972
+    },
+    {
+      "rank": 9,
+      "wallet": "0xebd751…0188",
+      "points": 174654
+    },
+    {
+      "rank": 10,
+      "wallet": "0xdce001…9c48",
+      "points": 168097
+    }
+  ]
+}

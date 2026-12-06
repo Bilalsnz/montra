@@ -1,4 +1,4 @@
-const UPSTREAM = "https://api.montraxyz.com";
+const UPSTREAM = "https://api.montramarkets.xyz";
 const ALLOWED = [
   /^\/api\/tokens$/,
   /^\/api\/stats$/,

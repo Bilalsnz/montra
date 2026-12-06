@@ -106,7 +106,19 @@ function renderArchive(){
   if(select){select.innerHTML='<option value="">Verified snapshots only</option>';select.disabled=true;}
 }
 function renderPoints(){
-  $("#pointsRows").innerHTML='<div class="points-row"><span class="wallet-short">Official Season 2 points board</span><a class="points-score" href="https://montra.exchange/airdrop/" target="_blank" rel="noreferrer">Open live board ↗</a></div><p class="lookup-result">Points shown by Montra are authoritative. The public market API documentation does not specify a points endpoint, so this dashboard links to the official board instead of inventing wallet scores.</p>';
+  const root=$("#pointsRows");
+  root.innerHTML='<div class="empty-state">Loading the latest verified public points snapshot…</div>';
+  fetch("/data/points-board-snapshot-2026-12-06.json",{cache:"no-store"})
+    .then(response=>{if(!response.ok)throw new Error("Snapshot unavailable");return response.json();})
+    .then(snapshot=>{
+      const rows=Array.isArray(snapshot.entries)?snapshot.entries:[];
+      if(!rows.length)throw new Error("No verified entries");
+      root.innerHTML=rows.map(row=>'<div class="points-row"><span class="wallet-short"><b>#'+count(row.rank)+'</b> '+esc(row.wallet)+'</span><span class="points-score">'+count(row.points)+' pts</span></div>').join("")
+        +'<p class="lookup-result">Dated snapshot · '+esc(new Date(snapshot.capturedAt).toLocaleString())+'. Source: <a href="'+esc(snapshot.source)+'" target="_blank" rel="noreferrer">official Montra Season 2 board ↗</a>. This is not a live API feed; rankings and points can change and remain subject to review.</p>';
+    })
+    .catch(()=>{
+      root.innerHTML='<div class="points-row"><span class="wallet-short">Official Season 2 points board</span><a class="points-score" href="https://montra.exchange/airdrop/" target="_blank" rel="noreferrer">Open live board ↗</a></div><p class="lookup-result">The public market API does not document a points endpoint. No wallet scores are inferred from trading activity.</p>';
+    });
 }
 function renderFeed(){
   const rows=window.__feed||[];

@@ -270,7 +270,7 @@ async function lookupWallet(){
   }
   const line=(key,label)=>{const item=parsed.find(x=>x.key===key);return "<span>"+label+": "+(item?.items===null?"Unavailable":count(item.items.length))+"</span>";};
   const errors=parsed.filter(x=>!x.ok||x.items===null).map(x=>x.key+" unavailable");
-  out.innerHTML='<div class="wallet-summary"><b>'+esc(short(input))+'</b>'+line("holdings","Holdings")+line("trades","Recent trades")+line("launches","Launches")+'</div><p>Retrieved '+new Date().toLocaleString()+'. '+(errors.length?"Partial result: "+esc(errors.join(", "))+ ". ":"")+"Source: Montra public API proxy. These are market-activity results, not Season 2 points. <a href="https://montra.exchange/airdrop/" target="_blank" rel="noreferrer">Check official points ↗</a></p>";
+  out.innerHTML='<div class="wallet-summary"><b>'+esc(short(input))+'</b>'+line("holdings","Holdings")+line("trades","Recent trades")+line("launches","Launches")+'</div><p>Retrieved '+new Date().toLocaleString()+'. '+(errors.length?"Partial result: "+esc(errors.join(", "))+ ". ":"")+"Source: Montra public API proxy. These are market-activity results, not Season 2 points. <a href=\"https://montra.exchange/airdrop/\" target=\"_blank\" rel=\"noreferrer\">Check official points ↗</a></p>";
 }
 function init(){
   renderArchive();renderPoints();renderFeed();renderMarkets();

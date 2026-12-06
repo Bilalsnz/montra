@@ -7,7 +7,7 @@ module.exports = async function handler(req, res) {
     return res.end("Method not allowed");
   }
   const controller = new AbortController();
-  req.on("close", () => controller.abort());
+  res.on("close", () => controller.abort());
   try {
     const headers = { Accept: "text/event-stream", "Cache-Control": "no-cache" };
     if (req.headers["last-event-id"]) headers["Last-Event-ID"] = req.headers["last-event-id"];

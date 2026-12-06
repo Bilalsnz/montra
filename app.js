@@ -90,7 +90,7 @@ function renderMarkets(){
 }
 function renderMetrics(stats,status="live",savedAt=null){
   const s=stats?.stats||stats||{};
-  const tokens=s.tokens??s.launches??s.totalTokens??s.total;
+  const tokens=s.tokens??s.tokensLaunched??s.launches??s.totalTokens??s.total;
   const holders=s.holders??s.totalHolders;
   const swaps=s.swaps??s.trades;
   const vol24=s.volume24hUsd??s.volume24h;

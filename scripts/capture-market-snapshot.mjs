@@ -40,16 +40,17 @@ for (const token of tokens) {
 if (uniqueTokens.length < 10) {
   throw new Error("Refusing to archive: fewer than 10 distinct, identifiable market records were returned.");
 }
+const numeric = value => value == null || value === "" ? null : Number.isFinite(Number(value)) ? Number(value) : null;
 const entries = uniqueTokens.slice(0, 10).map((token, index) => ({
   rank: index + 1,
   address: token.address ?? token.token ?? null,
   symbol: token.symbol ?? null,
   name: token.name ?? token.symbol ?? null,
-  marketCapUsd: Number.isFinite(Number(token.marketCapUsd)) ? Number(token.marketCapUsd) : null,
-  volume24hUsd: Number.isFinite(Number(token.volume24hUsd)) ? Number(token.volume24hUsd) : null,
-  priceUsd: Number.isFinite(Number(token.priceUsd)) ? Number(token.priceUsd) : null,
-  change24hPct: Number.isFinite(Number(token.change24hPct)) ? Number(token.change24hPct) : null,
-  holders: Number.isFinite(Number(token.holders)) ? Number(token.holders) : null
+  marketCapUsd: numeric(token.marketCapUsd),
+  volume24hUsd: numeric(token.volume24hUsd),
+  priceUsd: numeric(token.priceUsd),
+  change24hPct: numeric(token.change24hPct),
+  holders: numeric(token.holders)
 }));
 const snapshot = {
   capturedAt: date,

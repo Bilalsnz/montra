@@ -13,12 +13,8 @@ let markets=[], marketTab="trending", feedFilter="all", stream=null, pollTimer=n
 let latestStats=null, lastApiError="Waiting for first API check.";
 function toast(msg){const el=$("#toast");if(!el)return;el.textContent=msg;el.classList.add("show");clearTimeout(window.__toastTimer);window.__toastTimer=setTimeout(()=>el.classList.remove("show"),3000);}
 const CACHE_PREFIX = "montra-radar:v1:";
-function readCache(key){
-  try { const value=localStorage.getItem(CACHE_PREFIX+key); return value?JSON.parse(value):null; } catch { return null; }
-}
-function writeCache(key,value){
-  try { localStorage.setItem(CACHE_PREFIX+key,JSON.stringify({savedAt:new Date().toISOString(),value})); } catch {}
-}
+function readCache(key){return window.MontraReliability.readSnapshot(localStorage,key,CACHE_PREFIX);}
+function writeCache(key,value){return window.MontraReliability.writeSnapshot(localStorage,key,value,CACHE_PREFIX);}
 const retryDelay=window.MontraReliability.retryDelay;
 const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 async function api(path,timeout=12000){

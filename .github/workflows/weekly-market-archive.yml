@@ -1,0 +1,37 @@
+name: Weekly Montra market archive
+
+on:
+  schedule:
+    - cron: "55 23 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: weekly-market-archive
+  cancel-in-progress: false
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Capture verified weekly market snapshot
+        env:
+          SITE_URL: https://montra-radar.vercel.app
+        run: node scripts/capture-market-snapshot.mjs
+      - name: Commit archive when a new week is captured
+        run: |
+          if [[ -n "$(git status --porcelain data/market-archive)" ]]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/market-archive
+            git commit -m "Archive Montra weekly top 10 market snapshot"
+            git push
+          else
+            echo "No new weekly snapshot to commit."
+          fi

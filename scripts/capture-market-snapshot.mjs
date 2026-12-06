@@ -10,7 +10,7 @@ const response = await fetch(endpoint, { headers: { accept: "application/json" }
 if (!response.ok) throw new Error(`Market API returned HTTP ${response.status}`);
 const envelope = await response.json();
 const payload = envelope?.data;
-const tokens = Array.isArray(payload) ? payload : payload?.tokens ?? payload?.data;
+const tokens = Array.isArray(payload) ? payload : payload?.tokens ?? payload?.data ?? payload?.items;
 if (!Array.isArray(tokens) || tokens.length < 10) {
   throw new Error("Refusing to archive: API did not return at least 10 market records.");
 }

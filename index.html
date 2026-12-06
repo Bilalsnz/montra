@@ -55,7 +55,7 @@
   <main class="shell">
     <section class="hero" id="overview">
       <div class="hero-copy">
-        <div class="eyebrow"><span class="eyebrow-line"></span> INDEPENDENT ECOSYSTEM INTELLIGENCE <span class="live-tag"><i></i> RADAR ONLINE</span></div>
+        <div class="eyebrow"><span class="eyebrow-line"></span> INDEPENDENT ECOSYSTEM INTELLIGENCE <span class="live-tag"><i></i> INDEPENDENT RADAR</span></div>
         <h1>See the signal.<br><em>Not just the noise.</em></h1>
         <p class="hero-sub">A sharper view of markets, momentum and on-chain activity across the Montra ecosystem.</p>
         <div class="hero-cta"><a class="button button-primary" href="#markets">Explore markets <span>↗</span></a><a class="button button-ghost" href="#archive">Open the archive <span>→</span></a></div>
@@ -66,10 +66,10 @@
     <div class="notice-row"><div class="data-notice"><span class="notice-icon">ⓘ</span><span><b>Resilient data mode.</b> Live data is fetched through the Radar proxy; the last successful snapshot is retained and labelled if Montra is unavailable.</span></div><div class="updated" id="lastUpdated">LAST CHECK · —</div></div>
 
     <section class="metric-grid" aria-label="Ecosystem metrics">
-      <article class="metric-card metric-violet"><div class="metric-top"><span>TOKENS INDEXED</span><span class="metric-icon">◈</span></div><strong id="metricMarkets">—</strong><div class="metric-foot"><span class="metric-dot"></span> Market index <small>waiting for API</small></div><div class="metric-glow"></div></article>
+      <article class="metric-card metric-violet"><div class="metric-top"><span>TOKENS INDEXED</span><span class="metric-icon">◈</span></div><strong id="metricMarkets">—</strong><div class="metric-foot"><span class="metric-dot"></span> Market index <small>checking API</small></div><div class="metric-glow"></div></article>
       <article class="metric-card metric-cyan"><div class="metric-top"><span>24H VOLUME</span><span class="metric-icon">↗</span></div><strong id="metricVolume">—</strong><div class="metric-foot"><span class="metric-dot"></span> 24h activity <small>waiting for API</small></div><div class="metric-glow"></div></article>
       <article class="metric-card metric-pink"><div class="metric-top"><span>ACTIVE HOLDERS</span><span class="metric-icon">◎</span></div><strong id="metricHolders">—</strong><div class="metric-foot"><span class="metric-dot"></span> Indexed holders <small>waiting for API</small></div><div class="metric-glow"></div></article>
-      <article class="metric-card metric-lime"><div class="metric-top"><span>ALL-TIME SWAPS</span><span class="metric-icon">⌁</span></div><strong id="metricTrades">—</strong><div class="metric-foot"><span class="metric-dot"></span> Stream status <small id="streamStatus">not connected</small></div><div class="metric-glow"></div></article>
+      <article class="metric-card metric-lime"><div class="metric-top"><span>ALL-TIME SWAPS</span><span class="metric-icon">⌁</span></div><strong id="metricTrades">—</strong><div class="metric-foot"><span class="metric-dot"></span> Stream status <small id="streamStatus">checking</small></div><div class="metric-glow"></div></article>
     </section>
 
     <section class="section-block" id="markets">
@@ -77,7 +77,7 @@
       <div class="panel market-panel">
         <div class="panel-toolbar"><div class="tab-group" role="tablist"><button class="tab active" data-market-tab="trending">Trending</button><button class="tab" data-market-tab="gainers">Top gainers</button><button class="tab" data-market-tab="volume">By volume</button></div><label class="search-wrap"><span>⌕</span><input id="marketSearch" type="search" placeholder="Search token or ticker…" aria-label="Search markets"></label></div>
         <div class="table-wrap"><table class="data-table"><thead><tr><th>ASSET</th><th>PRICE</th><th>24H CHANGE</th><th>MARKET CAP</th><th>24H VOLUME</th><th>HOLDERS</th><th></th></tr></thead><tbody id="marketRows"></tbody></table></div>
-        <div class="panel-bottom"><span id="marketCount">Showing preview markets</span><span class="source-label">SOURCE · WAITING FOR API</span></div>
+        <div class="panel-bottom"><span id="marketCount">Loading market data…</span><span class="source-label">SOURCE · CHECKING API</span></div>
       </div>
     </section>
 
@@ -99,7 +99,7 @@
 
     <section class="section-block" id="activity">
       <div class="section-heading"><div><div class="section-kicker">05 / LIVE FEED</div><h2>Daily radar<span class="heading-period">.</span></h2></div><div class="section-side">A running log of notable ecosystem activity.</div></div>
-      <div class="panel feed-panel"><div class="feed-toolbar"><div class="feed-filters"><button class="feed-filter active" data-feed-filter="all">All activity</button><button class="feed-filter" data-feed-filter="launch">Launches</button><button class="feed-filter" data-feed-filter="market">Market moves</button><button class="feed-filter" data-feed-filter="volume">Volume</button></div><span class="badge badge-live"><i></i> WAITING FOR LIVE STREAM</span></div><div id="feedRows" class="feed-list"></div><div class="panel-bottom"><span>Feed populates only after a real trade event is received.</span><span class="source-label">NOT CONNECTED</span></div></div>
+      <div class="panel feed-panel"><div class="feed-toolbar"><div class="feed-filters"><button class="feed-filter active" data-feed-filter="all">All activity</button><button class="feed-filter" data-feed-filter="launch">Launches</button><button class="feed-filter" data-feed-filter="market">Market moves</button><button class="feed-filter" data-feed-filter="volume">Volume</button></div><span class="badge badge-live"><i></i> CONNECTING TO STREAM</span></div><div id="feedRows" class="feed-list"></div><div class="panel-bottom"><span>Feed populates only after a real trade event is received.</span><span class="source-label">CHECKING STREAM</span></div></div>
     </section>
 
     <footer class="footer"><a class="brand footer-brand" href="#overview"><span class="brand-mark">M<span>✳</span></span><span class="brand-name">MONTRA<span>RADAR</span></span></a><span>Independent ecosystem intelligence · Not affiliated with Montra.</span><a href="https://montra.exchange/" target="_blank" rel="noreferrer">MONTRA EXCHANGE ↗</a></footer>

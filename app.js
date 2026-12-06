@@ -19,35 +19,47 @@ function readCache(key){
 function writeCache(key,value){
   try { localStorage.setItem(CACHE_PREFIX+key,JSON.stringify({savedAt:new Date().toISOString(),value})); } catch {}
 }
-async function api(path,timeout=15000){
-  const ctl=new AbortController(), timer=setTimeout(()=>ctl.abort(),timeout);
-  try{
-    const url="/api/montra?path="+encodeURIComponent(path.split("?")[0]);
-    const urlSearch=new URLSearchParams();
-    const query=path.includes("?")?new URLSearchParams(path.split("?")[1]):new URLSearchParams();
-    query.forEach((value,key)=>urlSearch.set(key,value));
-    const requestUrl=url+(urlSearch.size?"&"+urlSearch.toString():"");
-    const res=await fetch(requestUrl,{method:"GET",headers:{Accept:"application/json"},signal:ctl.signal,cache:"no-store"});
-    const body=await res.json().catch(()=>({}));
-    if(!res.ok)throw new Error(body.detail||body.error||("HTTP "+res.status+" from Montra proxy"));
-    if(!body||!("data" in body))throw new Error("Montra proxy returned an unexpected response.");
-    return body.data;
-  }catch(e){
-    if(e.name==="AbortError")throw new Error("Request timed out contacting the Montra data service.");
-    if(e instanceof TypeError)throw new Error("The Montra Radar data service could not be reached.");
-    throw e;
-  }finally{clearTimeout(timer);}
+function retryDelay(response,attempt){
+  const header=response?.headers?.get("retry-after");
+  if(header){const seconds=Number(header);if(Number.isFinite(seconds))return Math.min(10000,Math.max(0,seconds*1000));const date=Date.parse(header);if(Number.isFinite(date))return Math.min(10000,Math.max(0,date-Date.now()));}
+  return Math.min(4000,350*Math.pow(2,attempt));
 }
-function setState(ok,message){
-  apiOnline=ok;lastApiError=message;
+const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+async function api(path,timeout=12000){
+  const url="/api/montra?path="+encodeURIComponent(path.split("?")[0]);
+  const query=path.includes("?")?new URLSearchParams(path.split("?")[1]):new URLSearchParams();
+  const requestUrl=url+(query.size?"&"+query.toString():"");
+  let lastError;
+  for(let attempt=0;attempt<3;attempt++){
+    const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),timeout);
+    let response;
+    try{
+      response=await fetch(requestUrl,{method:"GET",headers:{Accept:"application/json"},signal:ctl.signal,cache:"no-store"});
+      const body=await response.json().catch(()=>null);
+      if(response.ok){
+        if(!body||!("data" in body))throw Object.assign(new Error("Proxy returned an invalid JSON envelope."),{retryable:false});
+        return body.data;
+      }
+      const message=body?.detail||body?.error||("HTTP "+response.status);
+      lastError=new Error(message);
+      if(!([408,425,429].includes(response.status)||response.status>=500))throw Object.assign(lastError,{retryable:false});
+    }catch(error){
+      lastError=error.name==="AbortError"?new Error("Request timed out contacting the Montra data service."):error instanceof TypeError?new Error("The Montra Radar data service could not be reached."):error;
+      if(error.retryable===false)throw error;
+    }finally{clearTimeout(timer);}
+    if(attempt<2)await sleep(retryDelay(response,attempt));
+  }
+  throw lastError||new Error("Montra API request failed after retries.");
+}
+function setState(state,message,when){
+  apiOnline=state==="live"||state==="stale";lastApiError=message;
   const notice=$(".data-notice");
-  if(notice)notice.innerHTML='<span class="notice-icon">ⓘ</span><span><b>'+(ok?"Montra API responding.":"Live data unavailable.")+'</b> '+esc(message)+'</span>';
+  if(notice)notice.innerHTML='<span class="notice-icon">ⓘ</span><span><b>'+(state==="live"?"Market API live.":state==="stale"?"Market API stale.":"Market API unavailable.")+'</b> '+esc(message)+'</span>';
+  notice?.classList.toggle("is-stale",state!=="live");
   const updated=$("#lastUpdated");
-  if(updated)updated.textContent=(ok?"API CHECK · ":"LAST ERROR · ")+new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
-  const label=$(".source-label");
-  if(label)label.textContent=ok?"SOURCE · MONTRA API":"SOURCE · NO LIVE CONNECTION";
-  const status=$("#streamStatus");
-  if(status && !stream)status.textContent=ok?"waiting for stream":"offline";
+  if(updated)updated.textContent=(state==="live"?"MARKET LIVE · ":state==="stale"?"MARKET STALE · ":"MARKET OFFLINE · ")+(when?new Date(when).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"}):new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"}));
+  const label=$("#markets .source-label");
+  if(label)label.textContent=state==="live"?"SOURCE · MONTRA API":state==="stale"?"SOURCE · LAST SNAPSHOT":"SOURCE · UNAVAILABLE";
 }
 function tokenList(payload){
   if(Array.isArray(payload))return payload;
@@ -87,18 +99,21 @@ function renderMarkets(){
   }
   $("#marketCount").textContent=apiOnline?"Showing "+rows.length+" indexed Montra markets":"No live market rows · API unavailable";
 }
-function renderMetrics(stats){
+function renderMetrics(stats,status="live",savedAt=null){
   const s=stats?.stats||stats||{};
   const tokens=s.tokens??s.launches??s.totalTokens??s.total;
   const holders=s.holders??s.totalHolders;
   const swaps=s.swaps??s.trades;
   const vol24=s.volume24hUsd??s.volume24h;
-  $("#metricMarkets").textContent=count(tokens);
   $("#metricVolume").textContent=usd(vol24);
   $("#metricHolders").textContent=count(holders);
   $("#metricTrades").textContent=count(swaps);
   const foot=document.querySelectorAll(".metric-foot small");
-  if(foot.length>=3){foot[0].textContent=tokens==null?"not supplied by API":"live API";foot[1].textContent=vol24==null?"24h field unavailable":"live API";foot[2].textContent=holders==null?"not supplied by API":"live API";}
+  const label=status==="stale"?"STALE SNAPSHOT":status==="offline"?"UNAVAILABLE":"LIVE API";
+  if(foot.length>=4){foot[0].textContent="Market index";foot[1].textContent=vol24==null?"NOT SUPPLIED":label;foot[2].textContent=holders==null?"NOT SUPPLIED":label;foot[3].textContent=swaps==null?"NOT SUPPLIED":label;}
+  const metric=$("#metricMarkets");if(metric&&tokens!=null)metric.textContent=count(tokens);
+  const statsStatus=$("#statsStatus");
+  if(statsStatus)statsStatus.textContent=(status==="stale"?"STATS STALE":status==="offline"?"STATS UNAVAILABLE":"STATS LIVE")+(savedAt?" · "+new Date(savedAt).toLocaleTimeString():"");
 }
 async function renderArchive(){
   const root=$("#archiveRows"),select=$("#weekSelect");
@@ -143,74 +158,136 @@ function renderPoints(){
 function renderFeed(){
   const rows=window.__feed||[];
   const filtered=rows.filter(x=>feedFilter==="all"||x.type===feedFilter);
-  $("#feedRows").innerHTML=filtered.length?filtered.map(x=>'<div class="feed-row '+esc(x.type)+'"><span class="feed-icon">'+esc(x.icon)+'</span><div><div class="feed-title">'+esc(x.title)+'</div><div class="feed-desc">'+esc(x.desc)+'</div></div><span class="feed-time">'+esc(x.time)+'</span></div>').join(""):'<div class="empty-state">No live trades received yet. This feed will populate when the Montra stream connection is established.</div>';
+  $("#feedRows").innerHTML=filtered.length?filtered.map(x=>'<div class="feed-row '+esc(x.type)+'"><span class="feed-icon">'+esc(x.icon)+'</span><div><div class="feed-title">'+esc(x.title)+'</div><div class="feed-desc">'+esc(x.desc)+'</div></div><span class="feed-time">'+esc(x.time)+'</span></div>').join(""):'<div class="empty-state">No verified activity received yet. The feed will update from the live stream or labelled market polling.</div>';
 }
 function addFeed(item){window.__feed=window.__feed||[];window.__feed.unshift(item);window.__feed=window.__feed.slice(0,40);renderFeed();}
-function connectStream(){
-  if(stream||!window.EventSource)return;
-  stream=new EventSource("/api/stream");
-  stream.onopen=()=>{$("#streamStatus").textContent="connected";const badge=document.querySelector(".badge-live");if(badge)badge.innerHTML='<i></i> LIVE STREAM';};
-  stream.addEventListener("trade",e=>{
-    let t;try{t=JSON.parse(e.data)}catch{return;}
-    const buy=!!t.isBuy;
-    addFeed({type:"market",icon:buy?"↗":"↘",title:(buy?"Buy":"Sell")+" · "+short(t.token),desc:"Wallet "+short(t.sender)+" · tx "+short(t.txHash)+" · block "+(t.block??"—"),time:new Date(Number(t.t)||Date.now()).toLocaleTimeString()});
-    window.__liveTradeEvents=(window.__liveTradeEvents||0)+1;
-    const liveCount=$("#liveSessionTrades");
-    if(liveCount)liveCount.textContent=count(window.__liveTradeEvents);
-  });
-  stream.onerror=()=>{$("#streamStatus").textContent="reconnecting";};
+const seenEvents=new Set();
+let streamRetryTimer=null,streamRetryCount=0,feedPollTimer=null,feedMode="offline",marketBaseline=new Map();
+function setFeedStatus(mode){
+  feedMode=mode;const text=mode==="connected"?"CONNECTED":mode==="reconnecting"?"RECONNECTING":mode==="polling"?"POLLING · MARKET DATA":"OFFLINE";
+  const status=$("#streamStatus");if(status)status.textContent=text;
+  const badge=document.querySelector(".badge-live");if(badge){badge.innerHTML='<i></i> '+text;badge.classList.toggle("is-stale",mode!=="connected");}
+  const source=document.querySelector("#activity .panel-bottom .source-label");if(source)source.textContent="FEED · "+text;
 }
+function emitTrade(t){
+  const tx=t.txHash||t.transactionHash||t.id||"";
+  const log=t.logIndex??t.log_index??"";
+  const key=tx?(tx+":"+log):"";
+  if(!key||seenEvents.has(key))return;
+  seenEvents.add(key);if(seenEvents.size>1500)seenEvents.delete(seenEvents.values().next().value);
+  const buy=!!(t.isBuy??t.is_buy);
+  addFeed({type:"market",icon:buy?"↗":"↘",title:(buy?"Buy":"Sell")+" · "+short(t.token||t.tokenAddress),desc:"Wallet "+short(t.sender||t.wallet)+" · tx "+short(tx)+" · block "+(t.block??t.blockNumber??"—"),time:new Date(Number(t.t||t.timestamp)||Date.now()).toLocaleTimeString()});
+  window.__liveTradeEvents=(window.__liveTradeEvents||0)+1;
+  const liveCount=$("#liveSessionTrades");if(liveCount)liveCount.textContent=count(window.__liveTradeEvents);
+}
+async function pollMarketChanges(){
+  try{
+    const payload=await api("/api/tokens?sort=trending&limit=50");
+    const rows=tokenList(payload).map(normalize);
+    let changes=0;
+    for(const token of rows){
+      if(!token.address)continue;
+      const key=token.address.toLowerCase(),signature=[token.priceUsd,token.price,token.change,token.volume24hUsd,token.volume24h].join("|");
+      const previous=marketBaseline.get(key);
+      if(previous&&previous!==signature){addFeed({type:"market",icon:"✳",title:"Market update · "+token.symbol,desc:"A new market snapshot reports a change in price or 24h activity. This is not an individual trade event.",time:new Date().toLocaleTimeString()});changes++;}
+      marketBaseline.set(key,signature);
+    }
+    setFeedStatus("polling");
+  }catch{setFeedStatus("offline");}
+}
+function startFeedPolling(){
+  if(feedPollTimer||document.hidden||!navigator.onLine)return;
+  setFeedStatus("polling");pollMarketChanges();
+  feedPollTimer=setInterval(pollMarketChanges,30000);
+}
+function stopFeedPolling(){if(feedPollTimer){clearInterval(feedPollTimer);feedPollTimer=null;}}
+function scheduleStreamRetry(){
+  if(streamRetryTimer||document.hidden||!navigator.onLine)return;
+  streamRetryCount++;setFeedStatus("reconnecting");
+  if(streamRetryCount>=3)startFeedPolling();
+  const delay=Math.min(30000,1000*Math.pow(2,Math.min(streamRetryCount-1,5)));
+  streamRetryTimer=setTimeout(()=>{streamRetryTimer=null;connectStream();},delay);
+}
+function connectStream(){
+  if(stream||document.hidden||!navigator.onLine||!window.EventSource){if(!window.EventSource)startFeedPolling();return;}
+  setFeedStatus("reconnecting");
+  const source=new EventSource("/api/stream");stream=source;
+  source.onopen=()=>{if(stream!==source)return;streamRetryCount=0;stopFeedPolling();setFeedStatus("connected");};
+  const onTrade=e=>{let t;try{t=JSON.parse(e.data)}catch{return;}emitTrade(t);};
+  source.addEventListener("trade",onTrade);source.onmessage=onTrade;
+  source.onerror=()=>{if(stream!==source)return;source.close();stream=null;setFeedStatus("reconnecting");scheduleStreamRetry();};
+}
+function stopStream(){
+  if(stream){stream.close();stream=null;}if(streamRetryTimer){clearTimeout(streamRetryTimer);streamRetryTimer=null;}stopFeedPolling();setFeedStatus("offline");
+}
+let refreshInFlight=false;
 async function refresh(){
+  if(refreshInFlight)return;refreshInFlight=true;
   const btn=$("#refreshBtn");if(btn)btn.disabled=true;
   try{
-    const [tokenPayload,statsPayload]=await Promise.all([
+    const [marketResult,statsResult]=await Promise.allSettled([
       api("/api/tokens?sort=trending&limit=50"),
-      api("/api/stats").catch(()=>null)
+      api("/api/stats")
     ]);
-    const list=tokenList(tokenPayload);
-    markets=list.map(normalize);
-    const indexedTotal=toNum(tokenPayload?.total ?? tokenPayload?.pagination?.total ?? tokenPayload?.meta?.total);
-    $("#metricMarkets").textContent=count(indexedTotal ?? list.length);
-    const tokenFoot=document.querySelectorAll(".metric-foot small")[0];
-    if(tokenFoot)tokenFoot.textContent=indexedTotal===null?"loaded page · total unavailable":"total indexed by Montra";
-    writeCache("markets",markets);
-    if(statsPayload){latestStats=statsPayload;renderMetrics(statsPayload);writeCache("stats",statsPayload);}
-    setState(true,"Live market data received through Montra Radar's server-side proxy. Cached snapshots are retained if the upstream API goes offline.");
-    renderMarkets();
-    connectStream();
-  }catch(err){
-    const cachedMarkets=readCache("markets"),cachedStats=readCache("stats");
-    if(cachedMarkets?.value?.length){
-      markets=cachedMarkets.value;
-      if(cachedStats?.value){latestStats=cachedStats.value;renderMetrics(latestStats);}
-      renderMarkets();
-      const when=new Date(cachedMarkets.savedAt);
-      setState(false,"Showing last successful snapshot from "+when.toLocaleString()+". Live refresh failed: "+err.message);
-      const updated=$("#lastUpdated");if(updated)updated.textContent="STALE · "+when.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
-      const notice=$(".data-notice");if(notice)notice.classList.add("is-stale");
-    }else{
-      markets=[];renderMarkets();setState(false,err.message+" No cached snapshot exists yet; retry will continue automatically.");
+    let marketStatus="offline",marketMessage="",marketTimestamp=null;
+    if(marketResult.status==="fulfilled"){
+      try{
+        const list=tokenList(marketResult.value);
+        if(!list.length)throw new Error("Market API returned an empty token list; preserving the previous snapshot.");
+        const normalized=list.map(normalize);
+        if(normalized.every(row=>!row.address&&!row.symbol))throw new Error("Market API returned malformed token records.");
+        markets=normalized;writeCache("markets",markets);
+        const total=toNum(marketResult.value?.total??marketResult.value?.pagination?.total??marketResult.value?.meta?.total);
+        $("#metricMarkets").textContent=count(total??list.length);
+        const foot=document.querySelectorAll(".metric-foot small")[0];if(foot)foot.textContent=total===null?"LOADED PAGE · TOTAL UNKNOWN":"TOTAL INDEXED";
+        marketStatus="live";marketMessage="Market records refreshed successfully through the Radar proxy.";marketTimestamp=Date.now();
+      }catch(error){marketMessage=error.message;}
+    }else marketMessage=marketResult.reason?.message||"Market request failed.";
+    if(marketStatus!=="live"){
+      const cached=readCache("markets");
+      if(cached?.value?.length){markets=cached.value;marketStatus="stale";marketTimestamp=cached.savedAt;marketMessage=marketMessage+" Showing the last valid market snapshot from "+new Date(cached.savedAt).toLocaleString()+".";}
+      else {markets=[];marketStatus="offline";marketMessage=marketMessage+" No cached market snapshot is available.";}
     }
-  }finally{if(btn)btn.disabled=false;}
+    if(statsResult.status==="fulfilled"){
+      const stats=statsResult.value;
+      if(stats&&typeof stats==="object"&&!Array.isArray(stats)){
+        latestStats=stats;writeCache("stats",stats);renderMetrics(stats,"live");
+      }else{
+        const cached=readCache("stats");latestStats=cached?.value||null;
+        renderMetrics(latestStats||{} ,cached?"stale":"offline",cached?.savedAt);
+      }
+    }else{
+      const cached=readCache("stats");
+      latestStats=cached?.value||null;
+      renderMetrics(latestStats||{},cached?"stale":"offline",cached?.savedAt);
+    }
+    setState(marketStatus,marketMessage,marketTimestamp);
+    renderMarkets();
+    if(marketStatus==="live")connectStream();
+    else if(!stream)startFeedPolling();
+    const statsFoot=document.querySelectorAll(".metric-foot small")[1];
+    if(statsFoot&&statsResult.status!=="fulfilled"&&!readCache("stats"))statsFoot.textContent="STATS UNAVAILABLE";
+  }finally{refreshInFlight=false;if(btn)btn.disabled=false;}
 }
 async function lookupWallet(){
   const input=$("#walletInput").value.trim(),out=$("#walletResult");
   if(!/^0x[a-fA-F0-9]{40}$/.test(input)){out.textContent="Enter a valid EVM wallet address (0x followed by 40 hexadecimal characters).";return;}
   out.textContent="Checking indexed wallet activity…";
-  try{
-    const [holdings,trades,launches]=await Promise.all([
-      api("/api/wallets/"+input+"/holdings").catch(()=>null),
-      api("/api/wallets/"+input+"/trades").catch(()=>null),
-      api("/api/wallets/"+input+"/launches").catch(()=>null)
-    ]);
-    if(!holdings&&!trades&&!launches)throw new Error("Wallet endpoints are not responding on the current API host.");
-    const asRows=value=>Array.isArray(value)?value:(Array.isArray(value?.holdings)?value.holdings:Array.isArray(value?.trades)?value.trades:Array.isArray(value?.launches)?value.launches:Array.isArray(value?.tokens)?value.tokens:Array.isArray(value?.data)?value.data:[]);
-    const h=asRows(holdings), t=asRows(trades), l=asRows(launches);
-    out.innerHTML='<div class="wallet-summary"><b>'+esc(short(input))+'</b><span>Holdings: '+count(h.length)+'</span><span>Recent trades: '+count(t.length)+'</span><span>Launches: '+count(l.length)+'</span></div><p>These are indexed market-activity results, not Season 2 points. <a href="https://montra.exchange/airdrop/" target="_blank" rel="noreferrer">Check official points ↗</a></p>';
-  }catch(e){
-    out.textContent=e.message+" You can still check Season 2 points on Montra's official page.";
-    out.innerHTML=esc(e.message)+' <a href="https://montra.exchange/airdrop/" target="_blank" rel="noreferrer">Open official points checker ↗</a>';
+  const paths=["holdings","trades","launches"];
+  const results=await Promise.all(paths.map(async key=>{try{return {key,rows:await api("/api/wallets/"+input+"/"+key),ok:true};}catch(error){return {key,rows:null,ok:false,error:error.message};}}));
+  const parseRows=(value,key)=>{
+    if(Array.isArray(value))return value;
+    for(const field of [key,"items","tokens","data"])if(Array.isArray(value?.[field]))return value[field];
+    return null;
+  };
+  const parsed=results.map(result=>({...result,items:result.ok?parseRows(result.rows,result.key):null}));
+  if(parsed.every(item=>!item.ok||item.items===null)){
+    out.textContent="Wallet activity endpoints are unavailable or returned unsupported data. No zero balances or activity counts are assumed. Check Season 2 points on Montra's official checker.";
+    return;
   }
+  const line=(key,label)=>{const item=parsed.find(x=>x.key===key);return "<span>"+label+": "+(item?.items===null?"Unavailable":count(item.items.length))+"</span>";};
+  const errors=parsed.filter(x=>!x.ok||x.items===null).map(x=>x.key+" unavailable");
+  out.innerHTML='<div class="wallet-summary"><b>'+esc(short(input))+'</b>'+line("holdings","Holdings")+line("trades","Recent trades")+line("launches","Launches")+'</div><p>Retrieved '+new Date().toLocaleString()+'. '+(errors.length?"Partial result: "+esc(errors.join(", "))+ ". ":"")+"Source: Montra public API proxy. These are market-activity results, not Season 2 points. <a href="https://montra.exchange/airdrop/" target="_blank" rel="noreferrer">Check official points ↗</a></p>";
 }
 function init(){
   renderArchive();renderPoints();renderFeed();renderMarkets();
@@ -223,5 +300,9 @@ function init(){
   $("#menuBtn").addEventListener("click",()=>$(".main-nav").classList.toggle("open"));
   document.querySelectorAll(".nav-link").forEach(a=>a.addEventListener("click",()=>$(".main-nav").classList.remove("open")));
   refresh();pollTimer=setInterval(refresh,API_POLL_MS);
+  document.addEventListener("visibilitychange",()=>{if(document.hidden){if(stream){stream.close();stream=null;}if(streamRetryTimer){clearTimeout(streamRetryTimer);streamRetryTimer=null;}stopFeedPolling();}else{refresh();connectStream();}});
+  window.addEventListener("online",()=>{refresh();connectStream();});
+  window.addEventListener("offline",()=>{if(stream){stream.close();stream=null;}stopFeedPolling();setFeedStatus("offline");});
+  window.addEventListener("beforeunload",()=>{clearInterval(pollTimer);stopStream();});
 }
 document.addEventListener("DOMContentLoaded",init);

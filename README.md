@@ -6,7 +6,9 @@ An independent, mobile-friendly intelligence dashboard for the Montra ecosystem.
 
 - Vibrant, responsive dashboard UI.
 - Public market API adapter targeting the current official API host.
-- Token discovery polling and an SSE trade-stream connection, both only labelled live after successful connection.
+- Token discovery and stats refresh independently with bounded retries, `Retry-After` support, and separate persistent last-good snapshots.
+- SSE trade stream reconnects with backoff; after repeated failures the feed switches to explicitly labelled market-snapshot polling (not fabricated individual trades).
+- Market, stats, wallet, and feed states distinguish live, stale, partial, and unavailable data.
 - Official points-checker link; no fabricated points scores.
 - Weekly market Top 10 snapshots are captured automatically by GitHub Actions and committed as dated JSON; the first capture begins the archive. Early-discoverer rankings remain in preview until timestamped on-chain trade history is indexed.
 

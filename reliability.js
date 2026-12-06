@@ -36,7 +36,7 @@
   function validStats(payload) {
     if (!payload || typeof payload !== "object" || Array.isArray(payload)) return false;
     const source = payload.stats && typeof payload.stats === "object" ? payload.stats : payload;
-    return ["tokens", "launches", "totalTokens", "total", "holders", "totalHolders", "swaps", "trades", "volume24hUsd", "volume24h"]
+    return ["tokens", "tokensLaunched", "launches", "totalTokens", "total", "holders", "totalHolders", "swaps", "trades", "volume24hUsd", "volume24h"]
       .some(key => source[key] !== undefined && source[key] !== null && source[key] !== "");
   }
   function readSnapshot(storage, key, prefix = "montra-radar:v1:") {

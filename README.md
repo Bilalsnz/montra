@@ -8,7 +8,7 @@ An independent, mobile-friendly intelligence dashboard for the Montra ecosystem.
 - Public market API adapter targeting the current official API host.
 - Token discovery polling and an SSE trade-stream connection, both only labelled live after successful connection.
 - Official points-checker link; no fabricated points scores.
-- Historical Top 10 and early-discoverer sections remain explicitly preview/proposed until verified historical data and persistent storage exist.
+- Weekly market Top 10 snapshots are captured automatically by GitHub Actions and committed as dated JSON; the first capture begins the archive. Early-discoverer rankings remain in preview until timestamped on-chain trade history is indexed.
 
 ## Data integrity
 

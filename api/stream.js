@@ -1,3 +1,31 @@
+async function probeStream(res) {
+  let lastError = null;
+  for (const url of UPSTREAMS) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 8000);
+    try {
+      const response = await fetch(url, { headers: { Accept: "text/event-stream" }, signal: controller.signal });
+      const valid = response.ok && (response.headers.get("content-type") || "").includes("text/event-stream") && !!response.body;
+      await response.body?.cancel().catch(() => {});
+      if (valid) {
+        res.statusCode = 200;
+        res.setHeader("Content-Type", "application/json; charset=utf-8");
+        res.setHeader("Cache-Control", "no-store");
+        return res.end(JSON.stringify({ status: "connected", upstreamHost: new URL(url).host, checkedAt: new Date().toISOString() }));
+      }
+      lastError = new Error("Upstream did not return a valid event stream");
+    } catch (error) {
+      lastError = error;
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+  res.statusCode = 503;
+  res.setHeader("Content-Type", "application/json; charset=utf-8");
+  res.setHeader("Cache-Control", "no-store");
+  return res.end(JSON.stringify({ status: "offline", retryable: true, detail: lastError?.name === "AbortError" ? "Stream probe timed out" : String(lastError?.message || "Stream unavailable") }));
+}
+
 const UPSTREAMS = ["https://api.montraxyz.com/api/stream", "https://api.montramarkets.xyz/api/stream"];
 
 module.exports = async function handler(req, res) {
@@ -7,6 +35,8 @@ module.exports = async function handler(req, res) {
     res.setHeader("Cache-Control", "no-store");
     return res.end("Method not allowed");
   }
+
+  if (req.query?.probe === "1") return probeStream(res);
 
   const controller = new AbortController();
   let reader = null;

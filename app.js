@@ -9,7 +9,7 @@ const short = v => v ? String(v).slice(0,6)+"…"+String(v).slice(-4) : "—";
 const usd = v => { const n=toNum(v); if(n===null||!Number.isFinite(n)) return "—"; return n>=1e9?"$"+(n/1e9).toFixed(2)+"B":n>=1e6?"$"+(n/1e6).toFixed(2)+"M":n>=1e3?"$"+(n/1e3).toFixed(1)+"K":"$"+n.toFixed(2); };
 const count = v => {const n=toNum(v);return n===null||!Number.isFinite(n)?"—":Math.round(n).toLocaleString();};
 const price = v => {const n=toNum(v);if(n===null||!Number.isFinite(n))return "—";return n<0.000001?n.toExponential(3):n<1?n.toPrecision(5):n.toLocaleString(undefined,{maximumFractionDigits:5});};
-let markets=[], marketTab="trending", feedFilter="all", stream=null, pollTimer=null, apiOnline=false;
+let markets=[], marketTab="trending", feedFilter="all", stream=null, pollTimer=null, apiOnline=false, marketDataState="offline";
 let latestStats=null, lastApiError="Waiting for first API check.";
 function toast(msg){const el=$("#toast");if(!el)return;el.textContent=msg;el.classList.add("show");clearTimeout(window.__toastTimer);window.__toastTimer=setTimeout(()=>el.classList.remove("show"),3000);}
 const CACHE_PREFIX = "montra-radar:v1:";
@@ -52,7 +52,7 @@ async function api(path,timeout=12000){
   throw lastError||new Error("Montra API request failed after retries.");
 }
 function setState(state,message,when){
-  apiOnline=state==="live"||state==="stale";lastApiError=message;
+  apiOnline=state==="live"||state==="stale";marketDataState=state;lastApiError=message;
   const notice=$(".data-notice");
   if(notice)notice.innerHTML='<span class="notice-icon">ⓘ</span><span><b>'+(state==="live"?"Market API live.":state==="stale"?"Market API stale.":"Market API unavailable.")+'</b> '+esc(message)+'</span>';
   notice?.classList.toggle("is-stale",state!=="live");
@@ -97,7 +97,7 @@ function renderMarkets(){
       return '<tr><td class="asset-cell"><span class="token-avatar">'+avatar+'</span><span class="asset-name">'+esc(t.symbol)+'<small>'+esc(t.name)+'</small></span></td><td>'+p+'</td><td class="'+(t.change===null?"":t.change>=0?"positive":"negative")+'">'+change+'</td><td>'+cap+'</td><td>'+vol+'</td><td>'+count(t.holders)+'</td><td><a class="row-link" href="https://montra.exchange/" target="_blank" rel="noreferrer" aria-label="Open Montra">↗</a></td></tr>';
     }).join("");
   }
-  $("#marketCount").textContent=apiOnline?"Showing "+rows.length+" indexed Montra markets":"No live market rows · API unavailable";
+  $("#marketCount").textContent=marketDataState==="live"?"Showing "+rows.length+" indexed Montra markets":marketDataState==="stale"?"Showing "+rows.length+" cached markets · STALE":"No live market rows · API unavailable";
 }
 function renderMetrics(stats,status="live",savedAt=null){
   const s=stats?.stats||stats||{};
@@ -110,7 +110,7 @@ function renderMetrics(stats,status="live",savedAt=null){
   $("#metricTrades").textContent=count(swaps);
   const foot=document.querySelectorAll(".metric-foot small");
   const label=status==="stale"?"STALE SNAPSHOT":status==="offline"?"UNAVAILABLE":"LIVE API";
-  if(foot.length>=4){foot[0].textContent="Market index";foot[1].textContent=vol24==null?"NOT SUPPLIED":label;foot[2].textContent=holders==null?"NOT SUPPLIED":label;foot[3].textContent=swaps==null?"NOT SUPPLIED":label;}
+  if(foot.length>=4){foot[0].textContent=tokens==null?"TOKEN TOTAL NOT SUPPLIED":label;foot[1].textContent=vol24==null?"NOT SUPPLIED":label;foot[2].textContent=holders==null?"NOT SUPPLIED":label;foot[3].textContent=swaps==null?"NOT SUPPLIED":label;}
   const metric=$("#metricMarkets");if(metric&&tokens!=null)metric.textContent=count(tokens);
   const statsStatus=$("#statsStatus");
   if(statsStatus)statsStatus.textContent=(status==="stale"?"STATS STALE":status==="offline"?"STATS UNAVAILABLE":"STATS LIVE")+(savedAt?" · "+new Date(savedAt).toLocaleTimeString():"");

@@ -39,5 +39,7 @@
     return ["tokens", "launches", "totalTokens", "total", "holders", "totalHolders", "swaps", "trades", "volume24hUsd", "volume24h"]
       .some(key => source[key] !== undefined && source[key] !== null && source[key] !== "");
   }
-  return { retryDelay, tokenRows, isAddress, eventKey, rows, validStats };
+  const api = { retryDelay, tokenRows, isAddress, eventKey, rows, validStats };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  root.MontraReliability = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);

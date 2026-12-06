@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d1b">
+  <meta name="description" content="Montra Radar — independent market intelligence for the Montra ecosystem.">
+  <title>Montra Radar — Ecosystem Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <header class="topbar">
+    <a class="brand" href="#overview" aria-label="Montra Radar home"><span class="brand-mark">M<span>✳</span></span><span class="brand-name">MONTRA<span>RADAR</span></span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a class="nav-link active" href="#overview">Overview</a><a class="nav-link" href="#markets">Markets</a><a class="nav-link" href="#archive">Top 10 archive</a><a class="nav-link" href="#points">Points intel</a><a class="nav-link" href="#discoverers">Discoverers</a>
+    </nav>
+    <div class="top-actions"><span class="network-pill"><i></i> ELYSIUM · 99901</span><button class="icon-btn" id="refreshBtn" aria-label="Refresh data" title="Refresh">↻</button><button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button></div>
+  </header>
+
+  <main class="shell">
+    <section class="hero" id="overview">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span> INDEPENDENT ECOSYSTEM INTELLIGENCE <span class="live-tag"><i></i> RADAR ONLINE</span></div>
+        <h1>See the signal.<br><em>Not just the noise.</em></h1>
+        <p class="hero-sub">A sharper view of markets, momentum and on-chain activity across the Montra ecosystem.</p>
+        <div class="hero-cta"><a class="button button-primary" href="#markets">Explore markets <span>↗</span></a><a class="button button-ghost" href="#archive">Open the archive <span>→</span></a></div>
+      </div>
+      <div class="hero-orbit" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit-core">M<span>✳</span></div><div class="orbit-chip chip-one">MARKET PULSE <b>LIVE</b></div><div class="orbit-chip chip-two">CHAIN <b>99901</b></div><div class="orbit-chip chip-three">SIGNAL <b>DETECTED</b></div></div>
+    </section>
+
+    <div class="notice-row"><div class="data-notice"><span class="notice-icon">ⓘ</span><span><b>Preview mode.</b> Sample figures are illustrative until the official API endpoints are verified and connected.</span></div><div class="updated" id="lastUpdated">LAST CHECK · —</div></div>
+
+    <section class="metric-grid" aria-label="Ecosystem metrics">
+      <article class="metric-card metric-violet"><div class="metric-top"><span>MARKETS TRACKED</span><span class="metric-icon">◈</span></div><strong id="metricMarkets">—</strong><div class="metric-foot"><span class="metric-dot"></span> Market index <small>preview data</small></div><div class="metric-glow"></div></article>
+      <article class="metric-card metric-cyan"><div class="metric-top"><span>24H VOLUME</span><span class="metric-icon">↗</span></div><strong id="metricVolume">—</strong><div class="metric-foot"><span class="metric-dot"></span> Rolling activity <small>preview data</small></div><div class="metric-glow"></div></article>
+      <article class="metric-card metric-pink"><div class="metric-top"><span>ACTIVE HOLDERS</span><span class="metric-icon">◎</span></div><strong id="metricHolders">—</strong><div class="metric-foot"><span class="metric-dot"></span> Across indexed markets <small>preview data</small></div><div class="metric-glow"></div></article>
+      <article class="metric-card metric-lime"><div class="metric-top"><span>LIVE TRADE TAPE</span><span class="metric-icon">⌁</span></div><strong id="metricTrades">—</strong><div class="metric-foot"><span class="metric-dot"></span> Stream status <small id="streamStatus">not connected</small></div><div class="metric-glow"></div></article>
+    </section>
+
+    <section class="section-block" id="markets">
+      <div class="section-heading"><div><div class="section-kicker">01 / MARKET PULSE</div><h2>Markets in motion<span class="heading-period">.</span></h2></div><div class="section-side">Scan the ecosystem. Find what is moving.</div></div>
+      <div class="panel market-panel">
+        <div class="panel-toolbar"><div class="tab-group" role="tablist"><button class="tab active" data-market-tab="trending">Trending</button><button class="tab" data-market-tab="gainers">Top gainers</button><button class="tab" data-market-tab="volume">By volume</button></div><label class="search-wrap"><span>⌕</span><input id="marketSearch" type="search" placeholder="Search token or ticker…" aria-label="Search markets"></label></div>
+        <div class="table-wrap"><table class="data-table"><thead><tr><th>ASSET</th><th>PRICE</th><th>24H CHANGE</th><th>MARKET CAP</th><th>24H VOLUME</th><th>HOLDERS</th><th></th></tr></thead><tbody id="marketRows"></tbody></table></div>
+        <div class="panel-bottom"><span id="marketCount">Showing preview markets</span><span class="source-label">SOURCE · SAMPLE DATA</span></div>
+      </div>
+    </section>
+
+    <section class="two-col section-block" id="archive">
+      <div>
+        <div class="section-heading compact"><div><div class="section-kicker">02 / RANKINGS</div><h2>Top 10 archive<span class="heading-period">.</span></h2></div></div>
+        <div class="panel archive-panel"><div class="archive-head"><div><span class="tiny-label">WEEKLY SNAPSHOT</span><h3>Leaderboard history</h3></div><select id="weekSelect" aria-label="Select archive week"><option value="current">Current preview</option><option value="previous">Previous preview</option></select></div><div id="archiveRows" class="rank-list"></div><div class="panel-bottom"><span>Historical rankings require verified snapshots.</span><span class="source-label">PREVIEW</span></div></div>
+      </div>
+      <div id="points">
+        <div class="section-heading compact"><div><div class="section-kicker">03 / CAMPAIGN INTEL</div><h2>Points watch<span class="heading-period">.</span></h2></div></div>
+        <div class="panel points-panel"><div class="points-head"><div><span class="tiny-label">SEASON POINTS</span><h3>Top accounts</h3></div><span class="badge badge-purple">DEMO DATA</span></div><div id="pointsRows" class="points-list"></div><div class="lookup"><label for="walletInput">WALLET LOOKUP</label><div class="lookup-control"><input id="walletInput" placeholder="0x… paste wallet address" spellcheck="false"><button id="lookupBtn" aria-label="Look up wallet">→</button></div><div id="walletResult" class="lookup-result">Enter an address to inspect the sample lookup experience.</div></div></div>
+      </div>
+    </section>
+
+    <section class="section-block" id="discoverers">
+      <div class="section-heading"><div><div class="section-kicker">04 / EARLY SIGNAL</div><h2>Discoverer intelligence<span class="heading-period">.</span></h2></div><div class="section-side">A research view of wallets active before a market gains attention.</div></div>
+      <div class="discover-grid"><article class="discover-card discover-feature"><div class="feature-orb">✳</div><span class="tiny-label">COMING INTO FOCUS</span><h3>Find the wallets<br>that move early.</h3><p>We’re designing a transparent ranking from timestamped on-chain swaps and later market milestones — not guesses or unverified labels.</p><div class="feature-status"><i></i> Awaiting historical trade indexing</div></article><article class="discover-card"><span class="tiny-label">METHODOLOGY</span><div class="method-number">01</div><h3>First activity</h3><p>Identify the earliest eligible buy-side interactions for each token from indexed transactions.</p></article><article class="discover-card"><span class="tiny-label">METHODOLOGY</span><div class="method-number">02</div><h3>Outcome window</h3><p>Track whether a token later enters a defined market-cap or weekly ranking milestone.</p></article><article class="discover-card"><span class="tiny-label">METHODOLOGY</span><div class="method-number">03</div><h3>Repeat accuracy</h3><p>Rank repeat early activity with disclosed windows, minimum sample sizes and anti-sybil caveats.</p></article></div>
+    </section>
+
+    <section class="section-block" id="activity">
+      <div class="section-heading"><div><div class="section-kicker">05 / LIVE FEED</div><h2>Daily radar<span class="heading-period">.</span></h2></div><div class="section-side">A running log of notable ecosystem activity.</div></div>
+      <div class="panel feed-panel"><div class="feed-toolbar"><div class="feed-filters"><button class="feed-filter active" data-feed-filter="all">All activity</button><button class="feed-filter" data-feed-filter="launch">Launches</button><button class="feed-filter" data-feed-filter="market">Market moves</button><button class="feed-filter" data-feed-filter="volume">Volume</button></div><span class="badge badge-live"><i></i> SAMPLE FEED</span></div><div id="feedRows" class="feed-list"></div><div class="panel-bottom"><span>Live stream will activate after endpoint verification.</span><span class="source-label">NOT LIVE YET</span></div></div>
+    </section>
+
+    <footer class="footer"><a class="brand footer-brand" href="#overview"><span class="brand-mark">M<span>✳</span></span><span class="brand-name">MONTRA<span>RADAR</span></span></a><span>Independent ecosystem intelligence · Not affiliated with Montra.</span><a href="https://montra.exchange/" target="_blank" rel="noreferrer">MONTRA EXCHANGE ↗</a></footer>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>

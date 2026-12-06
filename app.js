@@ -244,8 +244,7 @@ async function refresh(){
     }
     setState(marketStatus,marketMessage,marketTimestamp);
     renderMarkets();
-    if(marketStatus==="live")connectStream();
-    else if(!stream)startFeedPolling();
+    connectStream();
     const statsFoot=document.querySelectorAll(".metric-foot small")[1];
     if(statsFoot&&statsResult.status!=="fulfilled"&&!readCache("stats"))statsFoot.textContent="STATS UNAVAILABLE";
   }finally{refreshInFlight=false;if(btn)btn.disabled=false;}
@@ -277,7 +276,7 @@ function init(){
   $("#menuBtn").addEventListener("click",()=>$(".main-nav").classList.toggle("open"));
   document.querySelectorAll(".nav-link").forEach(a=>a.addEventListener("click",()=>$(".main-nav").classList.remove("open")));
   refresh();pollTimer=setInterval(refresh,API_POLL_MS);
-  document.addEventListener("visibilitychange",()=>{if(document.hidden){if(stream){stream.close();stream=null;}if(streamRetryTimer){clearTimeout(streamRetryTimer);streamRetryTimer=null;}stopFeedPolling();}else{refresh();connectStream();}});
+  document.addEventListener("visibilitychange",()=>{if(document.hidden){if(stream){stream.close();stream=null;}if(streamRetryTimer){clearTimeout(streamRetryTimer);streamRetryTimer=null;}stopFeedPolling();setFeedStatus("offline");}else{refresh();connectStream();}});
   window.addEventListener("online",()=>{refresh();connectStream();});
   window.addEventListener("offline",()=>{if(stream){stream.close();stream=null;}stopFeedPolling();setFeedStatus("offline");});
   window.addEventListener("beforeunload",()=>{clearInterval(pollTimer);stopStream();});

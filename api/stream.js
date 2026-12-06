@@ -1,4 +1,4 @@
-const UPSTREAM = "https://api.montraxyz.com/api/stream";
+const UPSTREAM = "https://api.montramarkets.xyz/api/stream";
 
 module.exports = async function handler(req, res) {
   if (req.method !== "GET") {

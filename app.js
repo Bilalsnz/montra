@@ -235,18 +235,12 @@ async function refresh(){
       if(Array.isArray(cached?.value)&&cached.value.length){markets=cached.value;marketStatus="stale";marketTimestamp=cached.savedAt;marketMessage=marketMessage+" Showing the last valid market snapshot from "+new Date(cached.savedAt).toLocaleString()+".";}
       else {markets=[];marketStatus="offline";marketMessage=marketMessage+" No cached market snapshot is available.";}
     }
-    if(statsResult.status==="fulfilled"){
-      const stats=statsResult.value;
-      if(stats&&typeof stats==="object"&&!Array.isArray(stats)){
-        latestStats=stats;writeCache("stats",stats);renderMetrics(stats,"live");
-      }else{
-        const cached=readCache("stats");latestStats=cached?.value||null;
-        renderMetrics(latestStats||{} ,cached?"stale":"offline",cached?.savedAt);
-      }
+    if(statsResult.status==="fulfilled"&&window.MontraReliability.validStats(statsResult.value)){
+      latestStats=statsResult.value;writeCache("stats",latestStats);renderMetrics(latestStats,"live");
     }else{
       const cached=readCache("stats");
-      latestStats=cached?.value||null;
-      renderMetrics(latestStats||{},cached?"stale":"offline",cached?.savedAt);
+      latestStats=window.MontraReliability.validStats(cached?.value)?cached.value:null;
+      renderMetrics(latestStats||{},latestStats?"stale":"offline",latestStats?cached.savedAt:null);
     }
     setState(marketStatus,marketMessage,marketTimestamp);
     renderMarkets();

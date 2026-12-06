@@ -23,6 +23,8 @@ test("trade event deduplication key includes transaction and log index", () => {
 });
 test("wallet result parsing distinguishes empty arrays from unavailable data", () => {
   assert.deepEqual(reliability.rows({ holdings: [] }, "holdings"), []);
+  assert.deepEqual(reliability.rows({ trades: [] }, "trades"), []);
+  assert.deepEqual(reliability.rows({ tokens: [], total: 0 }, "launches"), []);
   assert.equal(reliability.rows({ error: "offline" }, "holdings"), null);
 });
 test("stats validation rejects empty and malformed responses", () => {

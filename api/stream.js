@@ -1,4 +1,4 @@
-const UPSTREAM = "https://api.montramarkets.xyz/api/stream";
+const UPSTREAMS = ["https://api.montraxyz.com/api/stream", "https://api.montramarkets.xyz/api/stream"];
 
 module.exports = async function handler(req, res) {
   if (req.method !== "GET") {
@@ -11,11 +11,20 @@ module.exports = async function handler(req, res) {
   try {
     const headers = { Accept: "text/event-stream", "Cache-Control": "no-cache" };
     if (req.headers["last-event-id"]) headers["Last-Event-ID"] = req.headers["last-event-id"];
-    const upstream = await fetch(UPSTREAM, { headers, signal: controller.signal });
-    if (!upstream.ok || !upstream.body) {
-      res.statusCode = upstream.status || 502;
+    let upstream = null;
+    for (const url of UPSTREAMS) {
+      try {
+        const candidate = await fetch(url, { headers, signal: controller.signal });
+        if (candidate.ok && candidate.body) { upstream = candidate; break; }
+        await candidate.body?.cancel().catch(() => {});
+      } catch (error) {
+        if (controller.signal.aborted) throw error;
+      }
+    }
+    if (!upstream) {
+      res.statusCode = 502;
       res.setHeader("Content-Type", "text/plain; charset=utf-8");
-      return res.end("Montra trade stream unavailable");
+      return res.end("Montra trade stream unavailable from documented or compatibility API hosts");
     }
     res.statusCode = 200;
     res.setHeader("Content-Type", "text/event-stream; charset=utf-8");

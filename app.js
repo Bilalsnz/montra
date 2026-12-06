@@ -13,17 +13,28 @@ const price = v => {const n=toNum(v);if(n===null||!Number.isFinite(n))return "â€
 let markets=[], marketTab="trending", feedFilter="all", stream=null, pollTimer=null, apiOnline=false;
 let latestStats=null, lastApiError="Waiting for first API check.";
 function toast(msg){const el=$("#toast");if(!el)return;el.textContent=msg;el.classList.add("show");clearTimeout(window.__toastTimer);window.__toastTimer=setTimeout(()=>el.classList.remove("show"),3000);}
-async function api(path,timeout=12000){
+const CACHE_PREFIX = "montra-radar:v1:";
+function readCache(key){
+  try { const value=localStorage.getItem(CACHE_PREFIX+key); return value?JSON.parse(value):null; } catch { return null; }
+}
+function writeCache(key,value){
+  try { localStorage.setItem(CACHE_PREFIX+key,JSON.stringify({savedAt:new Date().toISOString(),value})); } catch {}
+}
+async function api(path,timeout=15000){
   const ctl=new AbortController(), timer=setTimeout(()=>ctl.abort(),timeout);
   try{
-    const res=await fetch(API_BASE+path,{method:"GET",headers:{Accept:"application/json"},signal:ctl.signal,cache:"no-store"});
-    if(!res.ok)throw new Error("HTTP "+res.status+" from "+path);
-    const type=res.headers.get("content-type")||"";
-    if(!type.includes("json")&&!path.includes("/stream"))throw new Error("Unexpected response type from "+path);
-    return await res.json();
+    const url="/api/montra?path="+encodeURIComponent(path.split("?")[0]);
+    const urlSearch=new URLSearchParams();\n    const query=path.includes("?")?new URLSearchParams(path.split("?")[1]):new URLSearchParams();
+    query.forEach((value,key)=>urlSearch.set(key,value));
+    const requestUrl=url+(urlSearch.size?"&"+urlSearch.toString():"");
+    const res=await fetch(requestUrl,{method:"GET",headers:{Accept:"application/json"},signal:ctl.signal,cache:"no-store"});
+    const body=await res.json().catch(()=>({}));
+    if(!res.ok)throw new Error(body.detail||body.error||("HTTP "+res.status+" from Montra proxy"));
+    if(!body||!("data" in body))throw new Error("Montra proxy returned an unexpected response.");
+    return body.data;
   }catch(e){
-    if(e.name==="AbortError")throw new Error("Request timed out contacting Montra's API.");
-    if(e instanceof TypeError)throw new Error("Browser could not reach the API (network, DNS or CORS).");
+    if(e.name==="AbortError")throw new Error("Request timed out contacting the Montra data service.");
+    if(e instanceof TypeError)throw new Error("The Montra Radar data service could not be reached.");
     throw e;
   }finally{clearTimeout(timer);}
 }
@@ -105,7 +116,7 @@ function renderFeed(){
 function addFeed(item){window.__feed=window.__feed||[];window.__feed.unshift(item);window.__feed=window.__feed.slice(0,40);renderFeed();}
 function connectStream(){
   if(stream||!window.EventSource)return;
-  stream=new EventSource(API_BASE+"/api/stream");
+  stream=new EventSource("/api/stream");
   stream.onopen=()=>{$("#streamStatus").textContent="connected";const badge=document.querySelector(".badge-live");if(badge)badge.innerHTML='<i></i> LIVE STREAM';};
   stream.addEventListener("trade",e=>{
     let t;try{t=JSON.parse(e.data)}catch{return;}
@@ -119,18 +130,30 @@ function connectStream(){
 async function refresh(){
   const btn=$("#refreshBtn");if(btn)btn.disabled=true;
   try{
-    // Token route shape is validated before any result is called live.
     const [tokenPayload,statsPayload]=await Promise.all([
       api("/api/tokens?sort=trending&limit=50"),
       api("/api/stats").catch(()=>null)
     ]);
     const list=tokenList(tokenPayload);
     markets=list.map(normalize);
-    if(statsPayload){latestStats=statsPayload;renderMetrics(statsPayload);}
-    renderMarkets();setState(true,"Token index loaded. Fields not returned by the API remain unavailable rather than being estimated.");
+    writeCache("markets",markets);
+    if(statsPayload){latestStats=statsPayload;renderMetrics(statsPayload);writeCache("stats",statsPayload);}
+    renderMarkets();
+    setState(true,"Live market data received through Montra Radar's server-side proxy. Cached snapshots are retained if the upstream API goes offline.");
     connectStream();
   }catch(err){
-    markets=[];renderMarkets();setState(false,err.message+" Check the documented endpoint/host compatibility; retry is safe.");
+    const cachedMarkets=readCache("markets"),cachedStats=readCache("stats");
+    if(cachedMarkets?.value?.length){
+      markets=cachedMarkets.value;
+      if(cachedStats?.value){latestStats=cachedStats.value;renderMetrics(latestStats);}
+      renderMarkets();
+      const when=new Date(cachedMarkets.savedAt);
+      setState(false,"Showing last successful snapshot from "+when.toLocaleString()+". Live refresh failed: "+err.message);
+      const updated=$("#lastUpdated");if(updated)updated.textContent="STALE Â· "+when.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
+      const notice=$(".data-notice");if(notice)notice.classList.add("is-stale");
+    }else{
+      markets=[];renderMarkets();setState(false,err.message+" No cached snapshot exists yet; retry will continue automatically.");
+    }
   }finally{if(btn)btn.disabled=false;}
 }
 async function lookupWallet(){

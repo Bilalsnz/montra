@@ -52,6 +52,8 @@ function setState(state,message,when){
   if(updated)updated.textContent=(state==="live"?"MARKET LIVE · ":state==="stale"?"MARKET STALE · ":"MARKET OFFLINE · ")+(when?new Date(when).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"}):new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"}));
   const label=$("#markets .source-label");
   if(label)label.textContent=state==="live"?"SOURCE · MONTRA API":state==="stale"?"SOURCE · LAST SNAPSHOT":"SOURCE · UNAVAILABLE";
+  const marketFoot=document.querySelectorAll(".metric-foot small")[0];
+  if(marketFoot)marketFoot.textContent=state==="live"?"LIVE MARKET INDEX":state==="stale"?"STALE MARKET SNAPSHOT":"MARKET INDEX UNAVAILABLE";
 }
 function tokenList(payload){return window.MontraReliability.tokenRows(payload);}
 function normalize(t){
@@ -97,8 +99,7 @@ function renderMetrics(stats,status="live",savedAt=null){
   $("#metricTrades").textContent=count(swaps);
   const foot=document.querySelectorAll(".metric-foot small");
   const label=status==="stale"?"STALE SNAPSHOT":status==="offline"?"UNAVAILABLE":"LIVE API";
-  if(foot.length>=4){foot[0].textContent=tokens==null?"TOKEN TOTAL NOT SUPPLIED":label;foot[1].textContent=vol24==null?"NOT SUPPLIED":label;foot[2].textContent=holders==null?"NOT SUPPLIED":label;foot[3].textContent=swaps==null?"NOT SUPPLIED":label;}
-  const metric=$("#metricMarkets");if(metric&&tokens!=null)metric.textContent=count(tokens);
+  if(foot.length>=4){foot[1].textContent=vol24==null?"NOT SUPPLIED":label;foot[2].textContent=holders==null?"NOT SUPPLIED":label;foot[3].textContent=swaps==null?"NOT SUPPLIED":label;}
   const statsStatus=$("#statsStatus");
   if(statsStatus)statsStatus.textContent=(status==="stale"?"STATS STALE":status==="offline"?"STATS UNAVAILABLE":"STATS LIVE")+(savedAt?" · "+new Date(savedAt).toLocaleTimeString():"");
 }

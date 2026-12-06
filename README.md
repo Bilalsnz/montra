@@ -2,48 +2,35 @@
 
 An independent, mobile-friendly intelligence dashboard for the Montra ecosystem.
 
-## Current state
+## Current implementation
 
-This first commit is a polished, interactive frontend preview. The token rows, metrics, historical rankings, points and activity feed are **illustrative sample data**. They are clearly marked in the UI and must not be presented as live Montra data.
+- Vibrant, responsive dashboard UI.
+- Public market API adapter targeting the current official API host.
+- Token discovery polling and an SSE trade-stream connection, both only labelled live after successful connection.
+- Official points-checker link; no fabricated points scores.
+- Historical Top 10 and early-discoverer sections remain explicitly preview/proposed until verified historical data and persistent storage exist.
+
+## Data integrity
+
+- Never label sample data as live.
+- The current official API docs identify `https://api.montraxyz.com` as the base URL, no-key read access, and SSE live trades.
+- A community API reference lists detailed route shapes but names a different host, `https://api.montramarkets.xyz`. The app tests route compatibility against the current official host; if it fails, it stays in preview mode.
+- The documented market API does not expose the Season 2 points leaderboard. Points and wallet standing must not be inferred from trading data.
+- Historical rankings require dated, persistent snapshots. Do not fabricate prior weeks.
+- Show source and last-updated time; missing data is unavailable, not zero.
+- Respect 429 rate limits and back off.
 
 ## Run locally
 
-No build step is required.
-
-- Open `index.html` directly in a browser, or
-- Run a static server from the project root, for example `npx serve .`.
-
-## Deploy
-
-Import this repository into Vercel. It is a static site and requires no build command; the output is the repository root.
-
-## Data integration plan
-
-The official Montra documentation describes a public read API at `https://api.montraxyz.com`, with token, price, chart, trade, holder and platform-statistics data, plus an SSE live-trade stream. Exact route paths and response shapes must be verified against the live documentation before integration.
-
-- Market discovery and token details: pending route/schema verification.
-- Live trades: pending SSE route verification and reconnect/backoff handling.
-- Historical weekly Top 10: requires stored snapshots; do not fabricate prior weeks.
-- Points leaderboard and wallet lookup: requires an official, public and permitted source; not assumed to be available from the market API.
-- Early discoverer rankings: requires historical indexed swaps, timestamps, clear scoring rules and anti-sybil caveats.
-
-## Data integrity rules
-
-1. Never label sample data as live.
-2. Show source and last-updated time for every live dataset.
-3. Preserve historical snapshots with collection timestamps.
-4. Treat missing data as unavailable, not zero.
-5. Respect API rate limits and use exponential backoff on HTTP 429.
-6. Do not infer points or wallet identities from unrelated market activity.
-
-## Design
-
-Midnight-blue surfaces, electric blue/cyan/violet/magenta/lime accents, Space Grotesk display typography, DM Mono technical labels, responsive cards and reduced-motion support.
+Open `index.html` directly or run `npx serve .`.
 
 ## Official references
 
-- Montra: https://montra.exchange/
-- Public API documentation: https://montra.exchange/docs/api/
-- Builder documentation: https://montra.exchange/docs/build/
+- https://montra.exchange/
+- https://montra.exchange/airdrop/
+- https://montra.exchange/docs/api/
+- https://montra.exchange/docs/build/
+
+Research and source notes: [DATA_SOURCES.md](DATA_SOURCES.md)
 
 Not affiliated with Montra.

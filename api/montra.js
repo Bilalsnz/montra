@@ -1,8 +1,8 @@
 const UPSTREAMS = ["https://api.montraxyz.com", "https://api.montramarkets.xyz"];
 const ALLOWED = [
-  /^\\/api\\/tokens$/,
-  /^\\/api\\/stats$/,
-  /^\\/api\\/wallets\\/0x[a-fA-F0-9]{40}\\/(?:holdings|trades|launches)$/
+  new RegExp("^/api/tokens$"),
+  new RegExp("^/api/stats$"),
+  new RegExp("^/api/wallets/0x[a-fA-F0-9]{40}/(?:holdings|trades|launches)$")
 ];
 
 function json(res, status, body, headers = {}) {

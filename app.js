@@ -100,10 +100,30 @@ function renderMetrics(stats){
   const foot=document.querySelectorAll(".metric-foot small");
   if(foot.length>=3){foot[0].textContent=tokens==null?"not supplied by API":"live API";foot[1].textContent=vol24==null?"24h field unavailable":"live API";foot[2].textContent=holders==null?"not supplied by API":"live API";}
 }
-function renderArchive(){
-  $("#archiveRows").innerHTML='<div class="empty-state archive-empty"><b>No verified historical snapshots yet.</b><p>We will only add weekly rankings after recording a dated snapshot from Montra’s official Top 10 board. No invented weeks or token ranks.</p><a href="https://montra.exchange/airdrop/" target="_blank" rel="noreferrer">View official Montra leaderboard ↗</a></div>';
-  const select=$("#weekSelect");
-  if(select){select.innerHTML='<option value="">Verified snapshots only</option>';select.disabled=true;}
+async function renderArchive(){
+  const root=$("#archiveRows"),select=$("#weekSelect");
+  root.innerHTML='<div class="empty-state">Loading dated market snapshots…</div>';
+  try{
+    const response=await fetch("/data/market-archive/index.json",{cache:"no-store"});
+    if(!response.ok)throw new Error("No archived snapshots yet");
+    const index=await response.json(),snapshots=Array.isArray(index.snapshots)?index.snapshots:[];
+    if(!snapshots.length)throw new Error("No archived snapshots yet");
+    select.innerHTML=snapshots.map((item,i)=>'<option value="'+esc(item.file)+'" '+(i===0?"selected":"")+'>'+esc(item.week)+'</option>').join("");
+    select.disabled=false;
+    async function show(file){
+      const result=await fetch("/"+file.replace(/^\\//,""),{cache:"no-store"});
+      if(!result.ok)throw new Error("Snapshot file unavailable");
+      const snapshot=await result.json();
+      root.innerHTML=(snapshot.entries||[]).map(row=>'<div class="rank-row"><span class="rank-number">#'+count(row.rank)+'</span><span class="rank-token">'+esc(row.symbol||"—")+'<small>'+esc(row.name||"")+'</small></span><span class="rank-mcap">'+usd(row.marketCapUsd)+'</span><span class="rank-change">'+(row.change24hPct==null?"—":(row.change24hPct>0?"+":"")+Number(row.change24hPct).toFixed(2)+"%")+'</span></div>').join("")
+        +'<p class="lookup-result">Captured '+esc(new Date(snapshot.capturedAt).toLocaleString())+'. '+esc(snapshot.methodology||"Dated market snapshot.")+' <a href="https://montra.exchange/" target="_blank" rel="noreferrer">Official Montra ↗</a></p>';
+    }
+    select.onchange=()=>show(select.value).catch(error=>root.textContent=error.message);
+    await show(select.value);
+    const badge=document.querySelector("#archive .source-label");if(badge)badge.textContent="SOURCE · DATED MARKET SNAPSHOTS";
+  }catch(error){
+    root.innerHTML='<div class="empty-state archive-empty"><b>Archive is collecting its first verified snapshot.</b><p>The weekly capture runs automatically on Sunday. Each entry will be saved with its timestamp and source; no backfilled or invented rankings.</p><a href="https://montra.exchange/" target="_blank" rel="noreferrer">View live Montra markets ↗</a></div>';
+    if(select){select.innerHTML='<option value="">Awaiting first weekly capture</option>';select.disabled=true;}
+  }
 }
 function renderPoints(){
   const root=$("#pointsRows");

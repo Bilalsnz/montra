@@ -25,13 +25,17 @@ module.exports = async function handler(req, res) {
 
     for (const url of UPSTREAMS) {
       if (controller.signal.aborted) return;
-      const connectTimeout = setTimeout(() => controller.abort(), 10000);
+      const attemptController = new AbortController();
+      const abortAttempt = () => attemptController.abort();
+      controller.signal.addEventListener("abort", abortAttempt, { once: true });
+      const connectTimeout = setTimeout(() => attemptController.abort(), 10000);
       try {
-        const candidate = await fetch(url, { headers, signal: controller.signal });
+        const candidate = await fetch(url, { headers, signal: attemptController.signal });
         clearTimeout(connectTimeout);
         const type = candidate.headers.get("content-type") || "";
         if (candidate.ok && candidate.body && type.includes("text/event-stream")) {
           upstream = candidate;
+          controller.signal.removeEventListener("abort", abortAttempt);
           break;
         }
         lastError = new Error("Upstream did not return a valid event stream");
@@ -40,6 +44,8 @@ module.exports = async function handler(req, res) {
         clearTimeout(connectTimeout);
         lastError = error;
         if (controller.signal.aborted) break;
+      } finally {
+        controller.signal.removeEventListener("abort", abortAttempt);
       }
     }
 

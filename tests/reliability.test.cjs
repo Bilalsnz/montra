@@ -27,7 +27,7 @@ test("wallet result parsing distinguishes empty arrays from unavailable data", (
 });
 test("stats validation rejects empty and malformed responses", () => {
   assert.equal(reliability.validStats({}), false);
-  assert.equal(reliability.validStats({ stats: { volume24hUsd: 0 } }), true);
+  assert.equal(reliability.validStats({ stats: { volume24hUsd: 0 } }), true);\n  assert.equal(reliability.validStats({ tokensLaunched: 195709, swaps: 0 }), true);
   assert.equal(reliability.validStats({ volume24hUsd: null }), false);
 });
 test("market and stats snapshots are stored independently and preserve timestamps", () => {

@@ -12,7 +12,38 @@
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <div class="aurora-background" aria-hidden="true">
+    <div class="aurora-glow aurora-glow-one"></div>
+    <div class="aurora-glow aurora-glow-two"></div>
+    <svg class="light-trails" viewBox="0 0 1440 1200" preserveAspectRatio="xMidYMin slice" role="presentation">
+      <defs>
+        <linearGradient id="trail-spectrum" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#6c5cff"/>
+          <stop offset="24%" stop-color="#55dfff"/>
+          <stop offset="48%" stop-color="#8dff9a"/>
+          <stop offset="70%" stop-color="#ffd18a"/>
+          <stop offset="88%" stop-color="#ff79d2"/>
+          <stop offset="100%" stop-color="#7865ff"/>
+        </linearGradient>
+        <linearGradient id="trail-cool" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#6d68ff"/>
+          <stop offset="48%" stop-color="#58eaff"/>
+          <stop offset="100%" stop-color="#9bffb0"/>
+        </linearGradient>
+        <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="13"/>
+        </filter>
+      </defs>
+      <g fill="none" stroke-linecap="round">
+        <path d="M 30 -80 C 150 180, 170 340, 440 410 S 780 430, 760 680" stroke="url(#trail-spectrum)" stroke-width="15" opacity=".28" filter="url(#softGlow)"/>
+        <path d="M 30 -80 C 150 180, 170 340, 440 410 S 780 430, 760 680" stroke="url(#trail-spectrum)" stroke-width="2.5" opacity=".78"/>
+        <path d="M -120 250 C 40 470, 250 550, 470 700 S 720 850, 650 1200" stroke="url(#trail-cool)" stroke-width="13" opacity=".24" filter="url(#softGlow)"/>
+        <path d="M -120 250 C 40 470, 250 550, 470 700 S 720 850, 650 1200" stroke="url(#trail-cool)" stroke-width="2.5" opacity=".72"/>
+        <path d="M -100 650 C 180 780, 350 850, 400 1100" stroke="url(#trail-spectrum)" stroke-width="10" opacity=".22" filter="url(#softGlow)"/>
+        <path d="M -100 650 C 180 780, 350 850, 400 1100" stroke="url(#trail-spectrum)" stroke-width="2" opacity=".68"/>
+      </g>
+    </svg>
+  </div>
   <header class="topbar">
     <a class="brand" href="#overview" aria-label="Montra Radar home"><span class="brand-mark">M<span>✳</span></span><span class="brand-name">MONTRA<span>RADAR</span></span></a>
     <nav class="main-nav" aria-label="Main navigation">

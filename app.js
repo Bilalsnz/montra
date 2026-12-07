@@ -10,6 +10,11 @@ const usd = v => { const n=toNum(v); if(n===null||!Number.isFinite(n)) return "�
 const count = v => {const n=toNum(v);return n===null||!Number.isFinite(n)?"—":Math.round(n).toLocaleString();};
 const price = v => {const n=toNum(v);if(n===null||!Number.isFinite(n))return "—";return n<0.000001?n.toExponential(3):n<1?n.toPrecision(5):n.toLocaleString(undefined,{maximumFractionDigits:5});};
 let markets=[], marketTab="trending", feedFilter="all", stream=null, pollTimer=null, apiOnline=false, marketDataState="offline";
+const FAVORITES_KEY="montra-radar:favorites:v1";
+function loadFavorites(){try{const value=JSON.parse(localStorage.getItem(FAVORITES_KEY)||"[]");return new Map(value.filter(x=>x&&x.address).map(x=>[String(x.address).toLowerCase(),x]));}catch{return new Map();}}
+let favorites=loadFavorites();
+function saveFavorites(){try{localStorage.setItem(FAVORITES_KEY,JSON.stringify([...favorites.values()]));}catch{toast("Browser storage is full; favorite could not be saved.");}}
+function toggleFavorite(address){const key=String(address||"").toLowerCase();if(!key)return;const token=markets.find(x=>String(x.address).toLowerCase()===key)||favorites.get(key);if(!token)return;if(favorites.has(key)){favorites.delete(key);toast(token.symbol+" removed from saved tokens");}else{favorites.set(key,{...token,savedAt:Date.now()});toast(token.symbol+" saved to your watchlist");}saveFavorites();renderMarkets();}
 let latestStats=null, lastApiError="Waiting for first API check.";
 function toast(msg){const el=$("#toast");if(!el)return;el.textContent=msg;el.classList.add("show");clearTimeout(window.__toastTimer);window.__toastTimer=setTimeout(()=>el.classList.remove("show"),3000);}
 const CACHE_PREFIX = "montra-radar:v1:";
@@ -67,15 +72,17 @@ function normalize(t){
   };
 }
 function renderMarkets(){
+  const countBadge=$("#favoriteCount");if(countBadge)countBadge.textContent=favorites.size;
   const input=$("#marketSearch");
   const q=(input?.value||"").trim().toLowerCase();
-  let rows=markets.filter(t=>(t.symbol+" "+t.name+" "+t.address).toLowerCase().includes(q));
+  let rows=(marketTab==="favorites"?[...favorites.values()]:markets).filter(t=>(t.symbol+" "+t.name+" "+t.address).toLowerCase().includes(q));
   if(marketTab==="gainers")rows.sort((a,b)=>(b.change??-Infinity)-(a.change??-Infinity));
   if(marketTab==="volume")rows.sort((a,b)=>(b.volume24hUsd??-Infinity)-(a.volume24hUsd??-Infinity));
+  if(marketTab==="favorites")rows.sort((a,b)=>(b.savedAt||0)-(a.savedAt||0));
   const body=$("#marketRows");
   if(!body)return;
   if(!rows.length){
-    body.innerHTML='<tr><td colspan="7" class="empty-state">'+(apiOnline?"No tokens matched your search.":"Live markets could not be loaded. Use Refresh to retry; no sample tokens are being presented as real.")+'</td></tr>';
+    body.innerHTML='<tr><td colspan="8" class="empty-state">'+(marketTab==="favorites"?(q?"No saved tokens match your search.":"No saved tokens yet. Tap ☆ beside any market to add it here."):(apiOnline?"No tokens matched your search.":"Live markets could not be loaded. Use Refresh to retry; no sample tokens are being presented as real."))+'</td></tr>';
   }else{
     body.innerHTML=rows.map(t=>{
       const avatar=t.imageUrl?'<img src="'+esc(t.imageUrl)+'" alt="" loading="lazy">':esc(t.symbol.slice(0,1));
@@ -83,10 +90,11 @@ function renderMarkets(){
       const cap=t.marketCapUsd!==null?usd(t.marketCapUsd):usd(t.marketCap);
       const vol=t.volume24hUsd!==null?usd(t.volume24hUsd):"—";
       const change=t.change===null?"—":(t.change>0?"+":"")+t.change.toFixed(2)+"%";
-      return '<tr><td class="asset-cell"><span class="token-avatar">'+avatar+'</span><span class="asset-name">'+esc(t.symbol)+'<small>'+esc(t.name)+'</small></span></td><td>'+p+'</td><td class="'+(t.change===null?"":t.change>=0?"positive":"negative")+'">'+change+'</td><td>'+cap+'</td><td>'+vol+'</td><td>'+count(t.holders)+'</td><td><a class="row-link" href="https://montra.exchange/" target="_blank" rel="noreferrer" aria-label="Open Montra">↗</a></td></tr>';
+      return '<tr><td class="asset-cell"><span class="token-avatar">'+avatar+'</span><span class="asset-name">'+esc(t.symbol)+'<small>'+esc(t.name)+'</small></span></td><td>'+p+'</td><td class="'+(t.change===null?"":t.change>=0?"positive":"negative")+'">'+change+'</td><td>'+cap+'</td><td>'+vol+'</td><td>'+count(t.holders)+'</td><td><button class="favorite-btn '+(favorites.has(String(t.address).toLowerCase())?'is-saved':'')+'" data-favorite="'+esc(t.address)+'" aria-label="'+(favorites.has(String(t.address).toLowerCase())?'Remove from saved tokens':'Save token')+'" aria-pressed="'+favorites.has(String(t.address).toLowerCase())+'">'+(favorites.has(String(t.address).toLowerCase())?'★':'☆')+'</button></td><td><a class="row-link" href="https://montra.exchange/" target="_blank" rel="noreferrer" aria-label="Open Montra">↗</a></td></tr>';
     }).join("");
   }
-  $("#marketCount").textContent=marketDataState==="live"?"Showing "+rows.length+" indexed Montra markets":marketDataState==="stale"?"Showing "+rows.length+" cached markets · STALE":"No live market rows · API unavailable";
+  body.querySelectorAll("[data-favorite]").forEach(button=>button.addEventListener("click",()=>toggleFavorite(button.dataset.favorite)));
+  $("#marketCount").textContent=marketTab==="favorites"?rows.length+" saved tokens · stored in this browser":marketDataState==="live"?"Showing "+rows.length+" indexed Montra markets":marketDataState==="stale"?"Showing "+rows.length+" cached markets · STALE":"No live market rows · API unavailable";
 }
 function renderMetrics(stats,status="live",savedAt=null){
   const s=stats?.stats||stats||{};

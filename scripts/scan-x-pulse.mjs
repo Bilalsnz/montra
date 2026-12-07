@@ -77,12 +77,13 @@ function extractStatusIds(payload) {
   return [...found.values()];
 }
 
-async function searchMcp(provider, query) {
+async function searchMcp(provider, query, freshnessDate = null) {
   const parallel = provider === "parallel";
   const url = parallel ? PARALLEL_URL : EXA_URL;
+  const freshQuery = freshnessDate ? `${query} after:${freshnessDate}` : query;
   const args = parallel
-    ? { objective: `Find recent original public X/Twitter posts matching: ${query}`, search_queries: [query], session_id: "montra-radar-x-pulse" }
-    : { query, numResults: 20 };
+    ? { objective: `Find original public X/Twitter posts published on or after ${freshnessDate || "recently"} matching: ${query}`, search_queries: [query], session_id: "montra-radar-x-pulse" }
+    : { query: freshQuery, numResults: 20 };
   const payload = { jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: parallel ? "web_search" : "web_search_exa", arguments: args } };
   const response = await fetch(url, { method: "POST", headers: { Accept: "application/json, text/event-stream", "Content-Type": "application/json", "User-Agent": USER_AGENT }, body: JSON.stringify(payload), signal: AbortSignal.timeout(20000) });
   const raw = await response.text();
@@ -98,22 +99,31 @@ async function searchMcp(provider, query) {
   return extractStatusIds(parsed);
 }
 
-async function fetchSearch(query, limit = 20) {
+async function fetchSearch(query, limit = 20, freshnessDate = null) {
   const errors = [];
-  const combined = new Map();
-  const providers = [];
-  for (const provider of ["parallel", "exa"]) {
-    if (combined.size >= limit) break;
+  const results = await Promise.all(["parallel", "exa"].map(async provider => {
     try {
-      const hits = await searchMcp(provider, query);
+      const hits = await searchMcp(provider, query, freshnessDate);
       if (!hits.length) errors.push(`${provider}: no indexed X status URLs`);
-      else {
-        providers.push(provider);
-        for (const hit of hits) {
-          if (!combined.has(hit.id) && combined.size < limit) combined.set(hit.id, hit);
-        }
+      return { provider, hits };
+    } catch (error) {
+      errors.push(`${provider}: ${error.message}`);
+      return { provider, hits: [] };
+    }
+  }));
+  const providers = results.filter(result => result.hits.length).map(result => result.provider);
+  const combined = new Map();
+  // Alternate providers so one index cannot crowd out the other.
+  for (let index = 0; combined.size < limit; index++) {
+    let added = false;
+    for (const result of results) {
+      const hit = result.hits[index];
+      if (hit && !combined.has(hit.id) && combined.size < limit) {
+        combined.set(hit.id, hit);
+        added = true;
       }
-    } catch (error) { errors.push(`${provider}: ${error.message}`); }
+    }
+    if (!added) break;
   }
   if (!combined.size) throw new Error(errors.join(" | ") || "No free search backend returned results.");
   return { hits: [...combined.values()], provider: providers.join("+"), errors };
@@ -171,7 +181,7 @@ export async function buildSnapshot({ previous = { posts: [] }, now = new Date()
   const byId = new Map(prior.filter(p => p?.id && Date.parse(p.createdAt) >= cutoff).map(p => [String(p.id), p]));
   const queriesSucceeded = [], errors = [], providers = new Set();
   let keywordHits = 0;
-  let keywordPostCount = 0;
+  let keywordHydratedCount = 0;
   let hydrationFailures = 0;
   const seenHitIds = new Set();
 
@@ -181,7 +191,8 @@ export async function buildSnapshot({ previous = { posts: [] }, now = new Date()
     const remainingBudget = MAX_KEYWORD_HITS_PER_SCAN - keywordHits;
     const queryLimit = Math.min(Number(item.maxResults || 20), Math.max(1, Math.ceil(remainingBudget / remainingQueries)));
     try {
-      const result = await searcher(item.query, queryLimit);
+      const freshnessDate = new Date(cutoff).toISOString().slice(0, 10);
+      const result = await searcher(item.query, queryLimit, freshnessDate);
       queriesSucceeded.push(item.id || item.query);
       providers.add(result.provider || "public-web-index");
       const providerErrors = result.errors || [];
@@ -199,7 +210,7 @@ export async function buildSnapshot({ previous = { posts: [] }, now = new Date()
           if (item.requireTextMatch && !item.queryTerms?.some(term => post.text.toLowerCase().includes(String(term).toLowerCase()))) continue;
           const existing = byId.get(post.id);
           byId.set(post.id, existing ? { ...existing, ...post, firstSeenAt: existing.firstSeenAt || retrievedAt } : { ...post, firstSeenAt: retrievedAt });
-          keywordPostCount++;
+          keywordHydratedCount++;
         } catch (error) {
           queryHydrationFailures++;
           hydrationFailures++;
@@ -240,7 +251,7 @@ export async function buildSnapshot({ previous = { posts: [] }, now = new Date()
     schemaVersion: 2, source: "Keyless public web indexes (Xearch approach) + FxTwitter public syndication",
     retrievedAt, windowHours: WINDOW_HOURS, status: errors.length ? "partial" : "ok",
     scanMode, providers: [...providers], queriesSucceeded, queryErrors: errors,
-    keywordHitCount: keywordHits, keywordPostCount, hydrationFailures, postCount: posts.length, posts
+    keywordHitCount: keywordHits, keywordPostCount: posts.filter(post => (post.source || "").includes("Xearch")).length, keywordHydratedCount, hydrationFailures, postCount: posts.length, posts
   };
 }
 
@@ -250,7 +261,7 @@ async function main() {
   const snapshot = await buildSnapshot({ previous: readPrevious(previousPath) });
   fs.mkdirSync(path.dirname(outputPath), { recursive: true });
   fs.writeFileSync(outputPath, JSON.stringify(snapshot, null, 2) + "\n");
-  console.log(JSON.stringify({ status: snapshot.status, scanMode: snapshot.scanMode, providers: snapshot.providers, queriesSucceeded: snapshot.queriesSucceeded, queryErrors: snapshot.queryErrors, keywordHits: snapshot.keywordHitCount, keywordPosts: snapshot.keywordPostCount, hydrationFailures: snapshot.hydrationFailures, posts: snapshot.postCount, retrievedAt: snapshot.retrievedAt }, null, 2));
+  console.log(JSON.stringify({ status: snapshot.status, scanMode: snapshot.scanMode, providers: snapshot.providers, queriesSucceeded: snapshot.queriesSucceeded, queryErrors: snapshot.queryErrors, keywordHits: snapshot.keywordHitCount, keywordPosts: snapshot.keywordPostCount, keywordHydrated: snapshot.keywordHydratedCount, hydrationFailures: snapshot.hydrationFailures, posts: snapshot.postCount, retrievedAt: snapshot.retrievedAt }, null, 2));
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname)) main().catch(error => { console.error(error.message); process.exitCode = 1; });

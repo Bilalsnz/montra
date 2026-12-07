@@ -101,3 +101,35 @@ test("keyword scan enforces a global 20-hit budget and continues after individua
   assert.equal(limits.reduce((sum, value) => sum + value, 0), 20);
   assert.equal(limits.length, 5);
 });
+
+
+test("keyword relevance gate removes unrelated Elysium matches and stale indexed noise", async () => {
+  const { buildSnapshot } = await import("../scripts/scan-x-pulse.mjs");
+  const now = new Date("2026-12-07T13:00:00.000Z");
+  const source = "Xearch public web index + FxTwitter hydration";
+  const snapshot = await buildSnapshot({
+    now,
+    previous: { posts: [{
+      id: "old-noise", url: "https://x.com/Dune/status/old-noise",
+      text: "Elysium is a Hyperliquid L2", handle: "Dune",
+      createdAt: "2026-12-07T12:00:00.000Z", source, kind: "community-post"
+    }] },
+    keywords: [{
+      id: "elysium", query: "Elysium", maxResults: 20,
+      requireTextMatch: true,
+      queryTerms: ["montra", "montraxyz", "montra.exchange", "enter_elysium"]
+    }],
+    searcher: async () => ({ provider: "parallel", hits: [{ id: "noise" }, { id: "good" }] }),
+    hydrator: async hit => ({
+      id: hit.id, url: `https://x.com/${hit.id}/status/${hit.id}`,
+      text: hit.id === "noise" ? "Elysium is a Hyperliquid L2" : "Building with @Enter_Elysium and Montra",
+      author: hit.id === "noise" ? "Dune" : "Builder",
+      handle: hit.id === "noise" ? "Dune" : "builder",
+      createdAt: "2026-12-07T12:30:00.000Z", source, kind: "community-post"
+    }),
+    fallbackFetcher: async () => ({ posts: [], errors: [] })
+  });
+  assert.deepEqual(snapshot.posts.map(post => post.id), ["good"]);
+  assert.equal(snapshot.keywordPostCount, 1);
+  assert.equal(snapshot.keywordHydratedCount, 1);
+});

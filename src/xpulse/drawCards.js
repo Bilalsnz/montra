@@ -107,9 +107,11 @@ export async function drawCard(card,{format="3:4",scale=.5,avatars={}}={}) {
   DRAW[card.type](ctx,{...card.data,__m:card.meta},{W,H,avatars});
   ctx.restore();
   const ink=DARK.has(card.type)?C.cream:C.navy;
-  const source=card.meta.scanMode==="official-account-replies-fallback"?"FxTwitter · Montra-post reply fallback":card.meta.source;
-  ctx.fillStyle=ink;ctx.globalAlpha=.78;ctx.textAlign="left";ctx.font=F(500,25);
-  ctx.fillText(`LAST ${card.meta.hours}H · ${card.meta.count} POSTS · ${source}`,55,H-126);
+  ctx.fillStyle=ink;ctx.globalAlpha=.82;ctx.textAlign="left";ctx.font=F(600,23);
+  ctx.fillText(`SOURCE · FXTWITTER / FXEMBED · LAST ${card.meta.hours}H · ${card.meta.count} POSTS`,55,H-166);
+  if(card.meta.scanMode==="official-account-replies-fallback"){
+    ctx.font=F(500,20);ctx.fillText("REPLY FALLBACK · conversation under Montra posts, not all of X",55,H-128);
+  }
   ctx.globalAlpha=1;ctx.font=F(700,48);ctx.fillText("Montra Radar",55,H-62);
   ctx.textAlign="right";ctx.font=F(600,24);ctx.fillText("MONTRA-RADAR.VERCEL.APP/#XPULSE",W-55,H-64);
   return canvas;

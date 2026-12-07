@@ -1,7 +1,10 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const { EventEmitter } = require("node:events");
+const configuredApiUrl = process.env.MONTRA_API_URL;
+delete process.env.MONTRA_API_URL;
 const handler = require("../api/stream.js");
+if (configuredApiUrl !== undefined) process.env.MONTRA_API_URL = configuredApiUrl;
 
 function recorder({ backpressure = false } = {}) {
   const res = new EventEmitter();

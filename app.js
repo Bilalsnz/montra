@@ -367,8 +367,51 @@ function initXPulse(){
   });
 }
 
+
+const CAMPAIGNS_URL="/data/campaigns.json";
+let campaignFilter="all",campaignRows=[];
+function campaignStatus(campaign){
+  if(campaign.status==="announced")return "announced";
+  if(campaign.endDate){
+    const end=new Date(campaign.endDate+"T23:59:59Z");
+    if(Number.isFinite(end.getTime())&&end<Date.now())return "ended";
+  }
+  return campaign.status==="live"?"live":"upcoming";
+}
+function renderCampaigns(){
+  const root=$("#campaignGrid");if(!root)return;
+  const rows=campaignRows.filter(c=>campaignFilter==="all"?(campaignStatus(c)!=="ended"):campaignStatus(c)===campaignFilter);
+  const live=campaignRows.filter(c=>campaignStatus(c)==="live").length;
+  const countLabel=$("#campaignLiveCount");if(countLabel)countLabel.textContent=live+" live campaign"+(live===1?"":"s")+" · "+campaignRows.length+" tracked";
+  if(!rows.length){root.innerHTML='<div class="panel campaign-empty">No '+(campaignFilter==="live"?"live":campaignFilter)+" campaigns are currently listed. Check back after the next verified announcement.</div>';return;}
+  root.innerHTML=rows.map(c=>{
+    const status=campaignStatus(c),badge=status==="live"?"LIVE NOW":status==="announced"?"ANNOUNCED":"UPCOMING";
+    const deadline=c.endDate?"Ends "+new Date(c.endDate+"T00:00:00Z").toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"}):"No announced end date";
+    const tags=(c.tags||[]).map(tag=>'<span>'+esc(tag)+'</span>').join("");
+    return '<article class="campaign-card '+(status==="live"?"campaign-is-live":"")+'"><div class="campaign-card-top"><span class="campaign-ecosystem '+(c.ecosystem==="Elysium"?"elysium":"montra")+'">'+esc(c.ecosystem)+'</span><span class="campaign-status '+status+'">'+badge+'</span></div><div class="campaign-type">'+esc(c.type||"ECOSYSTEM PROGRAMME")+'</div><h3>'+esc(c.title)+'</h3><p class="campaign-description">'+esc(c.description)+'</p><div class="campaign-meta"><span>◷ '+esc(deadline)+'</span><span>↗ '+esc(c.requirement||"See official rules")+'</span></div><div class="campaign-tags">'+tags+'</div><div class="campaign-card-bottom"><span class="campaign-verified">SOURCE CHECKED · '+esc(c.verifiedAt||"DATE NOT SET")+'</span><a href="'+esc(c.url)+'" target="_blank" rel="noopener noreferrer">'+esc(c.cta||"View campaign")+' ↗</a></div></article>';
+  }).join("");
+}
+async function loadCampaigns(){
+  const root=$("#campaignGrid");if(!root)return;
+  try{
+    const response=await fetch(CAMPAIGNS_URL+"?v="+Date.now(),{headers:{Accept:"application/json"},cache:"no-store"});
+    if(!response.ok)throw new Error("Campaign list unavailable (HTTP "+response.status+").");
+    const data=await response.json();
+    if(!Array.isArray(data.campaigns))throw new Error("Campaign list format is invalid.");
+    campaignRows=data.campaigns.filter(c=>c&&c.title&&c.ecosystem&&c.url&&/^https:\/\//i.test(c.url));
+    renderCampaigns();
+  }catch(error){root.innerHTML='<div class="panel campaign-empty"><b>Campaign feed unavailable.</b><br>'+esc(error.message)+' The rest of Montra Radar is unaffected.</div>';}
+}
+function initCampaigns(){
+  loadCampaigns();
+  document.querySelectorAll("[data-campaign-filter]").forEach(button=>button.addEventListener("click",()=>{
+    document.querySelectorAll("[data-campaign-filter]").forEach(item=>item.classList.toggle("active",item===button));
+    campaignFilter=button.dataset.campaignFilter;renderCampaigns();
+  }));
+}
+
 function init(){
-  renderArchive();renderPoints();renderFeed();renderMarkets();initXPulse();
+  initCampaigns();renderArchive();renderPoints();renderFeed();renderMarkets();initXPulse();
   document.querySelectorAll("[data-market-tab]").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("[data-market-tab]").forEach(x=>x.classList.toggle("active",x===b));marketTab=b.dataset.marketTab;renderMarkets();}));
   $("#marketSearch").addEventListener("input",renderMarkets);
   document.querySelectorAll("[data-feed-filter]").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("[data-feed-filter]").forEach(x=>x.classList.toggle("active",x===b));feedFilter=b.dataset.feedFilter;renderFeed();}));

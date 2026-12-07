@@ -3,8 +3,8 @@ const ADDRESS = /^0x[a-fA-F0-9]{40}$/;
 const ALLOWED = [
   /^\/api\/tokens$/,
   /^\/api\/stats$/,
-  new RegExp("^/api/tokens/" + ADDRESS.source + "/trades$"),
-  new RegExp("^/api/wallets/" + ADDRESS.source + "/(holdings|trades|launches)$")
+  /^\/api\/tokens\/0x[a-fA-F0-9]{40}\/trades$/,
+  /^\/api\/wallets\/0x[a-fA-F0-9]{40}\/(holdings|trades|launches)$/
 ];
 const QUERY_KEYS = new Set(["sort", "limit", "page", "search", "stage", "quote", "creator", "route", "before"]);
 const SORT_VALUES = new Set(["trending", "volume", "mcap", "marketCap", "gainers", "new", "old", "holders", "progress", "graduated"]);

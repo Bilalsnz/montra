@@ -26,7 +26,16 @@ async function probeStream(res) {
   return res.end(JSON.stringify({ status: "offline", retryable: true, detail: lastError?.name === "AbortError" ? "Stream probe timed out" : String(lastError?.message || "Stream unavailable") }));
 }
 
-const UPSTREAMS = ["https://api.montraxyz.com/api/stream", "https://api.montramarkets.xyz/api/stream"];
+const API_ORIGINS = ["https://api.montramarkets.xyz", "https://api.montraxyz.com"];
+function getStreamUpstreams() {
+  let configured = null;
+  try {
+    const candidate = new URL(process.env.MONTRA_API_URL || "");
+    if (candidate.protocol === "https:" && API_ORIGINS.includes(candidate.origin)) configured = candidate.origin;
+  } catch {}
+  return [...new Set([configured, ...API_ORIGINS].filter(Boolean))].map(origin => origin + "/api/stream");
+}
+const UPSTREAMS = getStreamUpstreams();
 
 module.exports = async function handler(req, res) {
   if (req.method !== "GET") {

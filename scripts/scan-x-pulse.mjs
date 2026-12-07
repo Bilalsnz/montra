@@ -10,6 +10,7 @@ const MAX_KEYWORD_HITS_PER_SCAN = 20;
 const KEYWORDS_PATH = process.env.X_PULSE_KEYWORDS || "data/x-pulse-keywords.json";
 const FALLBACK_HANDLES = ["MontraXYZ"];
 const MAX_CONVERSATIONS_PER_HANDLE = 8;
+const MAX_COMMUNITY_AUTHORS = 8;
 const USER_AGENT = "MontraRadar/1.0 (+https://montra-radar.vercel.app)";
 const PARALLEL_URL = "https://search.parallel.ai/mcp";
 const EXA_URL = "https://mcp.exa.ai/mcp";
@@ -142,7 +143,7 @@ async function requestFx(endpoint) {
   return body;
 }
 
-async function fetchConversationFallback(now = new Date()) {
+async function fetchConversationFallback(now = new Date(), queryTerms = []) {
   const cutoffSeconds = Math.floor((now.getTime() - WINDOW_HOURS * 3600000) / 1000);
   const posts = [], errors = [];
   let handlesSucceeded = 0;
@@ -173,6 +174,28 @@ function matchesQueryTerms(post, terms = []) {
   if (!Array.isArray(terms) || !terms.length) return true;
   const haystack = `${post?.text || ""} ${post?.handle || ""} ${post?.author || ""}`.toLowerCase();
   return terms.some(term => haystack.includes(String(term).toLowerCase()));
+}
+
+export async function fetchCommunityAuthorTimelines({ posts = [], now = new Date(), queryTerms = [], timelineFetcher = requestFx } = {}) {
+  const handles = [...new Set(posts
+    .filter(post => post?.kind === "community-reply" && post.handle && post.handle.toLowerCase() !== "montraxyz")
+    .map(post => post.handle))]
+    .slice(0, MAX_COMMUNITY_AUTHORS);
+  const discovered = [], errors = [];
+  const cutoffSeconds = Math.floor((now.getTime() - WINDOW_HOURS * 3600000) / 1000);
+  await Promise.all(handles.map(async handle => {
+    try {
+      const timeline = await timelineFetcher(`/profile/${encodeURIComponent(handle)}/statuses?count=20&since=${cutoffSeconds}`);
+      for (const row of (Array.isArray(timeline.results) ? timeline.results : [])) {
+        if (!row || row.type === "thread" || row.reposted_by) continue;
+        const post = normalizeStatus(row, `community author @${handle}`, now.toISOString(), "FxTwitter / FxEmbed");
+        if (!post || post.kind !== "community-post" || !matchesQueryTerms(post, queryTerms)) continue;
+        post.discoverySource = "community-author-timeline";
+        discovered.push(post);
+      }
+    } catch (error) { errors.push(`@${handle} timeline: ${error.message}`); }
+  }));
+  return { posts: discovered, errors, authorsScanned: handles.length };
 }
 
 function readPrevious(file) {
@@ -233,7 +256,7 @@ export async function buildSnapshot({ previous = { posts: [] }, now = new Date()
 
   let scanMode = "keyword-discovery";
   if (!queriesSucceeded.length) {
-    const fallback = await fallbackFetcher(now);
+    const fallback = await fallbackFetcher(now, relevanceTerms);
     if (!fallback || !Number(fallback.handlesSucceeded)) throw new Error("Free keyword search and public-account fallback failed; previous snapshot remains untouched. " + [...errors, ...(fallback?.errors || [])].join(" | "));
     scanMode = "account-and-conversation-fallback";
     errors.push(...(fallback.errors || []));
@@ -245,7 +268,7 @@ export async function buildSnapshot({ previous = { posts: [] }, now = new Date()
   } else {
     // Supplement keyword discovery with official account timeline and replies.
     try {
-      const fallback = await fallbackFetcher(now);
+      const fallback = await fallbackFetcher(now, relevanceTerms);
       for (const post of fallback.posts || []) {
         if (!post?.id || Date.parse(post.createdAt) < cutoff) continue;
         const existing = byId.get(String(post.id));

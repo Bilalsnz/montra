@@ -2,10 +2,80 @@
   "version": 1,
   "description": "Editable X Pulse discovery queries. Search uses public web indexes, not live X search.",
   "keywords": [
-    { "id": "montra-core", "query": "Montra OR MontraXYZ OR \"montra.exchange\" site:x.com", "enabled": true, "maxResults": 20, "excludeReplies": true },
-    { "id": "elysium-ecosystem", "query": "Elysium chain ecosystem site:x.com", "enabled": true, "maxResults": 20, "excludeReplies": true },
-    { "id": "montra-markets", "query": "Montra tokens trading markets site:x.com", "enabled": true, "maxResults": 20, "excludeReplies": true },
-    { "id": "elysium-launches", "query": "Elysium token launch graduation site:x.com", "enabled": true, "maxResults": 20, "excludeReplies": true },
-    { "id": "montra-community", "query": "\"Montra\" community builders site:x.com", "enabled": true, "maxResults": 20, "excludeReplies": true }
+    {
+      "id": "montra-core",
+      "query": "Montra OR MontraXYZ OR \"montra.exchange\" site:x.com",
+      "enabled": true,
+      "maxResults": 20,
+      "excludeReplies": true,
+      "requireTextMatch": true,
+      "queryTerms": [
+        "montra",
+        "montraxyz",
+        "montra.exchange",
+        "enter_elysium",
+        "@enter_elysium"
+      ]
+    },
+    {
+      "id": "elysium-ecosystem",
+      "query": "Elysium chain ecosystem site:x.com",
+      "enabled": true,
+      "maxResults": 20,
+      "excludeReplies": true,
+      "requireTextMatch": true,
+      "queryTerms": [
+        "montra",
+        "montraxyz",
+        "montra.exchange",
+        "enter_elysium",
+        "@enter_elysium"
+      ]
+    },
+    {
+      "id": "montra-markets",
+      "query": "Montra tokens trading markets site:x.com",
+      "enabled": true,
+      "maxResults": 20,
+      "excludeReplies": true,
+      "requireTextMatch": true,
+      "queryTerms": [
+        "montra",
+        "montraxyz",
+        "montra.exchange",
+        "enter_elysium",
+        "@enter_elysium"
+      ]
+    },
+    {
+      "id": "elysium-launches",
+      "query": "Elysium token launch graduation site:x.com",
+      "enabled": true,
+      "maxResults": 20,
+      "excludeReplies": true,
+      "requireTextMatch": true,
+      "queryTerms": [
+        "montra",
+        "montraxyz",
+        "montra.exchange",
+        "enter_elysium",
+        "@enter_elysium"
+      ]
+    },
+    {
+      "id": "montra-community",
+      "query": "\"Montra\" community builders site:x.com",
+      "enabled": true,
+      "maxResults": 20,
+      "excludeReplies": true,
+      "requireTextMatch": true,
+      "queryTerms": [
+        "montra",
+        "montraxyz",
+        "montra.exchange",
+        "enter_elysium",
+        "@enter_elysium"
+      ]
+    }
   ]
 }

@@ -249,13 +249,45 @@ async function refresh(){
     if(statsFoot&&statsResult.status!=="fulfilled"&&!readCache("stats"))statsFoot.textContent="STATS UNAVAILABLE";
   }finally{refreshInFlight=false;if(btn)btn.disabled=false;}
 }
-function lookupWallet(){
-  const input=$("#walletInput").value.trim(),out=$("#walletResult");
+async function lookupWallet(){
+  const input=$("#walletInput").value.trim().toLowerCase(),out=$("#walletResult");
   if(!window.MontraReliability.isAddress(input)){
     out.textContent="Enter a valid EVM wallet address (0x followed by 40 hexadecimal characters).";
     return;
   }
-  out.innerHTML='<div class="empty-state"><b>Wallet-specific activity is not available from the documented public REST API.</b><p>Radar will not label general market trades or token listings as this wallet’s holdings. Use Montra’s official points checker for campaign points and wallet-related eligibility.</p><a href="https://montra.exchange/airdrop/" target="_blank" rel="noreferrer">Open official points checker ↗</a></div>';
+  const button=$("#lookupBtn");if(button)button.disabled=true;
+  out.textContent="Checking indexed Montra wallet activity…";
+  const read=async route=>{
+    try{return await api(route,10000);}catch(error){return {__error:error.message};}
+  };
+  try{
+    const [holdingsResult,tradesResult,launchesResult]=await Promise.all([
+      read("/api/wallets/"+input+"/holdings"),
+      read("/api/wallets/"+input+"/trades"),
+      read("/api/wallets/"+input+"/launches")
+    ]);
+    const holdings=window.MontraReliability.rows(holdingsResult,"holdings");
+    const trades=window.MontraReliability.rows(tradesResult,"trades");
+    const launches=window.MontraReliability.rows(launchesResult,"launches");
+    const available=[holdings,trades,launches].some(Array.isArray);
+    if(!available){
+      const details=[holdingsResult,tradesResult,launchesResult].map(x=>x?.__error).filter(Boolean);
+      throw new Error(details[0]||"The current Montra API did not return a supported wallet response.");
+    }
+    const displayRows=(items,kind)=>items.slice(0,5).map(item=>{
+      const token=item.symbol||item.tokenSymbol||item.token||item.address||"Montra asset";
+      const suffix=kind==="holdings"?(item.balanceFormatted||item.balance||item.amount||"Balance indexed") : kind==="trades"?((item.isBuy??item.is_buy)?"BUY":"SELL")+" · "+(item.t?new Date(Number(item.t)).toLocaleString():"time unavailable"):"Launched";
+      return '<div class="points-row"><span class="wallet-short">'+esc(String(token))+'</span><span class="points-score">'+esc(String(suffix))+'</span></div>';
+    }).join("");
+    const section=(title,items,kind)=>'<div class="wallet-data-group"><b>'+title+' · '+items.length+'</b>'+(items.length?displayRows(items,kind):'<p class="lookup-result">No indexed records returned.</p>')+'</div>';
+    out.innerHTML='<div class="lookup-result"><b>Indexed wallet activity</b><br><code>'+esc(input)+'</code><p>Data returned by Montra’s public indexer. Empty sections mean no records were returned for that category; unavailable sections are not treated as zero.</p></div>'
+      +(Array.isArray(holdings)?section("Holdings",holdings,"holdings"):'<p class="lookup-result">Holdings unavailable from this API response.</p>')
+      +(Array.isArray(trades)?section("Recent trades",trades,"trades"):'<p class="lookup-result">Trade history unavailable from this API response.</p>')
+      +(Array.isArray(launches)?section("Launches",launches,"launches"):'<p class="lookup-result">Launch history unavailable from this API response.</p>')
+      +'<p class="lookup-result">Source: Montra public API · chain 99901. Points and campaign eligibility remain on the official checker.</p><a href="https://montra.exchange/airdrop/" target="_blank" rel="noreferrer">Open official points checker ↗</a>';
+  }catch(error){
+    out.innerHTML='<div class="empty-state"><b>Wallet data could not be verified.</b><p>'+esc(error.message)+'</p><p>The dashboard will not infer wallet holdings or points from general market activity.</p><a href="https://montra.exchange/airdrop/" target="_blank" rel="noreferrer">Open official points checker ↗</a></div>';
+  }finally{if(button)button.disabled=false;}
 }
 function init(){
   renderArchive();renderPoints();renderFeed();renderMarkets();

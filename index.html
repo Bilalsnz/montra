@@ -8,7 +8,7 @@
   <title>Montra Radar — Ecosystem Intelligence</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/radar-theme.css">
 </head>
@@ -89,9 +89,7 @@
         <article class="panel x-discover-panel">
           <div class="x-panel-heading"><div><span class="tiny-label">PUBLIC X INTELLIGENCE</span><h3>Montra conversation</h3></div><span class="x-live-label" id="xScanStatus">HOURLY SCAN</span></div>
           <p>Public posts discovered through FxTwitter’s no-key public data service. The feed is refreshed hourly by GitHub Actions. If public X search is unavailable, Radar falls back to replies under recent posts from the Montra account.</p>
-          <div class="x-feed-meta"><span id="xScanUpdated">WAITING FOR FIRST SCAN</span><span id="xPostTotal">0 POSTS</span></div>
-          <div id="xPulseFeed" class="x-pulse-feed"><div class="empty-state">The first scheduled scan has not published data yet.</div></div>
-          <div class="x-feed-footer"><span id="xScanSource">SOURCE · FXTWITTER / FXEMBED</span><button type="button" id="xPulseRefresh">Check latest ↻</button></div>
+          <div id="xpulse-cards"></div>
         </article>
         <article class="panel x-submit-panel">
           <div class="x-panel-heading"><div><span class="tiny-label">DISCOVER ON X</span><h3>Search and save research</h3></div><span class="x-pin-icon">✳</span></div>
@@ -141,5 +139,9 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="/reliability.js" defer></script>
   <script src="/app.js" defer></script>
+  <script type="module">
+    import { mountXPulse } from "/src/xpulse/XPulseCards.js";
+    mountXPulse(document.getElementById("xpulse-cards"));
+  </script>
 </body>
 </html>

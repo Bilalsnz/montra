@@ -9,7 +9,7 @@ An independent, mobile-friendly intelligence dashboard for the Montra ecosystem.
 - Token discovery and stats refresh independently with bounded retries, `Retry-After` support, and separate persistent last-good snapshots.
 - SSE trade stream reconnects with backoff; after repeated failures the feed switches to explicitly labelled market-snapshot polling (not fabricated individual trades).
 - Market, stats, wallet, and feed states distinguish live, stale, partial, and unavailable data.
-- Official points-checker link; no fabricated points scores.
+- Montra points-checker link; no fabricated points scores. The replacement airdrop domain is pending independent ownership confirmation.
 - Weekly market Top 10 snapshots are captured automatically by GitHub Actions and committed as dated JSON; the first capture begins the archive.
 - X Pulse scans public Montra/Elysium discussion hourly through the no-key FxTwitter (FxEmbed) public JSON API; results are stored on a separate data branch and displayed with post attribution and timestamps. The upstream search surface is unofficial and can be unavailable or incomplete. Early-discoverer rankings remain in preview until timestamped on-chain trade history is indexed.
 

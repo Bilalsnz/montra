@@ -1,16 +1,27 @@
 {
-  "schemaVersion": 1,
-  "source": "FxTwitter / FxEmbed public JSON API",
-  "retrievedAt": "2026-12-07T10:41:34.568Z",
+  "schemaVersion": 2,
+  "source": "Keyless public web indexes (Xearch approach) + FxTwitter public syndication",
+  "retrievedAt": "2026-12-07T12:29:16.900Z",
   "windowHours": 72,
   "status": "partial",
-  "scanMode": "official-account-replies-fallback",
-  "queriesSucceeded": [],
-  "queryErrors": [
-    "FxTwitter search failed for \"Montra Elysium\" (HTTP 503, API 503): X/Twitter search is unavailable due to current API limitations.",
-    "FxTwitter search failed for \"\"montra.exchange\"\" (HTTP 503, API 503): X/Twitter search is unavailable due to current API limitations.",
-    "FxTwitter search failed for \"Montra token\" (HTTP 503, API 503): X/Twitter search is unavailable due to current API limitations."
+  "scanMode": "keyword-discovery",
+  "providers": [
+    "parallel"
   ],
+  "queriesSucceeded": [
+    "montra-core",
+    "elysium-ecosystem",
+    "montra-markets",
+    "elysium-launches",
+    "montra-community"
+  ],
+  "queryErrors": [
+    "elysium-ecosystem: api.fxtwitter.com returned HTTP 404: Not Found",
+    "elysium-launches: api.fxtwitter.com returned HTTP 404: Not Found",
+    "montra-community: api.fxtwitter.com returned HTTP 404: Not Found",
+    "api.fxtwitter.com returned HTTP 404: Not Found"
+  ],
+  "keywordHitCount": 30,
   "postCount": 66,
   "posts": [
     {
@@ -112,6 +123,42 @@
       "conversationRoot": "Today we expand the Montra ecosystem with our newest product: Composites.\n\nTurn any mix of tokens into one. A building block for  @Enter_Elysium, open to anyone. \n\nWe'll be running a $10,000 competition for Composite builders, more info soo",
       "conversationRootUrl": "https://x.com/MontraXYZ/status/2129048566085910642",
       "firstSeenAt": "2026-12-07T10:41:34.568Z"
+    },
+    {
+      "id": "2129611726672777724",
+      "url": "https://x.com/patryx/status/2129611726672777724",
+      "text": "What's next?\n\n• Near real-time token discovery\n• More accurate wallet connection analysis\n• Organic holder detection\n• Better recognition of lockers and treasury contracts\n• Faster data updates\n• Improved analytics\n\nlens is independently built, free to use and currently in Public Beta.\n\nI'd love to hear feedback from the @MontraXYZ and @Enter_Elysium communities.",
+      "author": "Patryx",
+      "handle": "patryx",
+      "avatar": "https://pbs.twimg.com/profile_images/2127369581790453761/ivsM5g9v_200x200.jpg",
+      "createdAt": "2026-12-06T16:19:36.000Z",
+      "likes": 0,
+      "reposts": 0,
+      "replies": 0,
+      "views": 152,
+      "query": "Montra tokens trading markets site:x.com",
+      "source": "Xearch public web index + FxTwitter hydration",
+      "retrievedAt": "2026-12-07T12:29:16.900Z",
+      "kind": "community-post",
+      "firstSeenAt": "2026-12-07T12:29:16.900Z"
+    },
+    {
+      "id": "2129611434514391075",
+      "url": "https://x.com/patryx/status/2129611434514391075",
+      "text": "Why did I build lens?\n\nWith thousands of tokens launching on Montra, finding interesting projects and researching them individually takes a lot of time.\n\nI wanted a tool that brings token discovery, holder distribution, wallet activity, risk indicators and project fundamentals together in one place.\n\nSo I built one.",
+      "author": "Patryx",
+      "handle": "patryx",
+      "avatar": "https://pbs.twimg.com/profile_images/2127369581790453761/ivsM5g9v_200x200.jpg",
+      "createdAt": "2026-12-06T16:18:26.000Z",
+      "likes": 1,
+      "reposts": 0,
+      "replies": 0,
+      "views": 287,
+      "query": "Montra OR MontraXYZ OR \"montra.exchange\" site:x.com",
+      "source": "Xearch public web index + FxTwitter hydration",
+      "retrievedAt": "2026-12-07T12:29:16.900Z",
+      "kind": "community-post",
+      "firstSeenAt": "2026-12-07T12:29:16.900Z"
     },
     {
       "id": "2129531518142046359",
@@ -1285,46 +1332,6 @@
       "kind": "community-reply",
       "conversationRoot": "Today we're introducing Montra Staking and mYIELD.\n\nStake $MONTRA for 3, 7, 14 or 30 days. Keep it to the end and you earn mYIELD: the top ten tokens on Montra, plus $MONTRA.\n\nProtocol fees now buy the top ten every day, for stakers. Buybac",
       "conversationRootUrl": "https://x.com/MontraXYZ/status/2128170833197854758",
-      "firstSeenAt": "2026-12-07T10:41:34.568Z"
-    },
-    {
-      "id": "2128820458627670105",
-      "url": "https://x.com/RashfordArt/status/2128820458627670105",
-      "text": "@MontraXYZ Lfg!",
-      "author": "Rashford",
-      "handle": "RashfordArt",
-      "avatar": "https://pbs.twimg.com/profile_images/1958107890641711105/DRPoOByr_200x200.jpg",
-      "createdAt": "2026-12-04T11:55:23.000Z",
-      "likes": 1,
-      "reposts": 0,
-      "replies": 0,
-      "views": 9,
-      "query": "replies to @MontraXYZ",
-      "source": "FxTwitter / FxEmbed",
-      "retrievedAt": "2026-12-07T10:41:34.568Z",
-      "kind": "community-reply",
-      "conversationRoot": "Great idea. Done. \n\nLive now across every Montra token. Click \"Add Liquidity\" to see more.\n\nDM us an address, we will reward anyone who suggests a good idea we end up shipping.\n\nhttps://montramarkets.xyz/",
-      "conversationRootUrl": "https://x.com/MontraXYZ/status/2128564031787245571",
-      "firstSeenAt": "2026-12-07T10:41:34.568Z"
-    },
-    {
-      "id": "2128818823990296775",
-      "url": "https://x.com/sincancuan/status/2128818823990296775",
-      "text": "@MontraXYZ Hello montra pls next make montra app for best experience users and make referall benefit (referall fee split to user and buyback/burn montra)",
-      "author": "sincancuan",
-      "handle": "sincancuan",
-      "avatar": "https://pbs.twimg.com/profile_images/2116542638602235905/sprJQzfl_200x200.jpg",
-      "createdAt": "2026-12-04T11:48:53.000Z",
-      "likes": 0,
-      "reposts": 0,
-      "replies": 0,
-      "views": 22,
-      "query": "replies to @MontraXYZ",
-      "source": "FxTwitter / FxEmbed",
-      "retrievedAt": "2026-12-07T10:41:34.568Z",
-      "kind": "community-reply",
-      "conversationRoot": "Great idea. Done. \n\nLive now across every Montra token. Click \"Add Liquidity\" to see more.\n\nDM us an address, we will reward anyone who suggests a good idea we end up shipping.\n\nhttps://montramarkets.xyz/",
-      "conversationRootUrl": "https://x.com/MontraXYZ/status/2128564031787245571",
       "firstSeenAt": "2026-12-07T10:41:34.568Z"
     }
   ]

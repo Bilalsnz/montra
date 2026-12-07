@@ -59,7 +59,7 @@ function extractStatusIds(payload) {
   const found = new Map();
   const add = value => {
     const text = String(value || "");
-    const re = /https?:\\?\/?\\?\/?(?:www\\?\.)?(?:x\\?\.com|twitter\\?\.com)\\?\/(?:([A-Za-z0-9_]{1,15})\\?\/status\\?\/(\d{5,25})|i\\?\/web\\?\/status\\?\/(\d{5,25}))/g;
+    const re = /https?:\\/\\/(?:www\\.)?(?:x\\.com|twitter\\.com)\\/(?:([A-Za-z0-9_]{1,15})\\/status\\/(\\d{5,25})|i\\/web\\/status\\/(\\d{5,25}))/g;
     let match;
     while ((match = re.exec(text))) {
       const username = match[1] || "";

@@ -26,5 +26,9 @@ jobs:
           node --check api/stream.js
           node --check scripts/capture-market-snapshot.mjs
           node --check scripts/scan-x-pulse.mjs
+          node --check src/xpulse/stats.js
+          node --check src/xpulse/drawCards.js
+          node --check src/xpulse/XPulseCards.js
+          node --check api/avatar.js
       - name: Reliability regression tests
         run: node --test tests/*.test.cjs

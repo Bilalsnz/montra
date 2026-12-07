@@ -8,17 +8,24 @@
       "status": "live",
       "type": "POINTS & AIRDROP SEASON",
       "title": "Montra Airdrop · Season 2",
-      "description": "Season 2 is live for post-launch activity. The official programme describes a 5% allocation for active Montra creators and traders, with points earned through qualifying trading, launches and creator milestones. The wider 25% airdrop is split across five separate parts; points and allocations remain subject to review and anti-abuse rules.",
+      "description": "Season 2 is the current post-launch activity period. Montra describes a 25% MONTRA airdrop allocation across five parts; the early-adopters' 5% allocation is split between Season 1 and Season 2. Season 1 closed on 10 November 2026 at $MONTRA launch. Season 2 participation is subject to the current published rules, review and anti-abuse controls.",
       "requirement": "Trade, launch or create qualifying ecosystem contributions",
       "endDate": null,
-      "url": "https://montra.exchange/airdrop/",
+      "url": "https://montramarkets.xyz/airdrop",
       "cta": "Check points & rules",
-      "verifiedAt": "DEC 08, 2026",
       "tags": [
-        "Live points",
-        "Creators & traders",
-        "Rules v5"
-      ]
+        "Season 1 closed · Nov 10",
+        "Season 2 active",
+        "25% across five allocations"
+      ],
+      "sourceCheck": {
+        "status": "unavailable",
+        "sourceUrl": "https://montramarkets.xyz/airdrop",
+        "rulesVersion": null,
+        "fetchedAt": null,
+        "attemptedAt": null,
+        "error": "Awaiting first successful automated fetch."
+      }
     },
     {
       "id": "markets-competition",
@@ -31,7 +38,6 @@
       "endDate": "2026-12-20",
       "url": "https://markets.xyz/tournaments",
       "cta": "View leaderboards",
-      "verifiedAt": "DEC 08, 2026",
       "tags": [
         "$50K prize pool",
         "Web + mobile",
@@ -49,12 +55,19 @@
       "endDate": null,
       "url": "https://composites.montramarkets.xyz/",
       "cta": "Explore Composites",
-      "verifiedAt": "DEC 08, 2026",
       "tags": [
         "$10K announced",
         "Builder opportunity",
         "Details pending"
       ]
     }
-  ]
+  ],
+  "sourceCheck": {
+    "status": "unavailable",
+    "sourceUrl": "https://montramarkets.xyz/airdrop",
+    "rulesVersion": null,
+    "fetchedAt": null,
+    "attemptedAt": null,
+    "error": "Awaiting first successful automated fetch."
+  }
 }

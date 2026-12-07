@@ -1,5 +1,6 @@
 import { readFile, writeFile } from "node:fs/promises";
-import { extractRulesVersion } from "./campaign-source.cjs";
+import sourceParser from "./campaign-source.cjs";
+const { extractRulesVersion } = sourceParser;
 
 const path = "data/campaigns.json";
 const sourceUrl = "https://montramarkets.xyz/airdrop";

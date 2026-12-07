@@ -59,7 +59,7 @@ function extractStatusIds(payload) {
   const found = new Map();
   const add = value => {
     const text = String(value || "");
-    const re = /https?:\\/\\/(?:www\\.)?(?:x\\.com|twitter\\.com)\\/(?:([A-Za-z0-9_]{1,15})\\/status\\/(\\d{5,25})|i\\/web\\/status\\/(\\d{5,25}))/g;
+    const re = /https?:\/\/(?:www\.)?(?:x\.com|twitter\.com)\/(?:([A-Za-z0-9_]{1,15})\/status\/(\d{5,25})|i\/web\/status\/(\d{5,25}))/g;
     let match;
     while ((match = re.exec(text))) {
       const username = match[1] || "";
@@ -89,7 +89,7 @@ async function searchMcp(provider, query) {
   let parsed = null;
   if (raw.trim().startsWith("{")) { try { parsed = JSON.parse(raw); } catch {} }
   if (!parsed) {
-    for (const line of raw.split("\\n")) {
+    for (const line of raw.split("\n")) {
       if (line.startsWith("data: ")) { try { parsed = JSON.parse(line.slice(6)); if (parsed?.result || parsed?.error) break; } catch {} }
     }
   }

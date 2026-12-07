@@ -17,3 +17,7 @@ test("does not read rules text hidden in scripts", () => {
 test("returns null when the fetched page has no version", () => {
   assert.equal(extractRulesVersion("<p>Season 2 is live</p>"), null);
 });
+
+test("uses the highest visible version when a page repeats older rules", () => {
+  assert.equal(extractRulesVersion("<p>Rules v5 archived</p><p>Current Rules v9</p>"), 9);
+});

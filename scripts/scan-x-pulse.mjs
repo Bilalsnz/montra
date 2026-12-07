@@ -7,6 +7,8 @@ const BASE = "https://api.fxtwitter.com/2";
 const QUERIES = ["Montra Elysium", '"montra.exchange"', "Montra token"];
 const WINDOW_HOURS = 72;
 const MAX_POSTS = 80;
+const FALLBACK_HANDLES = ["MontraXYZ"];
+const MAX_CONVERSATIONS_PER_HANDLE = 8;
 
 export function normalizeStatus(status, query, retrievedAt = new Date().toISOString()) {
   if (!status || typeof status !== "object" || status.type === "tombstone") return null;
@@ -31,6 +33,51 @@ export function normalizeStatus(status, query, retrievedAt = new Date().toISOStr
   };
 }
 
+
+async function requestFx(path) {
+  const response = await fetch(BASE + path, {
+    headers: { Accept: "application/json", "User-Agent": "MontraRadar/1.0 (+https://montra-radar.vercel.app)" },
+    signal: AbortSignal.timeout(25000)
+  });
+  if (response.status === 204) return { code: 200, results: [] };
+  const body = await response.json().catch(() => null);
+  if (!response.ok || !body || Number(body.code ?? response.status) !== 200) {
+    throw new Error("FxTwitter request failed at " + path + " (HTTP " + response.status + ", API " + (body?.code ?? "unknown") + "): " + (body?.message || response.statusText));
+  }
+  return body;
+}
+
+async function fetchConversationFallback(now = new Date()) {
+  const cutoffSeconds = Math.floor((now.getTime() - WINDOW_HOURS * 60 * 60 * 1000) / 1000);
+  const posts = [];
+  const errors = [];
+  let handlesSucceeded = 0;
+  for (const handle of FALLBACK_HANDLES) {
+    try {
+      const timeline = await requestFx("/profile/" + encodeURIComponent(handle) + "/statuses?count=30&since=" + cutoffSeconds);
+      handlesSucceeded++;
+      const roots = (Array.isArray(timeline.results) ? timeline.results : [])
+        .filter(row => row && row.type !== "thread")
+        .slice(0, MAX_CONVERSATIONS_PER_HANDLE);
+      for (const root of roots) {
+        const rootPost = normalizeStatus(root, "@" + handle + " timeline", now.toISOString());
+        if (rootPost) posts.push({ ...rootPost, kind: "official-post" });
+        const id = root?.id_str || root?.id;
+        if (!id) continue;
+        try {
+          const conversation = await requestFx("/conversation/" + encodeURIComponent(String(id)) + "?ranking_mode=recency");
+          for (const reply of (Array.isArray(conversation.replies) ? conversation.replies : [])) {
+            const post = normalizeStatus(reply, "replies to @" + handle, now.toISOString());
+            if (!post) continue;
+            posts.push({ ...post, kind: "community-reply", conversationRoot: rootPost?.text?.slice(0, 240) || "", conversationRootUrl: rootPost?.url || "" });
+          }
+        } catch (error) { errors.push(error.message); }
+      }
+    } catch (error) { errors.push(error.message); }
+  }
+  return { posts, handlesSucceeded, errors };
+}
+
 async function fetchSearch(query) {
   const url = new URL(BASE + "/search");
   url.searchParams.set("q", query);
@@ -52,7 +99,7 @@ function readPrevious(file) {
   try { return JSON.parse(fs.readFileSync(file, "utf8")); } catch { return { posts: [] }; }
 }
 
-export async function buildSnapshot({ previous = { posts: [] }, now = new Date(), fetcher = fetchSearch } = {}) {
+export async function buildSnapshot({ previous = { posts: [] }, now = new Date(), fetcher = fetchSearch, fallbackFetcher = fetchConversationFallback } = {}) {
   const retrievedAt = now.toISOString();
   const cutoff = now.getTime() - WINDOW_HOURS * 60 * 60 * 1000;
   const prior = Array.isArray(previous?.posts) ? previous.posts : [];
@@ -76,14 +123,29 @@ export async function buildSnapshot({ previous = { posts: [] }, now = new Date()
     }
   }
 
-  if (!queryResults.length) throw new Error("All FxTwitter search queries failed. Previous published snapshot is left untouched. " + errors.join(" | "));
+  let scanMode = "search";
+  if (!queryResults.length) {
+    try {
+      const fallback = await fallbackFetcher(now);
+      if (!fallback || !Number(fallback.handlesSucceeded)) throw new Error("No monitored public timeline could be read.");
+      scanMode = "official-account-replies-fallback";
+      errors.push(...(fallback.errors || []));
+      for (const post of (fallback.posts || [])) {
+        if (!post?.id || Date.parse(post.createdAt) < cutoff) continue;
+        const existing = byId.get(String(post.id));
+        byId.set(String(post.id), existing ? { ...existing, ...post, firstSeenAt: existing.firstSeenAt || retrievedAt } : { ...post, firstSeenAt: retrievedAt });
+      }
+    } catch (error) {
+      throw new Error("FxTwitter search is unavailable and the public-account reply fallback also failed. Previous snapshot is left untouched. " + errors.join(" | ") + " | " + error.message);
+    }
+  }
   const posts = [...byId.values()]
     .filter(p => Date.parse(p.createdAt) >= cutoff)
     .sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt))
     .slice(0, MAX_POSTS);
   return {
     schemaVersion: 1, source: "FxTwitter / FxEmbed public JSON API",
-    retrievedAt, windowHours: WINDOW_HOURS, status: errors.length ? "partial" : "ok",
+    retrievedAt, windowHours: WINDOW_HOURS, status: errors.length ? "partial" : "ok", scanMode,
     queriesSucceeded: queryResults, queryErrors: errors,
     postCount: posts.length, posts
   };

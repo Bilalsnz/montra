@@ -1,16 +1,27 @@
 #!/usr/bin/env node
-// Hourly public X conversation scan via FxTwitter (FxEmbed). No X credentials.
+// Free, keyless keyword discovery through public web indexes, hydrated by FxTwitter.
 import fs from "node:fs";
 import path from "node:path";
 
 const BASE = "https://api.fxtwitter.com/2";
-const QUERIES = ["Montra Elysium", '"montra.exchange"', "Montra token"];
 const WINDOW_HOURS = 72;
-const MAX_POSTS = 80;
+const MAX_POSTS = 100;\nconst MAX_KEYWORD_HITS_PER_SCAN = 20;
+const KEYWORDS_PATH = process.env.X_PULSE_KEYWORDS || "data/x-pulse-keywords.json";
 const FALLBACK_HANDLES = ["MontraXYZ"];
 const MAX_CONVERSATIONS_PER_HANDLE = 8;
+const USER_AGENT = "MontraRadar/1.0 (+https://montra-radar.vercel.app)";
+const PARALLEL_URL = "https://search.parallel.ai/mcp";
+const EXA_URL = "https://mcp.exa.ai/mcp";
 
-export function normalizeStatus(status, query, retrievedAt = new Date().toISOString()) {
+export function loadKeywords(file = KEYWORDS_PATH) {
+  const parsed = JSON.parse(fs.readFileSync(file, "utf8"));
+  if (!Array.isArray(parsed.keywords)) throw new Error("Keyword config must contain a keywords array.");
+  return parsed.keywords.filter(item => item && item.enabled !== false && typeof item.query === "string" && item.query.trim());
+}
+
+export function normalizeStatus(input, query, retrievedAt = new Date().toISOString()) {
+  if (!input || typeof input !== "object") return null;
+  const status = input.tweet || input.status || input.result || input.data || input;
   if (!status || typeof status !== "object" || status.type === "tombstone") return null;
   const author = status.author || status.user || {};
   const id = status.id_str || status.id || status.tweet_id;
@@ -19,57 +30,117 @@ export function normalizeStatus(status, query, retrievedAt = new Date().toISOStr
   const text = status.text || status.full_text || status.raw_text?.text || "";
   if (!id || !text || !createdAt) return null;
   const url = status.url || (handle ? `https://x.com/${handle}/status/${id}` : `https://x.com/i/web/status/${id}`);
+  const isReply = Boolean(status.in_reply_to_status_id || status.in_reply_to_status_id_str || status.reply_to || status.inReplyTo);
   return {
     id: String(id), url, text: String(text).slice(0, 1200),
     author: author.name || author.display_name || handle || "X user",
     handle: String(handle).replace(/^@/, ""),
     avatar: author.avatar_url || author.avatar || null,
     createdAt: new Date(createdAt).toISOString(),
-    likes: status.likes ?? status.like_count ?? null,
-    reposts: status.reposts ?? status.retweets ?? status.repost_count ?? null,
-    replies: status.replies ?? status.reply_count ?? null,
-    views: status.views ?? status.view_count ?? null,
-    query, source: "FxTwitter / FxEmbed", retrievedAt
+    likes: status.likes ?? status.like_count ?? status.metrics?.likes ?? null,
+    reposts: status.reposts ?? status.retweets ?? status.repost_count ?? status.metrics?.retweets ?? null,
+    replies: status.replies ?? status.reply_count ?? status.metrics?.replies ?? null,
+    views: status.views ?? status.view_count ?? status.metrics?.views ?? null,
+    query, source: "Xearch public web index + FxTwitter hydration", retrievedAt,
+    kind: isReply ? "community-reply" : "community-post"
   };
 }
 
+async function fetchJson(url, options = {}) {
+  const response = await fetch(url, { ...options, headers: { Accept: "application/json", "User-Agent": USER_AGENT, ...(options.headers || {}) }, signal: AbortSignal.timeout(20000) });
+  const text = await response.text();
+  let body;
+  try { body = text ? JSON.parse(text) : {}; } catch { throw new Error(`Invalid JSON from ${new URL(url).hostname} (HTTP ${response.status}).`); }
+  if (!response.ok) throw new Error(`${new URL(url).hostname} returned HTTP ${response.status}: ${body?.message || response.statusText}`);
+  return body;
+}
 
-async function requestFx(path) {
-  const response = await fetch(BASE + path, {
-    headers: { Accept: "application/json", "User-Agent": "MontraRadar/1.0 (+https://montra-radar.vercel.app)" },
-    signal: AbortSignal.timeout(25000)
-  });
-  if (response.status === 204) return { code: 200, results: [] };
-  const body = await response.json().catch(() => null);
-  if (!response.ok || !body || Number(body.code ?? response.status) !== 200) {
-    throw new Error("FxTwitter request failed at " + path + " (HTTP " + response.status + ", API " + (body?.code ?? "unknown") + "): " + (body?.message || response.statusText));
+function extractStatusIds(payload) {
+  const found = new Map();
+  const add = value => {
+    const text = String(value || "");
+    const re = /https?:\/\/(?:www\.)?(?:x\.com|twitter\.com)\/(?:([A-Za-z0-9_]{1,15})\/status\/(\d{5,25})|i\/web\/status\/(\d{5,25}))/g;
+    let match;
+    while ((match = re.exec(text))) {
+      const username = match[1] || "";
+      const id = match[2] || match[3];
+      found.set(id, { id, username, url: username ? `https://x.com/${username}/status/${id}` : `https://x.com/i/web/status/${id}` });
+    }
+  };
+  const walk = value => {
+    if (typeof value === "string") add(value);
+    else if (Array.isArray(value)) value.forEach(walk);
+    else if (value && typeof value === "object") Object.values(value).forEach(walk);
+  };
+  walk(payload);
+  return [...found.values()];
+}
+
+async function searchMcp(provider, query) {
+  const parallel = provider === "parallel";
+  const url = parallel ? PARALLEL_URL : EXA_URL;
+  const args = parallel
+    ? { objective: `Find recent original public X/Twitter posts matching: ${query}`, search_queries: [query], session_id: "montra-radar-x-pulse" }
+    : { query, numResults: 20 };
+  const payload = { jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: parallel ? "web_search" : "web_search_exa", arguments: args } };
+  const response = await fetch(url, { method: "POST", headers: { Accept: "application/json, text/event-stream", "Content-Type": "application/json", "User-Agent": USER_AGENT }, body: JSON.stringify(payload), signal: AbortSignal.timeout(20000) });
+  const raw = await response.text();
+  if (!response.ok) throw new Error(`${provider} search HTTP ${response.status}`);
+  let parsed = null;
+  if (raw.trim().startsWith("{")) { try { parsed = JSON.parse(raw); } catch {} }
+  if (!parsed) {
+    for (const line of raw.split("\n")) {
+      if (line.startsWith("data: ")) { try { parsed = JSON.parse(line.slice(6)); if (parsed?.result || parsed?.error) break; } catch {} }
+    }
   }
+  if (!parsed || parsed.error || parsed.result?.isError) throw new Error(`${provider} returned an invalid or error MCP response`);
+  return extractStatusIds(parsed);
+}
+
+async function fetchSearch(query) {
+  const errors = [];
+  for (const provider of ["parallel", "exa"]) {
+    try {
+      const hits = await searchMcp(provider, query);
+      if (hits.length) return { hits, provider, errors };
+      errors.push(`${provider}: no indexed X status URLs`);
+    } catch (error) { errors.push(`${provider}: ${error.message}`); }
+  }
+  throw new Error(errors.join(" | ") || "No free search backend returned results.");
+}
+
+async function hydrateHit(hit, query, retrievedAt) {
+  const body = await fetchJson(`${BASE}/status/${encodeURIComponent(hit.id)}`);
+  const status = body.tweet || body.status || body.result || body;
+  const normalized = normalizeStatus(status, query, retrievedAt);
+  return normalized || null;
+}
+
+async function requestFx(endpoint) {
+  const body = await fetchJson(BASE + endpoint);
+  if (Number(body.code ?? 200) !== 200) throw new Error(body.message || "FxTwitter request failed.");
   return body;
 }
 
 async function fetchConversationFallback(now = new Date()) {
-  const cutoffSeconds = Math.floor((now.getTime() - WINDOW_HOURS * 60 * 60 * 1000) / 1000);
-  const posts = [];
-  const errors = [];
+  const cutoffSeconds = Math.floor((now.getTime() - WINDOW_HOURS * 3600000) / 1000);
+  const posts = [], errors = [];
   let handlesSucceeded = 0;
   for (const handle of FALLBACK_HANDLES) {
     try {
-      const timeline = await requestFx("/profile/" + encodeURIComponent(handle) + "/statuses?count=30&since=" + cutoffSeconds);
+      const timeline = await requestFx(`/profile/${encodeURIComponent(handle)}/statuses?count=30&since=${cutoffSeconds}`);
       handlesSucceeded++;
-      const roots = (Array.isArray(timeline.results) ? timeline.results : [])
-        .filter(row => row && row.type !== "thread")
-        .slice(0, MAX_CONVERSATIONS_PER_HANDLE);
+      const roots = (Array.isArray(timeline.results) ? timeline.results : []).filter(row => row && row.type !== "thread").slice(0, MAX_CONVERSATIONS_PER_HANDLE);
       for (const root of roots) {
-        const rootPost = normalizeStatus(root, "@" + handle + " timeline", now.toISOString());
-        if (rootPost) posts.push({ ...rootPost, kind: "official-post" });
+        const rootPost = normalizeStatus(root, `@${handle} timeline`, now.toISOString());
+        if (rootPost) { rootPost.kind = "official-post"; posts.push(rootPost); }
         const id = root?.id_str || root?.id;
         if (!id) continue;
         try {
-          const conversation = await requestFx("/conversation/" + encodeURIComponent(String(id)) + "?ranking_mode=recency");
+          const conversation = await requestFx(`/conversation/${encodeURIComponent(String(id))}?ranking_mode=recency`);
           for (const reply of (Array.isArray(conversation.replies) ? conversation.replies : [])) {
-            const post = normalizeStatus(reply, "replies to @" + handle, now.toISOString());
-            if (!post) continue;
-            posts.push({ ...post, kind: "community-reply", conversationRoot: rootPost?.text?.slice(0, 240) || "", conversationRootUrl: rootPost?.url || "" });
+            const post = normalizeStatus(reply, `replies to @${handle}`, now.toISOString());
+            if (post) { post.kind = "community-reply"; post.conversationRoot = rootPost?.text?.slice(0, 240) || ""; post.conversationRootUrl = rootPost?.url || ""; posts.push(post); }
           }
         } catch (error) { errors.push(error.message); }
       }
@@ -78,93 +149,77 @@ async function fetchConversationFallback(now = new Date()) {
   return { posts, handlesSucceeded, errors };
 }
 
-async function fetchSearch(query) {
-  const url = new URL(BASE + "/search");
-  url.searchParams.set("q", query);
-  url.searchParams.set("feed", "latest");
-  url.searchParams.set("count", "50");
-  const response = await fetch(url, {
-    headers: { Accept: "application/json", "User-Agent": "MontraRadar/1.0 (+https://montra-radar.vercel.app)" },
-    signal: AbortSignal.timeout(25000)
-  });
-  const body = await response.json().catch(() => null);
-  if (!response.ok || !body || Number(body.code ?? response.status) !== 200) {
-    throw new Error(`FxTwitter search failed for "${query}" (HTTP ${response.status}, API ${body?.code ?? "unknown"}): ${body?.message || response.statusText}`);
-  }
-  if (!Array.isArray(body.results)) throw new Error(`FxTwitter returned an unexpected result shape for "${query}".`);
-  return body.results;
-}
-
 function readPrevious(file) {
   try { return JSON.parse(fs.readFileSync(file, "utf8")); } catch { return { posts: [] }; }
 }
 
-export async function buildSnapshot({ previous = { posts: [] }, now = new Date(), fetcher = fetchSearch, fallbackFetcher = fetchConversationFallback } = {}) {
+export async function buildSnapshot({ previous = { posts: [] }, now = new Date(), keywords = null, searcher = fetchSearch, hydrator = hydrateHit, fallbackFetcher = fetchConversationFallback } = {}) {
   const retrievedAt = now.toISOString();
-  const cutoff = now.getTime() - WINDOW_HOURS * 60 * 60 * 1000;
+  const cutoff = now.getTime() - WINDOW_HOURS * 3600000;
+  const activeKeywords = keywords || loadKeywords();
   const prior = Array.isArray(previous?.posts) ? previous.posts : [];
   const byId = new Map(prior.filter(p => p?.id && Date.parse(p.createdAt) >= cutoff).map(p => [String(p.id), p]));
-  const queryResults = [];
-  const errors = [];
+  const queriesSucceeded = [], errors = [], providers = new Set();
+  let keywordHits = 0;\n  let remainingKeywordHits = MAX_KEYWORD_HITS_PER_SCAN;
 
-  for (const query of QUERIES) {
+  for (const item of activeKeywords) {
     try {
-      const rows = await fetcher(query);
-      queryResults.push(query);
-      for (const row of rows) {
-        const post = normalizeStatus(row, query, retrievedAt);
+      const result = await searcher(item.query);
+      queriesSucceeded.push(item.id || item.query);
+      providers.add(result.provider || "public-web-index");
+      for (const hit of (result.hits || []).slice(0, Number(item.maxResults || 20))) {
+        keywordHits++;
+        const post = await hydrator(hit, item.query, retrievedAt);
         if (!post || Date.parse(post.createdAt) < cutoff) continue;
-        if (!/(montra|montra\.exchange|elysium)/i.test(post.text)) continue;
+        if (item.excludeReplies !== false && post.kind === "community-reply") continue;
+        if (item.requireTextMatch && !item.queryTerms?.some(term => post.text.toLowerCase().includes(String(term).toLowerCase()))) continue;
         const existing = byId.get(post.id);
         byId.set(post.id, existing ? { ...existing, ...post, firstSeenAt: existing.firstSeenAt || retrievedAt } : { ...post, firstSeenAt: retrievedAt });
       }
-    } catch (error) {
-      errors.push(error.message);
-    }
+    } catch (error) { errors.push(`${item.id || item.query}: ${error.message}`); }
   }
 
-  let scanMode = "search";
-  if (!queryResults.length) {
+  let scanMode = "keyword-discovery";
+  if (!queriesSucceeded.length) {
+    const fallback = await fallbackFetcher(now);
+    if (!fallback || !Number(fallback.handlesSucceeded)) throw new Error("Free keyword search and public-account fallback failed; previous snapshot remains untouched. " + [...errors, ...(fallback?.errors || [])].join(" | "));
+    scanMode = "account-and-conversation-fallback";
+    errors.push(...(fallback.errors || []));
+    for (const post of fallback.posts || []) {
+      if (!post?.id || Date.parse(post.createdAt) < cutoff) continue;
+      const existing = byId.get(String(post.id));
+      byId.set(String(post.id), existing ? { ...existing, ...post, firstSeenAt: existing.firstSeenAt || retrievedAt } : { ...post, firstSeenAt: retrievedAt });
+    }
+  } else {
+    // Supplement keyword discovery with official account timeline and replies.
     try {
       const fallback = await fallbackFetcher(now);
-      if (!fallback || !Number(fallback.handlesSucceeded)) throw new Error("No monitored public timeline could be read. " + ((fallback?.errors || []).join(" | ") || "No fallback detail returned."));
-      scanMode = "official-account-replies-fallback";
-      errors.push(...(fallback.errors || []));
-      for (const post of (fallback.posts || [])) {
+      for (const post of fallback.posts || []) {
         if (!post?.id || Date.parse(post.createdAt) < cutoff) continue;
         const existing = byId.get(String(post.id));
         byId.set(String(post.id), existing ? { ...existing, ...post, firstSeenAt: existing.firstSeenAt || retrievedAt } : { ...post, firstSeenAt: retrievedAt });
       }
-    } catch (error) {
-      throw new Error("FxTwitter search is unavailable and the public-account reply fallback also failed. Previous snapshot is left untouched. " + errors.join(" | ") + " | " + error.message);
-    }
+      if (fallback.errors?.length) errors.push(...fallback.errors);
+    } catch (error) { errors.push(`account supplement: ${error.message}`); }
   }
-  const posts = [...byId.values()]
-    .filter(p => Date.parse(p.createdAt) >= cutoff)
-    .sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt))
-    .slice(0, MAX_POSTS);
+
+  const posts = [...byId.values()].filter(p => Date.parse(p.createdAt) >= cutoff)
+    .sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt)).slice(0, MAX_POSTS);
   return {
-    schemaVersion: 1, source: "FxTwitter / FxEmbed public JSON API",
-    retrievedAt, windowHours: WINDOW_HOURS, status: errors.length ? "partial" : "ok", scanMode,
-    queriesSucceeded: queryResults, queryErrors: errors,
-    postCount: posts.length, posts
+    schemaVersion: 2, source: "Keyless public web indexes (Xearch approach) + FxTwitter public syndication",
+    retrievedAt, windowHours: WINDOW_HOURS, status: errors.length ? "partial" : "ok",
+    scanMode, providers: [...providers], queriesSucceeded, queryErrors: errors,
+    keywordHitCount: keywordHits, postCount: posts.length, posts
   };
 }
 
 async function main() {
-  const previousPath = process.env.X_PULSE_PREVIOUS || "";
   const outputPath = process.env.X_PULSE_OUTPUT || "data/x-pulse.json";
-  const previous = previousPath ? readPrevious(previousPath) : readPrevious(outputPath);
-  const snapshot = await buildSnapshot({ previous });
+  const previousPath = process.env.X_PULSE_PREVIOUS || outputPath;
+  const snapshot = await buildSnapshot({ previous: readPrevious(previousPath) });
   fs.mkdirSync(path.dirname(outputPath), { recursive: true });
-  fs.writeFileSync(outputPath, JSON.stringify(snapshot, null, 2) + "\n");
-  console.log(JSON.stringify({
-    status: snapshot.status, queriesSucceeded: snapshot.queriesSucceeded,
-    queryErrors: snapshot.queryErrors, posts: snapshot.postCount,
-    retrievedAt: snapshot.retrievedAt, outputPath
-  }, null, 2));
+  fs.writeFileSync(outputPath, JSON.stringify(snapshot, null, 2) + "\\n");
+  console.log(JSON.stringify({ status: snapshot.status, scanMode: snapshot.scanMode, providers: snapshot.providers, queriesSucceeded: snapshot.queriesSucceeded, queryErrors: snapshot.queryErrors, keywordHits: snapshot.keywordHitCount, posts: snapshot.postCount, retrievedAt: snapshot.retrievedAt }, null, 2));
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname)) {
-  main().catch(error => { console.error(error.message); process.exitCode = 1; });
-}
+if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname)) main().catch(error => { console.error(error.message); process.exitCode = 1; });

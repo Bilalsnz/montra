@@ -90,7 +90,7 @@ test("keyword scan enforces a global 20-hit budget and continues after individua
       return {
         id: hit.id, url: `https://x.com/a/status/${hit.id}`, text: "Montra Elysium",
         author: "A", handle: "a", createdAt: "2026-12-07T12:00:00.000Z",
-        kind: "community-post"
+        source: "Xearch public web index + FxTwitter hydration", kind: "community-post"
       };
     },
     fallbackFetcher: async () => ({ posts: [], errors: [] })

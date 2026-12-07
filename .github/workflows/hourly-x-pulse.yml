@@ -31,7 +31,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Scan public X posts through FxTwitter
+      - name: Discover keyword posts and hydrate through FxTwitter
         env:
           X_PULSE_OUTPUT: data/x-pulse.json
         run: node scripts/scan-x-pulse.mjs
@@ -42,6 +42,7 @@ jobs:
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add data/x-pulse.json
             git commit -m "Refresh hourly Montra X Pulse snapshot"
+            git pull --rebase origin main
             git push origin main
           else
             echo "No changes to publish."

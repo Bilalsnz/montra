@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 // Free, keyless keyword discovery through public web indexes, hydrated by FxTwitter.
+// Diagnostic runner trigger: capture control hydration and raw per-candidate failures.
 import fs from "node:fs";
 import path from "node:path";
 

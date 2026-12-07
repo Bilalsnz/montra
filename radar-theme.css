@@ -204,3 +204,5 @@ a{color:var(--brand)}
 @media(min-width:900px){.rx-cardgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 .x-card-panel{padding:22px;margin-bottom:16px}.x-submit-wide{width:100%}@media(max-width:760px){.x-card-panel{padding:16px}}
+
+.rx-foot.rx-stale{padding:11px 13px;border:1px solid #e8a23a;border-radius:12px;background:#fff3dc;color:#8a4d08;font-weight:700}

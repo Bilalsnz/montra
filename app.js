@@ -301,7 +301,7 @@ async function lookupWallet(){
 const X_POSTS_KEY="montra-radar:x-posts:v1";
 function readSavedXPosts(){try{const rows=JSON.parse(localStorage.getItem(X_POSTS_KEY)||"[]");return Array.isArray(rows)?rows.filter(x=>x&&x.url):[];}catch{return [];}}
 let savedXPosts=readSavedXPosts();
-function validXPostUrl(value){try{const url=new URL(value);return ["x.com","www.x.com","twitter.com","www.twitter.com"].includes(url.hostname)&&/\\/status\\/\\d+/.test(url.pathname);}catch{return false;}}
+function validXPostUrl(value){try{const url=new URL(value);return ["x.com","www.x.com","twitter.com","www.twitter.com"].includes(url.hostname)&&/\/status\/\d+/.test(url.pathname);}catch{return false;}}
 function renderSavedXPosts(){
   const root=$("#xSavedPosts"),badge=$("#xSavedCount");if(!root)return;
   if(badge)badge.textContent=savedXPosts.length+" SAVED";

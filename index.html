@@ -85,13 +85,8 @@
 
     <section class="section-block" id="xpulse">
       <div class="section-heading"><div><div class="section-kicker">02 / SOCIAL INTELLIGENCE</div><h2>X Pulse<span class="heading-period">.</span></h2></div><div class="section-side">Follow the conversation around Montra. Discover posts, creators and market context without pretending social attention is a trading signal.</div></div>
-      <div class="x-pulse-grid">
-        <article class="panel x-discover-panel">
-          <div class="x-panel-heading"><div><span class="tiny-label">PUBLIC X INTELLIGENCE</span><h3>Montra conversation</h3></div><span class="x-live-label" id="xScanStatus">HOURLY SCAN</span></div>
-          <p>Public posts discovered through FxTwitter’s no-key public data service. The feed is refreshed hourly by GitHub Actions. If public X search is unavailable, Radar falls back to replies under recent posts from the Montra account.</p>
-          <div id="xpulse-cards"></div>
-        </article>
-        <article class="panel x-submit-panel">
+      <div class="panel x-card-panel"><div id="xpulse-cards"></div></div>
+        <article class="panel x-submit-panel x-submit-wide">
           <div class="x-panel-heading"><div><span class="tiny-label">DISCOVER ON X</span><h3>Search and save research</h3></div><span class="x-pin-icon">✳</span></div>
           <p>Open X searches or pin a useful public post to your personal reading list.</p>
           <div class="x-search-links">
@@ -108,7 +103,6 @@
           </form>
           <div class="x-storage-note">Your saved reading list stays in this browser. It is separate from the shared scan.</div>
         </article>
-      </div>
       <div class="panel x-saved-panel"><div class="x-saved-heading"><div><span class="tiny-label">YOUR READING LIST</span><h3>Saved X posts</h3></div><span id="xSavedCount" class="badge badge-purple">0 SAVED</span></div><div id="xSavedPosts" class="x-saved-list"><div class="empty-state">Save a public X post above to start your reading list.</div></div></div>
       <div class="x-disclaimer">Social posts are public context, not proof of demand or a recommendation. Scans may be incomplete when X search or the independent FxTwitter service is unavailable.</div>
     </section>

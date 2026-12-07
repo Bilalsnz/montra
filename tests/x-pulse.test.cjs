@@ -90,7 +90,7 @@ test("keyword scan enforces a global 20-hit budget and continues after individua
       return {
         id: hit.id, url: `https://x.com/a/status/${hit.id}`, text: "Montra Elysium",
         author: "A", handle: "a", createdAt: "2026-12-07T12:00:00.000Z",
-        source: "Xearch public web index + FxTwitter hydration", kind: "community-post"
+        source: "Parallel/Exa public web index + FxTwitter hydration", kind: "community-post"
       };
     },
     fallbackFetcher: async () => ({ posts: [], errors: [] })
@@ -106,7 +106,7 @@ test("keyword scan enforces a global 20-hit budget and continues after individua
 test("keyword relevance gate removes unrelated Elysium matches and stale indexed noise", async () => {
   const { buildSnapshot } = await import("../scripts/scan-x-pulse.mjs");
   const now = new Date("2026-12-07T13:00:00.000Z");
-  const source = "Xearch public web index + FxTwitter hydration";
+  const source = "Parallel/Exa public web index + FxTwitter hydration";
   const snapshot = await buildSnapshot({
     now,
     previous: { posts: [{

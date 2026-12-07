@@ -85,6 +85,7 @@
 
     <section class="section-block" id="xpulse">
       <div class="section-heading"><div><div class="section-kicker">02 / SOCIAL INTELLIGENCE</div><h2>X Pulse<span class="heading-period">.</span></h2></div><div class="section-side">Follow the conversation around Montra. Discover posts, creators and market context without pretending social attention is a trading signal.</div></div>
+      <div class="panel x-card-panel personal-recap-panel"><div id="personal-x-recap"></div></div>
       <div class="panel x-card-panel"><div id="xpulse-cards"></div></div>
         <article class="panel x-submit-panel x-submit-wide">
           <div class="x-panel-heading"><div><span class="tiny-label">DISCOVER ON X</span><h3>Search and save research</h3></div><span class="x-pin-icon">✳</span></div>
@@ -136,6 +137,8 @@
   <script type="module">
     import { mountXPulse } from "/src/xpulse/XPulseCards.js";
     mountXPulse(document.getElementById("xpulse-cards"));
+    import { mountPersonalRecap } from "/src/xpulse/personalRecap.js";
+    mountPersonalRecap(document.getElementById("personal-x-recap"));
   </script>
 </body>
 </html>

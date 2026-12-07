@@ -42,7 +42,7 @@ module.exports = async function handler(req, res) {
     if (typeof value !== "string" || value.length > 120) continue;
     if (key === "limit" || key === "page" || key === "before") {
       if (!/^\d{1,16}$/.test(value) || Number(value) < 1) continue;
-      const cap = key === "limit" ? 200 : Number.MAX_SAFE_INTEGER;
+      const cap = key === "limit" ? (rawPath === "/api/tokens" ? 100 : 200) : Number.MAX_SAFE_INTEGER;
       query.set(key, String(Math.min(Number(value), cap)));
     } else if (key === "sort") {
       if (SORT_VALUES.has(value)) query.set(key, value);

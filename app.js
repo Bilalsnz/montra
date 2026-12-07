@@ -127,13 +127,13 @@ async function renderArchive(){
       if(!result.ok)throw new Error("Snapshot file unavailable");
       const snapshot=await result.json();
       root.innerHTML=(snapshot.entries||[]).map(row=>'<div class="rank-row"><span class="rank-number">#'+count(row.rank)+'</span><span class="rank-token">'+esc(row.symbol||"—")+'<small>'+esc(row.name||"")+'</small></span><span class="rank-mcap">'+usd(row.marketCapUsd)+'</span><span class="rank-change">'+(row.change24hPct==null?"—":(row.change24hPct>0?"+":"")+Number(row.change24hPct).toFixed(2)+"%")+'</span></div>').join("")
-        +'<p class="lookup-result">Captured '+esc(new Date(snapshot.capturedAt).toLocaleString())+'. '+esc(snapshot.methodology||"Dated market snapshot.")+' <a href="https://montra.exchange/" target="_blank" rel="noreferrer">Official Montra ↗</a></p>';
+        +'<p class="lookup-result">Captured '+esc(new Date(snapshot.capturedAt).toLocaleString())+'. '+esc(snapshot.methodology||"Dated market snapshot.")+' <a href="https://montramarkets.xyz/" target="_blank" rel="noreferrer">Official Montra ↗</a></p>';
     }
     select.onchange=()=>show(select.value).catch(error=>root.textContent=error.message);
     await show(select.value);
     const badge=document.querySelector("#archive .source-label");if(badge)badge.textContent="SOURCE · DATED MARKET SNAPSHOTS";
   }catch(error){
-    root.innerHTML='<div class="empty-state archive-empty"><b>Archive is collecting its first verified snapshot.</b><p>The weekly capture runs automatically on Sunday. Each entry will be saved with its timestamp and source; no backfilled or invented rankings.</p><a href="https://montra.exchange/" target="_blank" rel="noreferrer">View live Montra markets ↗</a></div>';
+    root.innerHTML='<div class="empty-state archive-empty"><b>Archive is collecting its first verified snapshot.</b><p>The weekly capture runs automatically on Sunday. Each entry will be saved with its timestamp and source; no backfilled or invented rankings.</p><a href="https://montramarkets.xyz/" target="_blank" rel="noreferrer">View live Montra markets ↗</a></div>';
     if(select){select.innerHTML='<option value="">Awaiting first weekly capture</option>';select.disabled=true;}
   }
 }
@@ -149,7 +149,7 @@ function renderPoints(){
         +'<p class="lookup-result">Dated snapshot · '+esc(new Date(snapshot.capturedAt).toLocaleString())+'. Source: <a href="'+esc(snapshot.source)+'" target="_blank" rel="noreferrer">official Montra Season 2 board ↗</a>. This is not a live API feed; rankings and points can change and remain subject to review.</p>';
     })
     .catch(()=>{
-      root.innerHTML='<div class="points-row"><span class="wallet-short">Official Season 2 points board</span><a class="points-score" href="https://montra.exchange/airdrop/" target="_blank" rel="noreferrer">Open live board ↗</a></div><p class="lookup-result">The public market API does not document a points endpoint. No wallet scores are inferred from trading activity.</p>';
+      root.innerHTML='<div class="points-row"><span class="wallet-short">Official Season 2 points board</span><a class="points-score" href="https://montramarkets.xyz/airdrop" target="_blank" rel="noreferrer">Open live board ↗</a></div><p class="lookup-result">The public market API does not document a points endpoint. No wallet scores are inferred from trading activity.</p>';
     });
 }
 function renderFeed(){
@@ -293,9 +293,9 @@ async function lookupWallet(){
       +(Array.isArray(holdings)?section("Holdings",holdings,"holdings"):'<p class="lookup-result">Holdings unavailable from this API response.</p>')
       +(Array.isArray(trades)?section("Recent trades",trades,"trades"):'<p class="lookup-result">Trade history unavailable from this API response.</p>')
       +(Array.isArray(launches)?section("Launches",launches,"launches"):'<p class="lookup-result">Launch history unavailable from this API response.</p>')
-      +'<p class="lookup-result">Source: Montra public API · chain 99901. Points and campaign eligibility remain on the official checker.</p><a href="https://montra.exchange/airdrop/" target="_blank" rel="noreferrer">Open official points checker ↗</a>';
+      +'<p class="lookup-result">Source: Montra public API · chain 99901. Points and campaign eligibility remain on the official checker.</p><a href="https://montramarkets.xyz/airdrop" target="_blank" rel="noreferrer">Open official points checker ↗</a>';
   }catch(error){
-    out.innerHTML='<div class="empty-state"><b>Wallet data could not be verified.</b><p>'+esc(error.message)+'</p><p>The dashboard will not infer wallet holdings or points from general market activity.</p><a href="https://montra.exchange/airdrop/" target="_blank" rel="noreferrer">Open official points checker ↗</a></div>';
+    out.innerHTML='<div class="empty-state"><b>Wallet data could not be verified.</b><p>'+esc(error.message)+'</p><p>The dashboard will not infer wallet holdings or points from general market activity.</p><a href="https://montramarkets.xyz/airdrop" target="_blank" rel="noreferrer">Open official points checker ↗</a></div>';
   }finally{if(button)button.disabled=false;}
 }
 
@@ -388,7 +388,10 @@ function renderCampaigns(){
     const status=campaignStatus(c),badge=status==="live"?"LIVE NOW":status==="announced"?"ANNOUNCED":"UPCOMING";
     const deadline=c.endDate?"Ends "+new Date(c.endDate+"T00:00:00Z").toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"}):"No announced end date";
     const tags=(c.tags||[]).map(tag=>'<span>'+esc(tag)+'</span>').join("");
-    return '<article class="campaign-card '+(status==="live"?"campaign-is-live":"")+'"><div class="campaign-card-top"><span class="campaign-ecosystem '+(c.ecosystem==="Elysium"?"elysium":"montra")+'">'+esc(c.ecosystem)+'</span><span class="campaign-status '+status+'">'+badge+'</span></div><div class="campaign-type">'+esc(c.type||"ECOSYSTEM PROGRAMME")+'</div><h3>'+esc(c.title)+'</h3><p class="campaign-description">'+esc(c.description)+'</p><div class="campaign-meta"><span>◷ '+esc(deadline)+'</span><span>↗ '+esc(c.requirement||"See official rules")+'</span></div><div class="campaign-tags">'+tags+'</div><div class="campaign-card-bottom"><span class="campaign-verified">SOURCE CHECKED · '+esc(c.verifiedAt||"DATE NOT SET")+'</span><a href="'+esc(c.url)+'" target="_blank" rel="noopener noreferrer">'+esc(c.cta||"View campaign")+' ↗</a></div></article>';
+    const sourceMeta=c.sourceCheck?.status==="ok"&&c.sourceCheck.fetchedAt
+      ?"SOURCE CHECKED · "+new Date(c.sourceCheck.fetchedAt).toLocaleString()+(c.sourceCheck.rulesVersion?" · RULES v"+esc(c.sourceCheck.rulesVersion):"")
+      :(c.id==="montra-season-2"?"SOURCE UNAVAILABLE":"CURATED LISTING · VERIFY WITH ORGANIZER");
+    return '<article class="campaign-card '+(status==="live"?"campaign-is-live":"")+'"><div class="campaign-card-top"><span class="campaign-ecosystem '+(c.ecosystem==="Elysium"?"elysium":"montra")+'">'+esc(c.ecosystem)+'</span><span class="campaign-status '+status+'">'+badge+'</span></div><div class="campaign-type">'+esc(c.type||"ECOSYSTEM PROGRAMME")+'</div><h3>'+esc(c.title)+'</h3><p class="campaign-description">'+esc(c.description)+'</p><div class="campaign-meta"><span>◷ '+esc(deadline)+'</span><span>↗ '+esc(c.requirement||"See official rules")+'</span></div><div class="campaign-tags">'+tags+'</div><div class="campaign-card-bottom"><span class="campaign-verified">SOURCE CHECKED · '+esc(sourceMeta)+'</span><a href="'+esc(c.url)+'" target="_blank" rel="noopener noreferrer">'+esc(c.cta||"View campaign")+' ↗</a></div></article>';
   }).join("");
 }
 async function loadCampaigns(){

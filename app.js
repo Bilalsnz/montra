@@ -93,7 +93,8 @@ function renderMarkets(){
       return '<tr><td class="asset-cell"><span class="token-avatar">'+avatar+'</span><span class="asset-name">'+esc(t.symbol)+'<small>'+esc(t.name)+'</small></span></td><td>'+p+'</td><td class="'+(t.change===null?"":t.change>=0?"positive":"negative")+'">'+change+'</td><td>'+cap+'</td><td>'+vol+'</td><td>'+count(t.holders)+'</td><td><button class="favorite-btn '+(favorites.has(String(t.address).toLowerCase())?'is-saved':'')+'" data-favorite="'+esc(t.address)+'" aria-label="'+(favorites.has(String(t.address).toLowerCase())?'Remove from saved tokens':'Save token')+'" aria-pressed="'+favorites.has(String(t.address).toLowerCase())+'">'+(favorites.has(String(t.address).toLowerCase())?'★':'☆')+'</button></td><td><button class="market-share-btn" data-share-token="'+esc(t.address)+'" aria-label="Share '+esc(t.symbol)+' on X">𝕏</button></td></tr>';
     }).join("");
   }
-  body.querySelectorAll("[data-favorite]").forEach(button=>button.addEventListener("click",()=>toggleFavorite(button.dataset.favorite)));\n  body.querySelectorAll("[data-share-token]").forEach(button=>button.addEventListener("click",()=>shareMarketToken(button.dataset.shareToken)));
+  body.querySelectorAll("[data-favorite]").forEach(button=>button.addEventListener("click",()=>toggleFavorite(button.dataset.favorite)));
+  body.querySelectorAll("[data-share-token]").forEach(button=>button.addEventListener("click",()=>shareMarketToken(button.dataset.shareToken)));
   $("#marketCount").textContent=marketTab==="favorites"?rows.length+" saved tokens · stored in this browser":marketDataState==="live"?"Showing "+rows.length+" indexed Montra markets":marketDataState==="stale"?"Showing "+rows.length+" cached markets · STALE":"No live market rows · API unavailable";
 }
 function renderMetrics(stats,status="live",savedAt=null){

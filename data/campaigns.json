@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-08",
+  "campaigns": [
+    {
+      "id": "montra-season-2",
+      "ecosystem": "Montra",
+      "status": "live",
+      "type": "POINTS & AIRDROP SEASON",
+      "title": "Montra Airdrop · Season 2",
+      "description": "Season 2 is live for post-launch activity. The official programme describes a 5% allocation for active Montra creators and traders, with points earned through qualifying trading, launches and creator milestones. The wider 25% airdrop is split across five separate parts; points and allocations remain subject to review and anti-abuse rules.",
+      "requirement": "Trade, launch or create qualifying ecosystem contributions",
+      "endDate": null,
+      "url": "https://montra.exchange/airdrop/",
+      "cta": "Check points & rules",
+      "verifiedAt": "DEC 08, 2026",
+      "tags": [
+        "Live points",
+        "Creators & traders",
+        "Rules v5"
+      ]
+    },
+    {
+      "id": "markets-competition",
+      "ecosystem": "Elysium",
+      "status": "live",
+      "type": "TRADING COMPETITION",
+      "title": "Markets.xyz · $50,000 Trading Competition",
+      "description": "Markets.xyz announced a $50,000 competition for 100 traders by volume, split across web ($25,000) and mobile ($25,000) leaderboards. The published entry steps are a $100 deposit, 10 trades and $50,000 trading volume. Trading involves financial risk; do not trade just to chase a prize.",
+      "requirement": "Deposit $100 · 10 trades · $50K volume",
+      "endDate": "2026-12-20",
+      "url": "https://markets.xyz/tournaments",
+      "cta": "View leaderboards",
+      "verifiedAt": "DEC 08, 2026",
+      "tags": [
+        "$50K prize pool",
+        "Web + mobile",
+        "Ends Dec 20"
+      ]
+    },
+    {
+      "id": "montra-composites-builders",
+      "ecosystem": "Montra",
+      "status": "announced",
+      "type": "BUILDER COMPETITION",
+      "title": "Montra Composites · $10,000 Builder Competition",
+      "description": "Montra announced a $10,000 competition for builders creating Composites. The announcement said more information was coming; detailed rules, entry requirements and dates were not yet published in the source checked. Listed as announced, not confirmed open for submissions.",
+      "requirement": "Watch for official rules and submission details",
+      "endDate": null,
+      "url": "https://composites.montramarkets.xyz/",
+      "cta": "Explore Composites",
+      "verifiedAt": "DEC 08, 2026",
+      "tags": [
+        "$10K announced",
+        "Builder opportunity",
+        "Details pending"
+      ]
+    }
+  ]
+}

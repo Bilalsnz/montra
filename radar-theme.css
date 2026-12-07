@@ -202,3 +202,5 @@ a{color:var(--brand)}
 .rx-empty{grid-column:1/-1;padding:24px;border:1px dashed var(--line);border-radius:16px;background:#fbfaff;color:var(--muted);font:12px/1.6 Inter,sans-serif}
 @media(max-width:420px){.rx-cardgrid{gap:11px}.rx-cardfig canvas{border-radius:15px}.rx-cardfig figcaption{font-size:15px}.rx-actions{gap:6px}.rx-act{padding:11px 5px;font-size:11px}.rx-head{flex-direction:column}.rx-seg{align-self:flex-start}}
 @media(min-width:900px){.rx-cardgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+.x-card-panel{padding:22px;margin-bottom:16px}.x-submit-wide{width:100%}@media(max-width:760px){.x-card-panel{padding:16px}}

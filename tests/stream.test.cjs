@@ -58,7 +58,7 @@ test("stream probe falls back to the compatibility host after primary failure", 
   });
   assert.equal(result.res.statusCode, 200);
   assert.equal(calls, 2);
-  assert.equal(result.body.upstreamHost, "api.montramarkets.xyz");
+  assert.equal(result.body.upstreamHost, "api.montraxyz.com");
 });
 test("stream probe reports offline when neither upstream supports SSE", async () => {
   const result = await probe(async () => new Response("unavailable", { status: 503 }));

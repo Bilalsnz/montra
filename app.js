@@ -299,6 +299,42 @@ async function lookupWallet(){
   }finally{if(button)button.disabled=false;}
 }
 
+
+const X_PULSE_URL="https://raw.githubusercontent.com/Bilalsnz/montra/x-pulse-data/data/x-pulse.json";
+let xPulseTimer=null;
+function formatXAge(value){const date=new Date(value);if(!Number.isFinite(date.getTime()))return "TIME UNKNOWN";const minutes=Math.max(0,Math.floor((Date.now()-date.getTime())/60000));return minutes<60?minutes+"m ago":minutes<1440?Math.floor(minutes/60)+"h ago":Math.floor(minutes/1440)+"d ago";}
+function renderXPulse(data){
+  const root=$("#xPulseFeed");if(!root)return;
+  const posts=Array.isArray(data?.posts)?data.posts:[];
+  const updated=data?.retrievedAt?new Date(data.retrievedAt):null;
+  $("#xScanUpdated").textContent=updated&&Number.isFinite(updated.getTime())?"LAST SCAN · "+updated.toLocaleString():"NO VERIFIED SCAN YET";
+  $("#xPostTotal").textContent=posts.length+" POSTS · "+(data?.windowHours||72)+"H WINDOW";
+  $("#xScanStatus").textContent=data?.status==="partial"?"PARTIAL SCAN":data?.status==="ok"?"HOURLY SCAN":"SCAN UNAVAILABLE";
+  $("#xScanStatus").classList.toggle("x-scan-warning",data?.status!=="ok");
+  if(!posts.length){root.innerHTML='<div class="empty-state">'+(data?.message?esc(data.message):"No matching public posts in the current scan window.")+'</div>';return;}
+  root.innerHTML=posts.slice(0,30).map(post=>{
+    const handle=String(post.handle||"").replace(/^@/,"");
+    const author=esc(post.author||handle||"X user");
+    const url=validXPostUrl(post.url)?post.url:"https://x.com/"+encodeURIComponent(handle);
+    const metrics=[post.replies!=null?count(post.replies)+" replies":null,post.reposts!=null?count(post.reposts)+" reposts":null,post.likes!=null?count(post.likes)+" likes":null].filter(Boolean).join(" · ");
+    return '<article class="x-post-card"><div class="x-post-top"><b>'+author+'</b><span>@'+esc(handle||"unknown")+'</span><time>'+esc(formatXAge(post.createdAt))+'</time></div><p>'+esc(post.text||"")+'</p><div class="x-post-bottom"><span>'+esc(metrics||"Public post")+'</span><a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">View on X ↗</a></div></article>';
+  }).join("");
+}
+async function loadXPulse(){
+  const root=$("#xPulseFeed");if(!root)return;
+  const button=$("#xPulseRefresh");if(button)button.disabled=true;
+  try{
+    const response=await fetch(X_PULSE_URL+"?v="+Date.now(),{headers:{Accept:"application/json"},cache:"no-store"});
+    if(!response.ok)throw new Error("Hourly X scan is not published yet (HTTP "+response.status+").");
+    const data=await response.json();
+    if(!data||!Array.isArray(data.posts))throw new Error("X scan returned an invalid snapshot.");
+    renderXPulse(data);
+  }catch(error){
+    if(root.querySelector(".empty-state"))root.innerHTML='<div class="empty-state">'+esc(error.message||"X Pulse data is temporarily unavailable.")+'</div>';
+    $("#xScanStatus").textContent="SCAN UNAVAILABLE";
+  }finally{if(button)button.disabled=false;}
+}
+
 const X_POSTS_KEY="montra-radar:x-posts:v1";
 function readSavedXPosts(){try{const rows=JSON.parse(localStorage.getItem(X_POSTS_KEY)||"[]");return Array.isArray(rows)?rows.filter(x=>x&&x.url):[];}catch{return [];}}
 let savedXPosts=readSavedXPosts();
@@ -317,7 +353,8 @@ function shareMarketToken(address){
   window.open(url,"_blank","noopener,noreferrer");
 }
 function initXPulse(){
-  renderSavedXPosts();
+  renderSavedXPosts();loadXPulse();xPulseTimer=setInterval(loadXPulse,5*60*1000);
+  $("#xPulseRefresh")?.addEventListener("click",loadXPulse);
   $("#xCustomSearch")?.addEventListener("submit",event=>{event.preventDefault();const query=$("#xSearchInput").value.trim();if(!query)return;window.open("https://x.com/search?q="+encodeURIComponent(query)+"&src=typed_query","_blank","noopener,noreferrer");});
   $("#xPostForm")?.addEventListener("submit",event=>{
     event.preventDefault();const input=$("#xPostUrl"),url=input.value.trim(),topic=$("#xPostToken").value.trim();
@@ -343,6 +380,6 @@ function init(){
   document.addEventListener("visibilitychange",()=>{if(document.hidden){if(stream){stream.close();stream=null;}if(streamRetryTimer){clearTimeout(streamRetryTimer);streamRetryTimer=null;}stopFeedPolling();setFeedStatus("offline");}else{refresh();connectStream();}});
   window.addEventListener("online",()=>{refresh();connectStream();});
   window.addEventListener("offline",()=>{if(stream){stream.close();stream=null;}stopFeedPolling();setFeedStatus("offline");});
-  window.addEventListener("beforeunload",()=>{clearInterval(pollTimer);stopStream();});
+  window.addEventListener("beforeunload",()=>{clearInterval(pollTimer);clearInterval(xPulseTimer);stopStream();});
 }
 document.addEventListener("DOMContentLoaded",init);

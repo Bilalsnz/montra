@@ -37,3 +37,18 @@ Open `index.html` directly or run `npx serve .`.
 Research and source notes: [DATA_SOURCES.md](DATA_SOURCES.md)
 
 Not affiliated with Montra.
+
+
+## Personal X recap cards
+
+X Pulse includes an optional personal recap generator for public X usernames. It uses the xfetch profile workflow to retrieve a profile and its recent-post sample, then renders shareable PNG cards in the browser. The first version is deliberately sample-scoped (up to 20 recent posts); it does not claim to represent an account's complete history.
+
+To enable the feature in production:
+
+1. Add `XFETCH_API_KEY` as a server-side Environment Variable in Vercel (Production, and Preview if desired).
+2. Redeploy the project.
+3. Never put the key in browser JavaScript, a public JSON file, or Git.
+
+The `/api/xfetch` proxy keeps the key server-side, validates usernames, applies a best-effort per-IP request limit, and allows Vercel edge caching for 15 minutes to reduce repeated provider charges. A visitor's first uncached lookup consumes the project's xfetch credits. The UI reports the provider's charged-credit metadata when available. If the provider is unavailable or returns an unexpected response shape, no recap is generated.
+
+The recap displays sample counts, sample engagement, sample top post, UTC posting rhythm, common words/hashtags and a playful text-pattern archetype. These are not full-history analytics or personality assessments.

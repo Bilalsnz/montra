@@ -27,7 +27,7 @@ An independent, mobile-friendly intelligence dashboard for the Montra ecosystem.
 
 Open `index.html` directly or run `npx serve .`.
 
-## Official references
+## Project links (verify domain ownership)
 
 - https://montramarkets.xyz/
 - https://montramarkets.xyz/airdrop

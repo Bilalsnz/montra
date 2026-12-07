@@ -127,7 +127,7 @@ export async function buildSnapshot({ previous = { posts: [] }, now = new Date()
   if (!queryResults.length) {
     try {
       const fallback = await fallbackFetcher(now);
-      if (!fallback || !Number(fallback.handlesSucceeded)) throw new Error("No monitored public timeline could be read.");
+      if (!fallback || !Number(fallback.handlesSucceeded)) throw new Error("No monitored public timeline could be read. " + ((fallback?.errors || []).join(" | ") || "No fallback detail returned."));
       scanMode = "official-account-replies-fallback";
       errors.push(...(fallback.errors || []));
       for (const post of (fallback.posts || [])) {

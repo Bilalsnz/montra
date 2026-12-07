@@ -4,7 +4,7 @@ Research checked: 6 December 2026.
 
 ## What the official campaign says
 
-The official [Montra Airdrop page](https://montra.exchange/airdrop/) describes five 5% allocations within a 25% airdrop. The Contributions allocation is described as going to **verified quality creator and builder referrals and social media engagement**, including exclusive X posts, retweets, YouTube videos, and other meaningful forms of content creation and distribution.
+The official [Montra Airdrop page](https://montramarkets.xyz/airdrop) describes five 5% allocations within a 25% airdrop. The Contributions allocation is described as going to **verified quality creator and builder referrals and social media engagement**, including exclusive X posts, retweets, YouTube videos, and other meaningful forms of content creation and distribution.
 
 This means building a useful public tool is relevant supporting work, but the official wording does **not** promise that software development alone earns contribution rewards. We should distribute the tool with original explainers, demos, research and useful updates, and must not claim guaranteed eligibility or points.
 
@@ -12,14 +12,14 @@ The campaign page also says reviews are subject to change and may remove abuse, 
 
 ## Confirmed public data surfaces
 
-The current official Montra API docs page (updated 1 Dec 2026) states:
+The Montra API documentation is now linked at `https://montramarkets.xyz/docs/api`. On 8 Dec 2026, the production Radar proxy returned HTTP 200 and reported `api.montramarkets.xyz` as its upstream host. This confirms the live market API path used by Radar, not the ownership of the website domain.
 - Base URL: `https://api.montraxyz.com`
 - Public read endpoints require no key and allow browser reads.
 - The indexed data layer includes tokens, prices, charts, trades, holders and platform totals.
 - Live trades are delivered over Server-Sent Events (SSE).
 - Respect HTTP 429 and back off.
 
-Official docs: https://montra.exchange/docs/api/
+Official docs: https://montramarkets.xyz/docs/api
 
 ## Important documentation discrepancy
 
@@ -30,7 +30,7 @@ The Montra-XYZ community docs repository's API reference lists detailed routes s
 - `GET /api/stream`
 - `GET /api/wallets/{wallet}/holdings`, `/launches`, `/trades`
 
-However, that reference names a different base host (`https://api.montramarkets.xyz`). The current official docs page names `https://api.montraxyz.com`. Do not silently treat the old host and current host as interchangeable. The app currently tests the current official host using the documented route conventions and validates the returned payload before displaying it as live. If the route or schema does not match, it remains in clearly labelled preview mode.
+However, that reference names a different base host (`https://api.montramarkets.xyz`). Earlier documentation identified `https://api.montraxyz.com`; Radar retains it as a compatibility fallback. Do not silently treat the old host and current host as interchangeable. The app currently tests the current official host using the documented route conventions and validates the returned payload before displaying it as live. If the route or schema does not match, it remains in clearly labelled preview mode.
 
 Detailed community API reference: https://github.com/Montra-XYZ/montra-docs-hub/blob/main/docs/for-builders/api.md
 

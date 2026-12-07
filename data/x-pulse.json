@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "source": "Keyless public web indexes (Xearch approach) + FxTwitter public syndication",
-  "retrievedAt": "2026-12-07T12:29:16.900Z",
+  "retrievedAt": "2026-12-07T12:33:43.517Z",
   "windowHours": 72,
   "status": "partial",
   "scanMode": "keyword-discovery",
@@ -16,12 +16,13 @@
     "montra-community"
   ],
   "queryErrors": [
-    "elysium-ecosystem: api.fxtwitter.com returned HTTP 404: Not Found",
-    "elysium-launches: api.fxtwitter.com returned HTTP 404: Not Found",
-    "montra-community: api.fxtwitter.com returned HTTP 404: Not Found",
+    "elysium-launches: 2 post hydration failures (first: api.fxtwitter.com returned HTTP 404: Not Found).",
+    "montra-community: 1 post hydration failures (first: api.fxtwitter.com returned HTTP 404: Not Found).",
     "api.fxtwitter.com returned HTTP 404: Not Found"
   ],
-  "keywordHitCount": 30,
+  "keywordHitCount": 19,
+  "keywordPostCount": 0,
+  "hydrationFailures": 3,
   "postCount": 66,
   "posts": [
     {

@@ -87,8 +87,15 @@
       <div class="section-heading"><div><div class="section-kicker">02 / SOCIAL INTELLIGENCE</div><h2>X Pulse<span class="heading-period">.</span></h2></div><div class="section-side">Follow the conversation around Montra. Discover posts, creators and market context without pretending social attention is a trading signal.</div></div>
       <div class="x-pulse-grid">
         <article class="panel x-discover-panel">
-          <div class="x-panel-heading"><div><span class="tiny-label">DISCOVER ON X</span><h3>Explore the conversation</h3></div><span class="x-live-label">LIVE SEARCH ↗</span></div>
-          <p>Open live X searches for Montra topics. Results are served by X, not scraped or reproduced here.</p>
+          <div class="x-panel-heading"><div><span class="tiny-label">PUBLIC X INTELLIGENCE</span><h3>Montra conversation</h3></div><span class="x-live-label" id="xScanStatus">HOURLY SCAN</span></div>
+          <p>Public posts discovered through FxTwitter’s no-key public data service. The feed is refreshed by an hourly GitHub Actions scan.</p>
+          <div class="x-feed-meta"><span id="xScanUpdated">WAITING FOR FIRST SCAN</span><span id="xPostTotal">0 POSTS</span></div>
+          <div id="xPulseFeed" class="x-pulse-feed"><div class="empty-state">The first scheduled scan has not published data yet.</div></div>
+          <div class="x-feed-footer"><span id="xScanSource">SOURCE · FXTWITTER / FXEMBED</span><button type="button" id="xPulseRefresh">Check latest ↻</button></div>
+        </article>
+        <article class="panel x-submit-panel">
+          <div class="x-panel-heading"><div><span class="tiny-label">DISCOVER ON X</span><h3>Search and save research</h3></div><span class="x-pin-icon">✳</span></div>
+          <p>Open X searches or pin a useful public post to your personal reading list.</p>
           <div class="x-search-links">
             <a href="https://x.com/search?q=Montra%20Elysium&src=typed_query" target="_blank" rel="noreferrer">Montra × Elysium <span>↗</span></a>
             <a href="https://x.com/search?q=Montra%20launch&src=typed_query" target="_blank" rel="noreferrer">New launches <span>↗</span></a>
@@ -96,20 +103,16 @@
             <a href="https://x.com/search?q=Montra%20token&src=typed_query" target="_blank" rel="noreferrer">Token discussions <span>↗</span></a>
           </div>
           <form id="xCustomSearch" class="x-custom-search"><label for="xSearchInput">SEARCH X</label><div><input id="xSearchInput" maxlength="100" placeholder="Search a token, creator or topic…" required><button type="submit">Search ↗</button></div></form>
-        </article>
-        <article class="panel x-submit-panel">
-          <div class="x-panel-heading"><div><span class="tiny-label">COMMUNITY SIGNALS</span><h3>Pin a useful post</h3></div><span class="x-pin-icon">✳</span></div>
-          <p>Save a public X post URL beside a token so you can keep useful research in your own Radar session.</p>
           <form id="xPostForm" class="x-post-form">
-            <label for="xPostUrl">PUBLIC X POST URL</label><input id="xPostUrl" type="url" placeholder="https://x.com/username/status/…" required>
+            <label for="xPostUrl">SAVE A PUBLIC X POST</label><input id="xPostUrl" type="url" placeholder="https://x.com/username/status/…" required>
             <label for="xPostToken">TOKEN / TOPIC <span>OPTIONAL</span></label><input id="xPostToken" maxlength="40" placeholder="$TICKER or Montra topic">
-            <button type="submit">Save post to my Radar ↗</button>
+            <button type="submit">Save to my Radar ↗</button>
           </form>
-          <div class="x-storage-note">Saved in this browser only. This is a personal reading list, not a shared or ranked community feed.</div>
+          <div class="x-storage-note">Your saved reading list stays in this browser. It is separate from the shared scan.</div>
         </article>
       </div>
       <div class="panel x-saved-panel"><div class="x-saved-heading"><div><span class="tiny-label">YOUR READING LIST</span><h3>Saved X posts</h3></div><span id="xSavedCount" class="badge badge-purple">0 SAVED</span></div><div id="xSavedPosts" class="x-saved-list"><div class="empty-state">Save a public X post above to start your reading list.</div></div></div>
-      <div class="x-disclaimer">Social discussion is context, not proof of demand or a recommendation. Radar does not currently have an X API integration or a globally shared community-post database.</div>
+      <div class="x-disclaimer">Social posts are public context, not proof of demand or a recommendation. Scans may be incomplete when X search or the independent FxTwitter service is unavailable.</div>
     </section>
 
     <section class="two-col section-block" id="archive">

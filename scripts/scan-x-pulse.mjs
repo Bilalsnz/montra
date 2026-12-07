@@ -5,7 +5,8 @@ import path from "node:path";
 
 const BASE = "https://api.fxtwitter.com/2";
 const WINDOW_HOURS = 72;
-const MAX_POSTS = 100;\nconst MAX_KEYWORD_HITS_PER_SCAN = 20;
+const MAX_POSTS = 100;
+const MAX_KEYWORD_HITS_PER_SCAN = 20;
 const KEYWORDS_PATH = process.env.X_PULSE_KEYWORDS || "data/x-pulse-keywords.json";
 const FALLBACK_HANDLES = ["MontraXYZ"];
 const MAX_CONVERSATIONS_PER_HANDLE = 8;
@@ -160,7 +161,7 @@ export async function buildSnapshot({ previous = { posts: [] }, now = new Date()
   const prior = Array.isArray(previous?.posts) ? previous.posts : [];
   const byId = new Map(prior.filter(p => p?.id && Date.parse(p.createdAt) >= cutoff).map(p => [String(p.id), p]));
   const queriesSucceeded = [], errors = [], providers = new Set();
-  let keywordHits = 0;\n  let remainingKeywordHits = MAX_KEYWORD_HITS_PER_SCAN;
+  let keywordHits = 0;
 
   for (const item of activeKeywords) {
     try {
@@ -218,7 +219,7 @@ async function main() {
   const previousPath = process.env.X_PULSE_PREVIOUS || outputPath;
   const snapshot = await buildSnapshot({ previous: readPrevious(previousPath) });
   fs.mkdirSync(path.dirname(outputPath), { recursive: true });
-  fs.writeFileSync(outputPath, JSON.stringify(snapshot, null, 2) + "\\n");
+  fs.writeFileSync(outputPath, JSON.stringify(snapshot, null, 2) + "\n");
   console.log(JSON.stringify({ status: snapshot.status, scanMode: snapshot.scanMode, providers: snapshot.providers, queriesSucceeded: snapshot.queriesSucceeded, queryErrors: snapshot.queryErrors, keywordHits: snapshot.keywordHitCount, posts: snapshot.postCount, retrievedAt: snapshot.retrievedAt }, null, 2));
 }
 

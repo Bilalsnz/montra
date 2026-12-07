@@ -122,7 +122,9 @@ function drawPersonalCard(recap,type) {
     recap.words.slice(0,5).forEach((entry,i)=>drawText(ctx,entry[0],90,370+i*82,48-i*3,COLORS.navy,700));
     drawText(ctx,"HASHTAGS",590,270,27,COLORS.purple,700);
     recap.tags.slice(0,5).forEach((entry,i)=>drawText(ctx,entry[0],600,370+i*82,40-i*2,COLORS.navy,700));
-    drawText(ctx,"YOUR VIBE (JUST FOR FUN)",80,970,27,COLORS.purple,700);
+    drawText(ctx,"PEOPLE YOU MENTION",80,820,27,COLORS.purple,700);
+    drawText(ctx,recap.people.slice(0,4).map(entry=>entry[0]).join("  ·  ") || "No recurring mentions in this sample",90,880,28,COLORS.navy,600);
+    drawText(ctx,"YOUR VIBE (JUST FOR FUN)",80,1010,27,COLORS.purple,700);
     drawText(ctx,recap.archetype.toUpperCase(),80,1080,90,COLORS.navy,700);
     drawText(ctx,"A playful text-pattern guess — not a personality assessment.",80,1160,25,COLORS.navy,500);
   }

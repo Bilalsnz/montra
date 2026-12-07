@@ -90,10 +90,10 @@ function renderMarkets(){
       const cap=t.marketCapUsd!==null?usd(t.marketCapUsd):usd(t.marketCap);
       const vol=t.volume24hUsd!==null?usd(t.volume24hUsd):"—";
       const change=t.change===null?"—":(t.change>0?"+":"")+t.change.toFixed(2)+"%";
-      return '<tr><td class="asset-cell"><span class="token-avatar">'+avatar+'</span><span class="asset-name">'+esc(t.symbol)+'<small>'+esc(t.name)+'</small></span></td><td>'+p+'</td><td class="'+(t.change===null?"":t.change>=0?"positive":"negative")+'">'+change+'</td><td>'+cap+'</td><td>'+vol+'</td><td>'+count(t.holders)+'</td><td><button class="favorite-btn '+(favorites.has(String(t.address).toLowerCase())?'is-saved':'')+'" data-favorite="'+esc(t.address)+'" aria-label="'+(favorites.has(String(t.address).toLowerCase())?'Remove from saved tokens':'Save token')+'" aria-pressed="'+favorites.has(String(t.address).toLowerCase())+'">'+(favorites.has(String(t.address).toLowerCase())?'★':'☆')+'</button></td><td><a class="row-link" href="https://montra.exchange/" target="_blank" rel="noreferrer" aria-label="Open Montra">↗</a></td></tr>';
+      return '<tr><td class="asset-cell"><span class="token-avatar">'+avatar+'</span><span class="asset-name">'+esc(t.symbol)+'<small>'+esc(t.name)+'</small></span></td><td>'+p+'</td><td class="'+(t.change===null?"":t.change>=0?"positive":"negative")+'">'+change+'</td><td>'+cap+'</td><td>'+vol+'</td><td>'+count(t.holders)+'</td><td><button class="favorite-btn '+(favorites.has(String(t.address).toLowerCase())?'is-saved':'')+'" data-favorite="'+esc(t.address)+'" aria-label="'+(favorites.has(String(t.address).toLowerCase())?'Remove from saved tokens':'Save token')+'" aria-pressed="'+favorites.has(String(t.address).toLowerCase())+'">'+(favorites.has(String(t.address).toLowerCase())?'★':'☆')+'</button></td><td><button class="market-share-btn" data-share-token="'+esc(t.address)+'" aria-label="Share '+esc(t.symbol)+' on X">𝕏</button></td></tr>';
     }).join("");
   }
-  body.querySelectorAll("[data-favorite]").forEach(button=>button.addEventListener("click",()=>toggleFavorite(button.dataset.favorite)));
+  body.querySelectorAll("[data-favorite]").forEach(button=>button.addEventListener("click",()=>toggleFavorite(button.dataset.favorite)));\n  body.querySelectorAll("[data-share-token]").forEach(button=>button.addEventListener("click",()=>shareMarketToken(button.dataset.shareToken)));
   $("#marketCount").textContent=marketTab==="favorites"?rows.length+" saved tokens · stored in this browser":marketDataState==="live"?"Showing "+rows.length+" indexed Montra markets":marketDataState==="stale"?"Showing "+rows.length+" cached markets · STALE":"No live market rows · API unavailable";
 }
 function renderMetrics(stats,status="live",savedAt=null){
@@ -297,8 +297,39 @@ async function lookupWallet(){
     out.innerHTML='<div class="empty-state"><b>Wallet data could not be verified.</b><p>'+esc(error.message)+'</p><p>The dashboard will not infer wallet holdings or points from general market activity.</p><a href="https://montra.exchange/airdrop/" target="_blank" rel="noreferrer">Open official points checker ↗</a></div>';
   }finally{if(button)button.disabled=false;}
 }
+
+const X_POSTS_KEY="montra-radar:x-posts:v1";
+function readSavedXPosts(){try{const rows=JSON.parse(localStorage.getItem(X_POSTS_KEY)||"[]");return Array.isArray(rows)?rows.filter(x=>x&&x.url):[];}catch{return [];}}
+let savedXPosts=readSavedXPosts();
+function validXPostUrl(value){try{const url=new URL(value);return ["x.com","www.x.com","twitter.com","www.twitter.com"].includes(url.hostname)&&/\\/status\\/\\d+/.test(url.pathname);}catch{return false;}}
+function renderSavedXPosts(){
+  const root=$("#xSavedPosts"),badge=$("#xSavedCount");if(!root)return;
+  if(badge)badge.textContent=savedXPosts.length+" SAVED";
+  root.innerHTML=savedXPosts.length?savedXPosts.map((post,index)=>'<article class="x-saved-item"><div><b>'+esc(post.topic||"Montra discussion")+'</b><span>'+esc(new Date(post.savedAt).toLocaleString())+'</span><a href="'+esc(post.url)+'" target="_blank" rel="noopener noreferrer">'+esc(post.url)+'</a></div><button type="button" data-remove-x-post="'+index+'" aria-label="Remove saved post">×</button></article>').join(""):'<div class="empty-state">No saved posts yet. Add a useful public X post above.</div>';
+  root.querySelectorAll("[data-remove-x-post]").forEach(button=>button.addEventListener("click",()=>{savedXPosts.splice(Number(button.dataset.removeXPost),1);localStorage.setItem(X_POSTS_KEY,JSON.stringify(savedXPosts));renderSavedXPosts();}));
+}
+function shareMarketToken(address){
+  const token=markets.find(item=>String(item.address).toLowerCase()===String(address).toLowerCase());if(!token)return;
+  const market=token.priceUsd!==null?"Price $"+price(token.priceUsd):"Montra market";
+  const text="Tracking "+token.symbol+" on Montra: "+market+". Explore the market on Montra Radar.";
+  const url="https://x.com/intent/post?text="+encodeURIComponent(text)+"&url="+encodeURIComponent("https://montra-radar.vercel.app/#markets");
+  window.open(url,"_blank","noopener,noreferrer");
+}
+function initXPulse(){
+  renderSavedXPosts();
+  $("#xCustomSearch")?.addEventListener("submit",event=>{event.preventDefault();const query=$("#xSearchInput").value.trim();if(!query)return;window.open("https://x.com/search?q="+encodeURIComponent(query)+"&src=typed_query","_blank","noopener,noreferrer");});
+  $("#xPostForm")?.addEventListener("submit",event=>{
+    event.preventDefault();const input=$("#xPostUrl"),url=input.value.trim(),topic=$("#xPostToken").value.trim();
+    if(!validXPostUrl(url)){toast("Enter a public X or Twitter status URL.");return;}
+    if(savedXPosts.some(post=>post.url===url)){toast("That post is already in your reading list.");return;}
+    savedXPosts.unshift({url,topic,savedAt:Date.now()});savedXPosts=savedXPosts.slice(0,50);
+    try{localStorage.setItem(X_POSTS_KEY,JSON.stringify(savedXPosts));}catch{toast("Browser storage is full; post could not be saved.");return;}
+    input.value="";$("#xPostToken").value="";renderSavedXPosts();toast("X post saved to your personal reading list.");
+  });
+}
+
 function init(){
-  renderArchive();renderPoints();renderFeed();renderMarkets();
+  renderArchive();renderPoints();renderFeed();renderMarkets();initXPulse();
   document.querySelectorAll("[data-market-tab]").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("[data-market-tab]").forEach(x=>x.classList.toggle("active",x===b));marketTab=b.dataset.marketTab;renderMarkets();}));
   $("#marketSearch").addEventListener("input",renderMarkets);
   document.querySelectorAll("[data-feed-filter]").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("[data-feed-filter]").forEach(x=>x.classList.toggle("active",x===b));feedFilter=b.dataset.feedFilter;renderFeed();}));

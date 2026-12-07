@@ -142,7 +142,7 @@ async function shareCard(recap,type,button,root) {
     const shareText="My X recap snapshot · @"+recap.user.username+" · made with Montra Radar";
     if(navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file],text:shareText});return;}catch(error){if(error?.name==="AbortError")return;}}
     download(canvas,"x-recap-"+type+".png");
-    window.open("https://x.com/intent/post?text="+encodeURIComponent(shareText)," _blank".trim(),"noopener,noreferrer");
+    window.open("https://x.com/intent/post?text="+encodeURIComponent(shareText),"_blank","noopener,noreferrer");
   } finally { button.disabled=false; }
 }
 function render(recap,root) {

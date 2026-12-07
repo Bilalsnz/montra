@@ -2,6 +2,7 @@ import { computeCards } from "./stats.js";
 import { drawCard, loadAvatars } from "./drawCards.js";
 
 const FEED="/data/x-pulse.json";
+const STATUS="/data/x-pulse-status.json";
 let format="3:4",cards=[],avatars={},renderId=0,rootNode=null;
 
 export async function mountXPulse(root) {
@@ -26,12 +27,27 @@ export async function mountXPulse(root) {
     const response=await fetch(FEED,{cache:"no-store",headers:{Accept:"application/json"}});
     if(!response.ok)throw new Error(`The latest hourly scan is unavailable (HTTP ${response.status}).`);
     const snapshot=await response.json();
+    let scanStatus=null;
+    try{
+      const statusResponse=await fetch(STATUS,{cache:"no-store",headers:{Accept:"application/json"}});
+      if(statusResponse.ok)scanStatus=await statusResponse.json();
+    }catch{}
+    const lastGood=scanStatus?.lastSuccessAt||snapshot.retrievedAt||null;
+    const ageHours=lastGood?Math.max(0,(Date.now()-new Date(lastGood).getTime())/36e5):Infinity;
+    const stale=ageHours>3;
+    const staleMessage=stale
+      ? (scanStatus?.lastSuccessAt
+        ? `SCANNER STALE · Last fully successful scan ${Math.floor(ageHours)}h ago.`
+        : "SCANNER STALE · No fully successful scan has been recorded yet.")
+      : "";
     const result=computeCards(snapshot.posts,{official:"MontraXYZ",hours:snapshot.windowHours||72,source:snapshot.source||"FxTwitter / FxEmbed",scanMode:snapshot.scanMode||""});
     cards=result.cards;
     const fallback=snapshot.scanMode==="official-account-replies-fallback";
-    root.querySelector("#xp-foot").textContent=cards.length
+    const foot=root.querySelector("#xp-foot");
+    foot.classList.toggle("rx-stale",stale);
+    foot.textContent=(staleMessage?staleMessage+" ":"")+(cards.length
       ? `Last scan ${snapshot.retrievedAt?new Date(snapshot.retrievedAt).toLocaleString():"time unavailable"} · ${snapshot.postCount??snapshot.posts.length} stored posts. ${fallback?"Reply fallback was used: these cards summarize replies under recent Montra-account posts, not all of X.":"Public scan results may still be incomplete; this is not a complete index of X."} Cards below their minimum data threshold are omitted.`
-      : `Not enough data to produce recap cards. ${result.reason}`;
+      : `Not enough data to produce recap cards. ${result.reason}`);
     avatars=await loadAvatars(cards);
     await paint();
   }catch(error){

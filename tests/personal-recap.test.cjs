@@ -32,8 +32,8 @@ test("builds sample-scoped activity, engagement and topic stats", () => {
   const recap = buildRecap(user, posts);
   assert.equal(recap.posts.length, 4);
   assert.equal(recap.originals.length, 3);
-  assert.equal(recap.peakDay, "Tue" === recap.peakDay ? "Tue" : "Mon");
-  assert.equal(recap.totalEngagement, 12);
+  assert.equal(recap.peakDay, "Tue");
+  assert.equal(recap.totalEngagement, 14);
   assert.equal(recap.user.follower_count, 1200);
   assert.ok(recap.tags.some(([tag]) => tag === "#web3"));
   assert.equal(recap.topPost.id, "1");

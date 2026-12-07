@@ -293,11 +293,58 @@ export async function buildSnapshot({ previous = { posts: [] }, now = new Date()
 
 async function main() {
   const outputPath = process.env.X_PULSE_OUTPUT || "data/x-pulse.json";
+  const statusPath = process.env.X_PULSE_STATUS || "data/x-pulse-status.json";
   const previousPath = process.env.X_PULSE_PREVIOUS || outputPath;
-  const snapshot = await buildSnapshot({ previous: readPrevious(previousPath) });
-  fs.mkdirSync(path.dirname(outputPath), { recursive: true });
-  fs.writeFileSync(outputPath, JSON.stringify(snapshot, null, 2) + "\n");
-  console.log(JSON.stringify({ status: snapshot.status, scanMode: snapshot.scanMode, providers: snapshot.providers, queriesSucceeded: snapshot.queriesSucceeded, queryErrors: snapshot.queryErrors, keywordHits: snapshot.keywordHitCount, keywordPosts: snapshot.keywordPostCount, keywordHydrated: snapshot.keywordHydratedCount, hydrationFailures: snapshot.hydrationFailures, posts: snapshot.postCount, retrievedAt: snapshot.retrievedAt }, null, 2));
+  const attemptedAt = new Date().toISOString();
+  let previousStatus = {};
+  try { previousStatus = JSON.parse(fs.readFileSync(statusPath, "utf8")); } catch {}
+  fs.mkdirSync(path.dirname(statusPath), { recursive: true });
+
+  try {
+    const snapshot = await buildSnapshot({ previous: readPrevious(previousPath) });
+    fs.mkdirSync(path.dirname(outputPath), { recursive: true });
+    fs.writeFileSync(outputPath, JSON.stringify(snapshot, null, 2) + "\\n");
+    const dead404 = (snapshot.queryErrors || []).filter(error => /HTTP 404/i.test(error)).length;
+    const status = {
+      schemaVersion: 1,
+      lastAttemptAt: attemptedAt,
+      lastSuccessAt: snapshot.status === "ok" ? snapshot.retrievedAt : (previousStatus.lastSuccessAt || null),
+      status: snapshot.status,
+      scanMode: snapshot.scanMode,
+      snapshotRetrievedAt: snapshot.retrievedAt,
+      postCount: snapshot.postCount,
+      channels: {
+        keyword: {
+          candidates: snapshot.keywordHitCount,
+          hydrated: snapshot.keywordHydratedCount,
+          hydrationFailures: snapshot.hydrationFailures,
+          dead404,
+          newPosts: snapshot.keywordPostCount
+        },
+        fallback: {
+          posts: snapshot.posts.filter(post => !(post.source || "").includes("public web index")).length
+        }
+      },
+      errors: snapshot.queryErrors || []
+    };
+    fs.writeFileSync(statusPath, JSON.stringify(status, null, 2) + "\\n");
+    console.log(JSON.stringify({ ...status, lastSuccessAt: status.lastSuccessAt }, null, 2));
+  } catch (error) {
+    const status = {
+      schemaVersion: 1,
+      lastAttemptAt: attemptedAt,
+      lastSuccessAt: previousStatus.lastSuccessAt || null,
+      status: "failed",
+      scanMode: previousStatus.scanMode || null,
+      snapshotRetrievedAt: previousStatus.snapshotRetrievedAt || null,
+      postCount: previousStatus.postCount ?? null,
+      channels: previousStatus.channels || {},
+      errors: [error?.stack || error?.message || String(error)]
+    };
+    fs.writeFileSync(statusPath, JSON.stringify(status, null, 2) + "\\n");
+    console.error(error?.stack || error?.message || error);
+    process.exitCode = 1;
+  }
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname)) main().catch(error => { console.error(error.message); process.exitCode = 1; });
+if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname)) main();

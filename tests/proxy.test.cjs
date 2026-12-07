@@ -22,8 +22,8 @@ test("proxy rejects arbitrary paths without contacting upstream", async () => {
   const result = await invoke({ path: "https://attacker.example/" }, async () => { calls++; });
   assert.equal(result.status, 400);
   assert.equal(calls, 0);
-  const walletPath = await invoke({ path: "/api/wallets/0x000000000000000000000000000000000000dEaD/holdings" }, async () => { calls++; });
-  assert.equal(walletPath.status, 400);
+  const malformedWallet = await invoke({ path: "/api/wallets/not-an-address/holdings" }, async () => { calls++; });
+  assert.equal(malformedWallet.status, 400);
   assert.equal(calls, 0);
 });
 test("proxy retries HTTP 429 and returns a validated JSON envelope", async () => {
@@ -49,4 +49,20 @@ test("proxy refuses non-JSON upstream success responses", async () => {
   const result = await invoke({ path: "/api/stats" }, async () => new Response("<html>no</html>", { status: 200, headers: { "content-type": "text/html" } }));
   assert.equal(result.status, 503);
   assert.equal(result.body.retryable, true);
+});
+
+test("proxy permits only validated wallet and token read routes", async () => {
+  const wallet = "0x000000000000000000000000000000000000dEaD";
+  const token = "0x000000000000000000000000000000000000bEEF";
+  const result = await invoke({ path: `/api/wallets/${wallet}/trades` }, async url => {
+    assert.match(String(url), /\/api\/wallets\/0x000000000000000000000000000000000000dEaD\/trades$/i);
+    return new Response(JSON.stringify({ trades: [] }), { status: 200, headers: { "content-type": "application/json" } });
+  });
+  assert.equal(result.status, 200);
+  assert.deepEqual(result.body.data.trades, []);
+  const tokenResult = await invoke({ path: `/api/tokens/${token}/trades`, limit: "500" }, async url => {
+    assert.match(String(url), /limit=200/);
+    return new Response(JSON.stringify({ trades: [] }), { status: 200, headers: { "content-type": "application/json" } });
+  });
+  assert.equal(tokenResult.status, 200);
 });

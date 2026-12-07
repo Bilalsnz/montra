@@ -29,6 +29,8 @@ jobs:
           node --check src/xpulse/stats.js
           node --check src/xpulse/drawCards.js
           node --check src/xpulse/XPulseCards.js
+          node --check src/xpulse/personalRecap.js
+          node --check api/xfetch.js
           node --check api/avatar.js
       - name: Reliability regression tests
         run: node --test tests/*.test.cjs

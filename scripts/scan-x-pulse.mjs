@@ -20,7 +20,7 @@ export function loadKeywords(file = KEYWORDS_PATH) {
   return parsed.keywords.filter(item => item && item.enabled !== false && typeof item.query === "string" && item.query.trim());
 }
 
-export function normalizeStatus(input, query, retrievedAt = new Date().toISOString()) {
+export function normalizeStatus(input, query, retrievedAt = new Date().toISOString(), source = "Parallel/Exa public web index + FxTwitter hydration") {
   if (!input || typeof input !== "object") return null;
   const status = input.tweet || input.status || input.result || input.data || input;
   if (!status || typeof status !== "object" || status.type === "tombstone") return null;
@@ -42,7 +42,7 @@ export function normalizeStatus(input, query, retrievedAt = new Date().toISOStri
     reposts: status.reposts ?? status.retweets ?? status.repost_count ?? status.metrics?.retweets ?? null,
     replies: status.replies ?? status.reply_count ?? status.metrics?.replies ?? null,
     views: status.views ?? status.view_count ?? status.metrics?.views ?? null,
-    query, source: "Xearch public web index + FxTwitter hydration", retrievedAt,
+    query, source, retrievedAt,
     kind: isReply ? "community-reply" : "community-post"
   };
 }
@@ -152,14 +152,14 @@ async function fetchConversationFallback(now = new Date()) {
       handlesSucceeded++;
       const roots = (Array.isArray(timeline.results) ? timeline.results : []).filter(row => row && row.type !== "thread").slice(0, MAX_CONVERSATIONS_PER_HANDLE);
       for (const root of roots) {
-        const rootPost = normalizeStatus(root, `@${handle} timeline`, now.toISOString());
+        const rootPost = normalizeStatus(root, `@${handle} timeline`, now.toISOString(), "FxTwitter / FxEmbed");
         if (rootPost) { rootPost.kind = "official-post"; posts.push(rootPost); }
         const id = root?.id_str || root?.id;
         if (!id) continue;
         try {
           const conversation = await requestFx(`/conversation/${encodeURIComponent(String(id))}?ranking_mode=recency`);
           for (const reply of (Array.isArray(conversation.replies) ? conversation.replies : [])) {
-            const post = normalizeStatus(reply, `replies to @${handle}`, now.toISOString());
+            const post = normalizeStatus(reply, `replies to @${handle}`, now.toISOString(), "FxTwitter / FxEmbed");
             if (post) { post.kind = "community-reply"; post.conversationRoot = rootPost?.text?.slice(0, 240) || ""; post.conversationRootUrl = rootPost?.url || ""; posts.push(post); }
           }
         } catch (error) { errors.push(error.message); }
@@ -183,9 +183,12 @@ export async function buildSnapshot({ previous = { posts: [] }, now = new Date()
   const retrievedAt = now.toISOString();
   const cutoff = now.getTime() - WINDOW_HOURS * 3600000;
   const activeKeywords = keywords || loadKeywords();
-  const prior = Array.isArray(previous?.posts) ? previous.posts : [];
+  const prior = (Array.isArray(previous?.posts) ? previous.posts : []).map(post => {
+    if (post?.query?.startsWith("replies to @") || post?.query?.endsWith(" timeline")) return { ...post, source: "FxTwitter / FxEmbed" };
+    return post;
+  });
   const relevanceTerms = [...new Set(activeKeywords.flatMap(item => item.queryTerms || []))];
-  const byId = new Map(prior.filter(p => p?.id && Date.parse(p.createdAt) >= cutoff && (!(p.source || "").includes("Xearch") || matchesQueryTerms(p, relevanceTerms))).map(p => [String(p.id), p]));
+  const byId = new Map(prior.filter(p => p?.id && Date.parse(p.createdAt) >= cutoff && (!(p.source || "").includes("public web index") || matchesQueryTerms(p, relevanceTerms))).map(p => [String(p.id), p]));
   const queriesSucceeded = [], errors = [], providers = new Set();
   let keywordHits = 0;
   let keywordHydratedCount = 0;
@@ -255,10 +258,10 @@ export async function buildSnapshot({ previous = { posts: [] }, now = new Date()
   const posts = [...byId.values()].filter(p => Date.parse(p.createdAt) >= cutoff)
     .sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt)).slice(0, MAX_POSTS);
   return {
-    schemaVersion: 2, source: "Keyless public web indexes (Xearch approach) + FxTwitter public syndication",
+    schemaVersion: 2, source: "Parallel/Exa public web indexes + FxTwitter public syndication",
     retrievedAt, windowHours: WINDOW_HOURS, status: errors.length ? "partial" : "ok",
     scanMode, providers: [...providers], queriesSucceeded, queryErrors: errors,
-    keywordHitCount: keywordHits, keywordPostCount: posts.filter(post => (post.source || "").includes("Xearch")).length, keywordHydratedCount, hydrationFailures, postCount: posts.length, posts
+    keywordHitCount: keywordHits, keywordPostCount: posts.filter(post => (post.source || "").includes("public web index") && post.kind === "community-post").length, keywordHydratedCount, hydrationFailures, postCount: posts.length, posts
   };
 }
 

@@ -303,7 +303,19 @@ async function main() {
   try {
     const previousSnapshot = readPrevious(previousPath);
     const previousIds = new Set((previousSnapshot?.posts || []).map(post => String(post.id)));
-    const snapshot = await buildSnapshot({ previous: previousSnapshot });
+    let snapshot = await buildSnapshot({ previous: previousSnapshot });
+    // Never let a transient upstream/normalization regression erase a healthy rolling snapshot.
+    if (snapshot.postCount === 0 && (previousSnapshot?.posts || []).length > 0) {
+      const cutoff = Date.now() - WINDOW_HOURS * 3600000;
+      const retained = previousSnapshot.posts.filter(post => Date.parse(post.createdAt) >= cutoff);
+      if (retained.length) snapshot = {
+        ...snapshot,
+        status: "partial",
+        posts: retained,
+        postCount: retained.length,
+        queryErrors: [...(snapshot.queryErrors || []), `New scan returned zero posts; retained ${retained.length} previous posts.`]
+      };
+    }
     fs.mkdirSync(path.dirname(outputPath), { recursive: true });
     fs.writeFileSync(outputPath, JSON.stringify(snapshot, null, 2) + "\\n");
     const dead404 = (snapshot.queryErrors || []).filter(error => /HTTP 404/i.test(error)).length;

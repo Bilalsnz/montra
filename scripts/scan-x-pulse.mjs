@@ -219,7 +219,7 @@ async function main() {
   const previousPath = process.env.X_PULSE_PREVIOUS || outputPath;
   const snapshot = await buildSnapshot({ previous: readPrevious(previousPath) });
   fs.mkdirSync(path.dirname(outputPath), { recursive: true });
-  fs.writeFileSync(outputPath, JSON.stringify(snapshot, null, 2) + "\\n");
+  fs.writeFileSync(outputPath, JSON.stringify(snapshot, null, 2) + "\n");
   console.log(JSON.stringify({ status: snapshot.status, scanMode: snapshot.scanMode, providers: snapshot.providers, queriesSucceeded: snapshot.queriesSucceeded, queryErrors: snapshot.queryErrors, keywordHits: snapshot.keywordHitCount, posts: snapshot.postCount, retrievedAt: snapshot.retrievedAt }, null, 2));
 }
 

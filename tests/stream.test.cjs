@@ -14,8 +14,16 @@ function recorder({ backpressure = false } = {}) {
   return res;
 }
 async function withFetch(fetchImpl, run) {
-  const original = global.fetch; global.fetch = fetchImpl;
-  try { return await run(); } finally { global.fetch = original; }
+  const original = global.fetch;
+  const originalApiUrl = process.env.MONTRA_API_URL;
+  delete process.env.MONTRA_API_URL;
+  global.fetch = fetchImpl;
+  try { return await run(); }
+  finally {
+    global.fetch = original;
+    if (originalApiUrl === undefined) delete process.env.MONTRA_API_URL;
+    else process.env.MONTRA_API_URL = originalApiUrl;
+  }
 }
 async function probe(fetchImpl) {
   return withFetch(fetchImpl, async () => {

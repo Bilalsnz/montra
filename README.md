@@ -5,7 +5,7 @@ An independent, mobile-friendly intelligence dashboard for the Montra ecosystem.
 ## Current implementation
 
 - Vibrant, responsive dashboard UI.
-- Public market API adapter targeting the current official API host.
+- Public market API adapter preferring the production-confirmed `api.montramarkets.xyz` host, with `api.montraxyz.com` as compatibility fallback.
 - Token discovery and stats refresh independently with bounded retries, `Retry-After` support, and separate persistent last-good snapshots.
 - SSE trade stream reconnects with backoff; after repeated failures the feed switches to explicitly labelled market-snapshot polling (not fabricated individual trades).
 - Market, stats, wallet, and feed states distinguish live, stale, partial, and unavailable data.
@@ -16,8 +16,8 @@ An independent, mobile-friendly intelligence dashboard for the Montra ecosystem.
 ## Data integrity
 
 - Never label sample data as live.
-- The current official API docs identify `https://api.montraxyz.com` as the base URL, no-key read access, and SSE live trades.
-- A community API reference lists detailed route shapes but names a different host, `https://api.montramarkets.xyz`. The app tests route compatibility against the current official host; if it fails, it stays in preview mode.
+- The production Radar proxy returned HTTP 200 from `api.montramarkets.xyz` on 8 Dec 2026. The API adapter prefers this host and retains `api.montraxyz.com` as a compatibility fallback. `MONTRA_API_URL` may override the order only for these allowlisted HTTPS hosts.
+- API route compatibility is validated from actual proxy responses; the host reported by the production proxy is recorded in its response metadata.
 - The documented market API does not expose the Season 2 points leaderboard. Points and wallet standing must not be inferred from trading data.
 - Historical rankings require dated, persistent snapshots. Do not fabricate prior weeks.
 - Show source and last-updated time; missing data is unavailable, not zero.
@@ -29,10 +29,10 @@ Open `index.html` directly or run `npx serve .`.
 
 ## Official references
 
-- https://montra.exchange/
-- https://montra.exchange/airdrop/
-- https://montra.exchange/docs/api/
-- https://montra.exchange/docs/build/
+- https://montramarkets.xyz/
+- https://montramarkets.xyz/airdrop
+- https://montramarkets.xyz/docs/api
+- https://montramarkets.xyz/docs
 
 Research and source notes: [DATA_SOURCES.md](DATA_SOURCES.md)
 

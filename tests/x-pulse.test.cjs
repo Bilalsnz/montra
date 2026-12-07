@@ -133,3 +133,29 @@ test("keyword relevance gate removes unrelated Elysium matches and stale indexed
   assert.equal(snapshot.keywordPostCount, 1);
   assert.equal(snapshot.keywordHydratedCount, 1);
 });
+
+
+test("community author expansion keeps only original Montra-relevant timeline posts", async () => {
+  const { fetchCommunityAuthorTimelines } = await import("../scripts/scan-x-pulse.mjs");
+  const result = await fetchCommunityAuthorTimelines({
+    now: new Date("2026-12-07T13:00:00.000Z"),
+    posts: [
+      { kind: "community-reply", handle: "alice" },
+      { kind: "community-reply", handle: "bob" },
+      { kind: "community-reply", handle: "MontraXYZ" }
+    ],
+    queryTerms: ["montra", "enter_elysium"],
+    timelineFetcher: async path => {
+      assert.match(path, /statuses\?count=20/);
+      if (path.includes("alice")) return { results: [
+        { id: "original", text: "Building a Montra analytics tool", created_at: "2026-12-07T12:00:00.000Z", author: { name: "Alice", screen_name: "alice" } },
+        { id: "reply", text: "Montra is great", created_at: "2026-12-07T12:01:00.000Z", author: { name: "Alice", screen_name: "alice" }, replying_to: { screen_name: "someone", status: "1" } },
+        { id: "noise", text: "Good morning", created_at: "2026-12-07T12:02:00.000Z", author: { name: "Alice", screen_name: "alice" } }
+      ] };
+      return { results: [] };
+    }
+  });
+  assert.equal(result.authorsScanned, 2);
+  assert.deepEqual(result.posts.map(post => post.id), ["original"]);
+  assert.equal(result.posts[0].discoverySource, "community-author-timeline");
+});

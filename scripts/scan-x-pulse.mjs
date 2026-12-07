@@ -5,7 +5,7 @@ import path from "node:path";
 
 const BASE = "https://api.fxtwitter.com/2";
 const WINDOW_HOURS = 72;
-const MAX_POSTS = 100;
+const MAX_POSTS = 100;\nconst MAX_KEYWORD_HITS_PER_SCAN = 20;
 const KEYWORDS_PATH = process.env.X_PULSE_KEYWORDS || "data/x-pulse-keywords.json";
 const FALLBACK_HANDLES = ["MontraXYZ"];
 const MAX_CONVERSATIONS_PER_HANDLE = 8;
@@ -160,7 +160,7 @@ export async function buildSnapshot({ previous = { posts: [] }, now = new Date()
   const prior = Array.isArray(previous?.posts) ? previous.posts : [];
   const byId = new Map(prior.filter(p => p?.id && Date.parse(p.createdAt) >= cutoff).map(p => [String(p.id), p]));
   const queriesSucceeded = [], errors = [], providers = new Set();
-  let keywordHits = 0;
+  let keywordHits = 0;\n  let remainingKeywordHits = MAX_KEYWORD_HITS_PER_SCAN;
 
   for (const item of activeKeywords) {
     try {
@@ -206,7 +206,7 @@ export async function buildSnapshot({ previous = { posts: [] }, now = new Date()
   const posts = [...byId.values()].filter(p => Date.parse(p.createdAt) >= cutoff)
     .sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt)).slice(0, MAX_POSTS);
   return {
-    schemaVersion: 2, source: "Xearch keyless public web indexes + FxTwitter public syndication",
+    schemaVersion: 2, source: "Keyless public web indexes (Xearch approach) + FxTwitter public syndication",
     retrievedAt, windowHours: WINDOW_HOURS, status: errors.length ? "partial" : "ok",
     scanMode, providers: [...providers], queriesSucceeded, queryErrors: errors,
     keywordHitCount: keywordHits, postCount: posts.length, posts

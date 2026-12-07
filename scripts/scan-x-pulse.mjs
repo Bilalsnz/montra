@@ -301,7 +301,9 @@ async function main() {
   fs.mkdirSync(path.dirname(statusPath), { recursive: true });
 
   try {
-    const snapshot = await buildSnapshot({ previous: readPrevious(previousPath) });
+    const previousSnapshot = readPrevious(previousPath);
+    const previousIds = new Set((previousSnapshot?.posts || []).map(post => String(post.id)));
+    const snapshot = await buildSnapshot({ previous: previousSnapshot });
     fs.mkdirSync(path.dirname(outputPath), { recursive: true });
     fs.writeFileSync(outputPath, JSON.stringify(snapshot, null, 2) + "\\n");
     const dead404 = (snapshot.queryErrors || []).filter(error => /HTTP 404/i.test(error)).length;
@@ -319,7 +321,8 @@ async function main() {
           hydrated: snapshot.keywordHydratedCount,
           hydrationFailures: snapshot.hydrationFailures,
           dead404,
-          newPosts: snapshot.keywordPostCount
+          storedPosts: snapshot.keywordPostCount,
+          newPosts: snapshot.posts.filter(post => (post.source || "").includes("public web index") && !previousIds.has(String(post.id))).length
         },
         fallback: {
           posts: snapshot.posts.filter(post => !(post.source || "").includes("public web index")).length

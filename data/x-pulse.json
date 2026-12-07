@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "source": "Keyless public web indexes (Xearch approach) + FxTwitter public syndication",
-  "retrievedAt": "2026-12-07T12:34:00.493Z",
+  "retrievedAt": "2026-12-07T12:34:24.045Z",
   "windowHours": 72,
   "status": "partial",
   "scanMode": "keyword-discovery",
@@ -16,14 +16,20 @@
     "montra-community"
   ],
   "queryErrors": [
-    "elysium-launches: 2 post hydration failures (first: api.fxtwitter.com returned HTTP 404: Not Found).",
+    "montra-core: exa: no indexed X status URLs",
+    "elysium-ecosystem: exa: no indexed X status URLs",
+    "montra-markets: exa: no indexed X status URLs",
+    "elysium-launches: exa: no indexed X status URLs",
+    "elysium-launches: 1 post hydration failures (first: api.fxtwitter.com returned HTTP 404: Not Found).",
+    "montra-community: exa: no indexed X status URLs",
     "montra-community: 1 post hydration failures (first: api.fxtwitter.com returned HTTP 404: Not Found).",
     "api.fxtwitter.com returned HTTP 404: Not Found"
   ],
-  "keywordHitCount": 19,
-  "keywordPostCount": 0,
-  "hydrationFailures": 3,
-  "postCount": 66,
+  "keywordHitCount": 15,
+  "keywordPostCount": 3,
+  "keywordHydratedCount": 1,
+  "hydrationFailures": 2,
+  "postCount": 67,
   "posts": [
     {
       "id": "2129822606132199846",
@@ -1274,6 +1280,24 @@
       "conversationRoot": "Nearly $1million in $MONTRA buybacks\n\n$4million paid to creators and holders\n\n$300million in volume\n\n150k traders\n\nPowered By @Uniswap",
       "conversationRootUrl": "https://x.com/MontraXYZ/status/2128504551854510538",
       "firstSeenAt": "2026-12-07T10:41:34.568Z"
+    },
+    {
+      "id": "2128884574805438801",
+      "url": "https://x.com/Dune/status/2128884574805438801",
+      "text": "Elysium is Kinetiq's Layer 2 for @HyperliquidX, built for high-frequency trading and token launches that settle to HyperEVM, and its data is now on Dune. https://eu1.hubs.ly/H0BtWGW0",
+      "author": "Dune",
+      "handle": "Dune",
+      "avatar": "https://pbs.twimg.com/profile_images/1986458079248986112/qq80s3hx_200x200.jpg",
+      "createdAt": "2026-12-04T16:10:10.000Z",
+      "likes": 87,
+      "reposts": 14,
+      "replies": 14,
+      "views": 8931,
+      "query": "Elysium token launch graduation site:x.com",
+      "source": "Xearch public web index + FxTwitter hydration",
+      "retrievedAt": "2026-12-07T12:34:24.045Z",
+      "kind": "community-post",
+      "firstSeenAt": "2026-12-07T12:34:24.045Z"
     },
     {
       "id": "2128860881996104128",

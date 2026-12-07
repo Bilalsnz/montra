@@ -167,7 +167,10 @@ async function fetchConversationFallback(now = new Date(), queryTerms = []) {
       }
     } catch (error) { errors.push(error.message); }
   }
-  return { posts, handlesSucceeded, errors };
+  const communityTimelines = await fetchCommunityAuthorTimelines({ posts, now, queryTerms });
+  posts.push(...communityTimelines.posts);
+  errors.push(...communityTimelines.errors);
+  return { posts, handlesSucceeded, errors, communityAuthorsScanned: communityTimelines.authorsScanned };
 }
 
 function matchesQueryTerms(post, terms = []) {

@@ -383,7 +383,7 @@ function renderCampaigns(){
   const rows=campaignRows.filter(c=>campaignFilter==="all"?(campaignStatus(c)!=="ended"):campaignStatus(c)===campaignFilter);
   const live=campaignRows.filter(c=>campaignStatus(c)==="live").length;
   const countLabel=$("#campaignLiveCount");if(countLabel)countLabel.textContent=live+" live campaign"+(live===1?"":"s")+" · "+campaignRows.length+" tracked";
-  if(!rows.length){root.innerHTML='<div class="panel campaign-empty">No '+(campaignFilter==="live"?"live":campaignFilter)+" campaigns are currently listed. Check back after the next verified announcement.</div>';return;}
+  if(!rows.length){root.innerHTML='<div class="panel campaign-empty">No '+(campaignFilter==="live"?"live":campaignFilter)+' campaigns are currently listed. Check back after the next verified announcement.</div>';return;}
   root.innerHTML=rows.map(c=>{
     const status=campaignStatus(c),badge=status==="live"?"LIVE NOW":status==="announced"?"ANNOUNCED":"UPCOMING";
     const deadline=c.endDate?"Ends "+new Date(c.endDate+"T00:00:00Z").toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"}):"No announced end date";

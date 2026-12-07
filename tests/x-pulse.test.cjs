@@ -14,7 +14,7 @@ test("normalizes a hydrated public X status and identifies replies", async () =>
   assert.equal(post.likes, 12);
   const reply = normalizeStatus({
     id: "2", text: "reply", created_at: "2026-12-07T09:00:00.000Z",
-    in_reply_to_status_id: "1", author: { screen_name: "a" }
+    replying_to_status: "1", author: { screen_name: "a" }
   }, "Montra");
   assert.equal(reply.kind, "community-reply");
   assert.equal(normalizeStatus({ type: "tombstone" }, "Montra"), null);
@@ -65,4 +65,39 @@ test("scanner uses account/conversation fallback only when all keyword providers
   });
   assert.equal(snapshot.scanMode, "account-and-conversation-fallback");
   assert.equal(snapshot.posts[0].kind, "community-reply");
+});
+
+
+test("keyword scan enforces a global 20-hit budget and continues after individual hydration failures", async () => {
+  const { buildSnapshot } = await import("../scripts/scan-x-pulse.mjs");
+  const now = new Date("2026-12-07T13:00:00.000Z");
+  const keywords = Array.from({ length: 5 }, (_, index) => ({
+    id: `query-${index}`, query: `Montra ${index}`, maxResults: 20
+  }));
+  const limits = [];
+  const snapshot = await buildSnapshot({
+    previous: { posts: [] }, now, keywords,
+    searcher: async (query, limit) => {
+      limits.push(limit);
+      const index = Number(query.split(" ").at(-1));
+      return {
+        provider: "parallel",
+        hits: Array.from({ length: 10 }, (_, n) => ({ id: `${index}-${n}` }))
+      };
+    },
+    hydrator: async hit => {
+      if (hit.id === "0-1" || hit.id === "2-0") throw new Error("FxTwitter 404");
+      return {
+        id: hit.id, url: `https://x.com/a/status/${hit.id}`, text: "Montra Elysium",
+        author: "A", handle: "a", createdAt: "2026-12-07T12:00:00.000Z",
+        kind: "community-post"
+      };
+    },
+    fallbackFetcher: async () => ({ posts: [], errors: [] })
+  });
+  assert.equal(snapshot.keywordHitCount, 20);
+  assert.equal(snapshot.keywordPostCount, 18);
+  assert.equal(snapshot.hydrationFailures, 2);
+  assert.equal(limits.reduce((sum, value) => sum + value, 0), 20);
+  assert.equal(limits.length, 5);
 });

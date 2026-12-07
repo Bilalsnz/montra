@@ -17,7 +17,7 @@ test("prompt enforces no fabricated facts and requested length", () => {
 });
 
 test("prompt includes only supplied market context", () => {
-  const prompt = handler._buildPrompt({ topic: "Discuss activity", length: "medium", type: "education", tone: "analytical" }, { fetchedAt: "2026-12-08T00:00:00Z", data: { tokens: [] } });
+  const prompt = handler._buildPrompt({ topic: "Discuss activity", length: "medium", type: "education", tone: "analytical" }, { fetchedAt: "2026-12-08T00:00:00Z", source: "Montra public API", data: { tokens: [] } });
   assert.match(prompt, /2026-12-08/);
   assert.match(prompt, /Montra public API/);
 });

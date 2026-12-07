@@ -46,8 +46,9 @@ test("scanner refuses to publish if every upstream query fails", async () => {
   const { buildSnapshot } = await import("../scripts/scan-x-pulse.mjs");
   await assert.rejects(() => buildSnapshot({
     previous: { posts: [] }, now: new Date(),
-    fetcher: async () => { throw new Error("upstream unavailable"); }
-  }), /All FxTwitter search queries failed/);
+    fetcher: async () => { throw new Error("upstream unavailable"); },
+    fallbackFetcher: async () => ({ handlesSucceeded: 0, posts: [], errors: ["timeline unavailable"] })
+  }), /fallback also failed/);
 });
 
 

@@ -1,6 +1,11 @@
 name: Hourly Montra X Pulse scan
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/scan-x-pulse.mjs"
+      - ".github/workflows/hourly-x-pulse.yml"
   schedule:
     - cron: "17 * * * *"
   workflow_dispatch:
@@ -17,42 +22,26 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Check out scanner
+      - name: Check out scanner and previous snapshot
         uses: actions/checkout@v4
         with:
           ref: main
-          fetch-depth: 0
       - name: Set up Node
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Load previous public snapshot
-        run: |
-          git fetch origin x-pulse-data || true
-          if git show-ref --verify --quiet refs/remotes/origin/x-pulse-data; then
-            git show origin/x-pulse-data:data/x-pulse.json > /tmp/x-pulse-previous.json
-          else
-            printf '{"posts":[]}' > /tmp/x-pulse-previous.json
-          fi
       - name: Scan public X posts through FxTwitter
         env:
-          X_PULSE_PREVIOUS: /tmp/x-pulse-previous.json
           X_PULSE_OUTPUT: data/x-pulse.json
         run: node scripts/scan-x-pulse.mjs
-      - name: Publish snapshot to separate data branch
+      - name: Publish snapshot
         run: |
-          cp data/x-pulse.json /tmp/x-pulse.json
-          if git show-ref --verify --quiet refs/remotes/origin/x-pulse-data; then
-            git checkout -B x-pulse-data origin/x-pulse-data
-            git rm -rf . >/dev/null 2>&1 || true
+          if [[ -n "$(git status --porcelain data/x-pulse.json)" ]]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/x-pulse.json
+            git commit -m "Refresh hourly Montra X Pulse snapshot"
+            git push origin main
           else
-            git checkout --orphan x-pulse-data
-            git rm -rf . >/dev/null 2>&1 || true
+            echo "No changes to publish."
           fi
-          mkdir -p data
-          cp /tmp/x-pulse.json data/x-pulse.json
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/x-pulse.json
-          git commit -m "Refresh hourly Montra X Pulse snapshot"
-          git push origin x-pulse-data

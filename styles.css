@@ -32,3 +32,5 @@ body{isolation:isolate;background:transparent}
 @keyframes aurora-drift-two{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(65px,-35px,0) scale(1.15)}}
 @media(max-width:760px){.aurora-glow-one{width:85vw;height:85vw;right:-45vw;top:-18vw;filter:blur(85px)}.aurora-glow-two{width:75vw;height:75vw;left:-48vw;top:48%;filter:blur(90px)}.light-trails{width:170%;max-width:none;left:-25%;opacity:.56}}
 @media(prefers-reduced-motion:reduce){.aurora-glow-one,.aurora-glow-two{animation:none}}
+
+.favorite-btn{width:31px;height:29px;border:1px solid var(--line);border-radius:8px;background:#ffffff08;color:#9aabc8;font-size:19px;line-height:1;cursor:pointer;transition:.18s}.favorite-btn:hover{border-color:#ffd36b;color:#ffd36b;background:#ffd36b12}.favorite-btn.is-saved{color:#ffd36b;border-color:#ffd36b66;background:#ffd36b15}.favorite-btn:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}#favoriteCount{display:inline-grid;place-items:center;min-width:16px;height:16px;margin-left:3px;padding:0 4px;border-radius:99px;background:#ffd36b1c;color:#ffd36b;font-size:9px}

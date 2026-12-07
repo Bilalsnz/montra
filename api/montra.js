@@ -1,10 +1,15 @@
 const UPSTREAMS = ["https://api.montraxyz.com", "https://api.montramarkets.xyz"];
+const ADDRESS = /^0x[a-fA-F0-9]{40}$/;
 const ALLOWED = [
   /^\/api\/tokens$/,
   /^\/api\/stats$/,
+  new RegExp("^/api/tokens/" + ADDRESS.source + "/trades$"),
+  new RegExp("^/api/wallets/" + ADDRESS.source + "/(holdings|trades|launches)$")
 ];
-const QUERY_KEYS = new Set(["sort", "limit", "page", "search", "stage", "quote"]);
-const SORT_VALUES = new Set(["trending", "volume", "marketCap", "gainers", "newest"]);
+const QUERY_KEYS = new Set(["sort", "limit", "page", "search", "stage", "quote", "creator", "route", "before"]);
+const SORT_VALUES = new Set(["trending", "volume", "mcap", "marketCap", "gainers", "new", "old", "holders", "progress", "graduated"]);
+const ROUTE_VALUES = new Set(["holders", "creator", "splitter", "wallet"]);
+const STAGE_VALUES = new Set(["new", "graduating", "graduated"]);
 
 function json(res, status, body, headers = {}) {
   res.statusCode = status;
@@ -22,28 +27,41 @@ function retryDelay(header, attempt) {
   }
   return Math.min(1200, 250 * (2 ** attempt));
 }
+function validPath(path) {
+  return ALLOWED.some(pattern => pattern.test(path));
+}
 
 module.exports = async function handler(req, res) {
   if (req.method !== "GET") return json(res, 405, { error: "Method not allowed" }, { Allow: "GET", "Cache-Control": "no-store" });
   const rawPath = typeof req.query.path === "string" ? req.query.path : "";
-  if (!ALLOWED.some(pattern => pattern.test(rawPath))) return json(res, 400, { error: "Unsupported Montra API path" }, { "Cache-Control": "no-store" });
+  if (!validPath(rawPath)) return json(res, 400, { error: "Unsupported Montra API path" }, { "Cache-Control": "no-store" });
 
   const query = new URLSearchParams();
   for (const key of QUERY_KEYS) {
     const value = req.query[key];
     if (typeof value !== "string" || value.length > 120) continue;
-    if (key === "limit" || key === "page") {
-      if (!/^\d{1,4}$/.test(value) || Number(value) < 1) continue;
-      query.set(key, String(Math.min(Number(value), key === "limit" ? 100 : 10000)));
+    if (key === "limit" || key === "page" || key === "before") {
+      if (!/^\d{1,16}$/.test(value) || Number(value) < 1) continue;
+      const cap = key === "limit" ? 200 : Number.MAX_SAFE_INTEGER;
+      query.set(key, String(Math.min(Number(value), cap)));
     } else if (key === "sort") {
       if (SORT_VALUES.has(value)) query.set(key, value);
-    } else query.set(key, value);
+    } else if (key === "stage") {
+      if (STAGE_VALUES.has(value)) query.set(key, value);
+    } else if (key === "route") {
+      if (ROUTE_VALUES.has(value)) query.set(key, value);
+    } else if (key === "quote" || key === "creator") {
+      if (ADDRESS.test(value)) query.set(key, value.toLowerCase());
+    } else {
+      query.set(key, value);
+    }
   }
   const suffix = query.size ? "?" + query.toString() : "";
-  const cacheSeconds = rawPath === "/api/stats" ? 30 : 15;
+  const isSlowSummary = rawPath === "/api/stats" || /\/(holdings|launches)$/.test(rawPath);
+  const cacheSeconds = isSlowSummary ? 30 : 10;
   const cacheHeaders = {
-    "Cache-Control": `public, s-maxage=${cacheSeconds}, stale-while-revalidate=120`,
-    "CDN-Cache-Control": `public, s-maxage=${cacheSeconds}, stale-while-revalidate=120`,
+    "Cache-Control": `public, s-maxage=${cacheSeconds}, stale-while-revalidate=60`,
+    "CDN-Cache-Control": `public, s-maxage=${cacheSeconds}, stale-while-revalidate=60`,
     "Vary": "Accept"
   };
 

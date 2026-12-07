@@ -4,7 +4,8 @@ on:
   push:
     branches: [main]
     paths:
-      - "scripts/scan-x-pulse.mjs"\n      - "data/x-pulse-keywords.json"
+      - "scripts/scan-x-pulse.mjs"
+      - "data/x-pulse-keywords.json"
       - ".github/workflows/hourly-x-pulse.yml"
   schedule:
     - cron: "17 * * * *"

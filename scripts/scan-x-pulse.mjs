@@ -250,7 +250,7 @@ async function main() {
   const snapshot = await buildSnapshot({ previous: readPrevious(previousPath) });
   fs.mkdirSync(path.dirname(outputPath), { recursive: true });
   fs.writeFileSync(outputPath, JSON.stringify(snapshot, null, 2) + "\n");
-  console.log(JSON.stringify({ status: snapshot.status, scanMode: snapshot.scanMode, providers: snapshot.providers, queriesSucceeded: snapshot.queriesSucceeded, queryErrors: snapshot.queryErrors, keywordHits: snapshot.keywordHitCount, posts: snapshot.postCount, retrievedAt: snapshot.retrievedAt }, null, 2));
+  console.log(JSON.stringify({ status: snapshot.status, scanMode: snapshot.scanMode, providers: snapshot.providers, queriesSucceeded: snapshot.queriesSucceeded, queryErrors: snapshot.queryErrors, keywordHits: snapshot.keywordHitCount, keywordPosts: snapshot.keywordPostCount, hydrationFailures: snapshot.hydrationFailures, posts: snapshot.postCount, retrievedAt: snapshot.retrievedAt }, null, 2));
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname)) main().catch(error => { console.error(error.message); process.exitCode = 1; });

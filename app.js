@@ -309,7 +309,7 @@ function renderXPulse(data){
   const updated=data?.retrievedAt?new Date(data.retrievedAt):null;
   $("#xScanUpdated").textContent=updated&&Number.isFinite(updated.getTime())?"LAST SCAN · "+updated.toLocaleString():"NO VERIFIED SCAN YET";
   $("#xPostTotal").textContent=posts.length+" POSTS · "+(data?.windowHours||72)+"H WINDOW";
-  $("#xScanStatus").textContent=data?.status==="partial"?"PARTIAL SCAN":data?.status==="ok"?"HOURLY SCAN":"SCAN UNAVAILABLE";
+  $("#xScanStatus").textContent=data?.scanMode==="official-account-replies-fallback"?"REPLY FALLBACK":data?.status==="partial"?"PARTIAL SCAN":data?.status==="ok"?"HOURLY SCAN":"SCAN UNAVAILABLE";
   $("#xScanStatus").classList.toggle("x-scan-warning",data?.status!=="ok");
   if(!posts.length){root.innerHTML='<div class="empty-state">'+(data?.message?esc(data.message):"No matching public posts in the current scan window.")+'</div>';return;}
   root.innerHTML=posts.slice(0,30).map(post=>{
@@ -317,6 +317,7 @@ function renderXPulse(data){
     const author=esc(post.author||handle||"X user");
     const url=validXPostUrl(post.url)?post.url:"https://x.com/"+encodeURIComponent(handle);
     const metrics=[post.replies!=null?count(post.replies)+" replies":null,post.reposts!=null?count(post.reposts)+" reposts":null,post.likes!=null?count(post.likes)+" likes":null].filter(Boolean).join(" · ");
+    const context=post.kind==="community-reply"&&post.conversationRoot?'<small class="x-context-label">REPLYING TO MONTRA · '+esc(post.conversationRoot.slice(0,115))+'</small>':"";
     return '<article class="x-post-card"><div class="x-post-top"><b>'+author+'</b><span>@'+esc(handle||"unknown")+'</span><time>'+esc(formatXAge(post.createdAt))+'</time></div><p>'+esc(post.text||"")+'</p><div class="x-post-bottom"><span>'+esc(metrics||"Public post")+'</span><a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">View on X ↗</a></div></article>';
   }).join("");
 }

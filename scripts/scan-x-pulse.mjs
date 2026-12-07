@@ -53,7 +53,11 @@ async function fetchJson(url, options = {}) {
   const text = await response.text();
   let body;
   try { body = text ? JSON.parse(text) : {}; } catch { throw new Error(`Invalid JSON from ${new URL(url).hostname} (HTTP ${response.status}).`); }
-  if (!response.ok) throw new Error(`${new URL(url).hostname} returned HTTP ${response.status}: ${body?.message || response.statusText}`);
+  if (!response.ok) {
+    const error = new Error(`${new URL(url).hostname} returned HTTP ${response.status}: ${body?.message || body?.error || response.statusText}`);
+    error.diagnostic = { httpStatus: response.status, responseMessage: body?.message || body?.error || response.statusText, responseBody: text.slice(0, 500) };
+    throw error;
+  }
   return body;
 }
 
@@ -66,7 +70,7 @@ function extractStatusIds(payload) {
     while ((match = re.exec(text))) {
       const username = match[1] || "";
       const id = match[2] || match[3];
-      found.set(id, { id, username, url: username ? `https://x.com/${username}/status/${id}` : `https://x.com/i/web/status/${id}` });
+      found.set(id, { id: String(id), username, originalUrl: match[0], url: match[0] });
     }
   };
   const walk = value => {
@@ -96,7 +100,10 @@ async function searchMcp(provider, query, freshnessDate = null) {
       if (line.startsWith("data: ")) { try { parsed = JSON.parse(line.slice(6)); if (parsed?.result || parsed?.error) break; } catch {} }
     }
   }
-  if (!parsed || parsed.error || parsed.result?.isError) throw new Error(`${provider} returned an invalid or error MCP response`);
+  if (!parsed || parsed.error || parsed.result?.isError) {
+    const detail = parsed?.error?.message || parsed?.result?.content?.map(item => item.text || "").join(" ").slice(0, 700) || raw.slice(0, 700);
+    throw new Error(`${provider} returned an invalid or error MCP response: ${detail || "empty response"}`);
+  }
   return extractStatusIds(parsed);
 }
 
@@ -220,6 +227,7 @@ export async function buildSnapshot({ previous = { posts: [] }, now = new Date()
   let keywordHydratedCount = 0;
   let hydrationFailures = 0;
   const seenHitIds = new Set();
+  const candidateDiagnostics = [];
 
   for (let index = 0; index < activeKeywords.length && keywordHits < MAX_KEYWORD_HITS_PER_SCAN; index++) {
     const item = activeKeywords[index];
@@ -239,19 +247,36 @@ export async function buildSnapshot({ previous = { posts: [] }, now = new Date()
         if (!hit?.id || seenHitIds.has(String(hit.id)) || keywordHits >= MAX_KEYWORD_HITS_PER_SCAN) continue;
         seenHitIds.add(String(hit.id));
         keywordHits++;
+        const diagnostic = { query: item.id || item.query, originalUrl: hit.originalUrl || hit.url || null, parsedId: String(hit.id), outcome: "unknown" };
         try {
           const post = await hydrator(hit, item.query, retrievedAt);
-          if (!post || !post.id || !post.createdAt || Date.parse(post.createdAt) < cutoff) continue;
-          if (item.excludeReplies !== false && post.kind === "community-reply") continue;
-          if (item.requireTextMatch && !matchesQueryTerms(post, item.queryTerms)) continue;
-          const existing = byId.get(post.id);
-          byId.set(post.id, existing ? { ...existing, ...post, firstSeenAt: existing.firstSeenAt || retrievedAt } : { ...post, firstSeenAt: retrievedAt });
-          keywordHydratedCount++;
+          if (!post) diagnostic.outcome = "normalizer_returned_null";
+          else if (!post.id || !post.createdAt) diagnostic.outcome = "missing_required_fields";
+          else if (Date.parse(post.createdAt) < cutoff) diagnostic.outcome = "outside_72h_window";
+          else if (item.excludeReplies !== false && post.kind === "community-reply") diagnostic.outcome = "excluded_reply";
+          else if (item.requireTextMatch && !matchesQueryTerms(post, item.queryTerms)) diagnostic.outcome = "failed_query_term_match";
+          else {
+            const existing = byId.get(post.id);
+            byId.set(post.id, existing ? { ...existing, ...post, firstSeenAt: existing.firstSeenAt || retrievedAt } : { ...post, firstSeenAt: retrievedAt });
+            keywordHydratedCount++;
+            diagnostic.outcome = "stored";
+          }
+          if (post) {
+            diagnostic.normalizedId = String(post.id || "");
+            diagnostic.createdAt = post.createdAt || null;
+            diagnostic.kind = post.kind || null;
+          }
         } catch (error) {
           queryHydrationFailures++;
           hydrationFailures++;
           if (!firstHydrationError) firstHydrationError = error.message;
+          diagnostic.outcome = "request_failed";
+          diagnostic.error = error.message;
+          diagnostic.httpStatus = error.diagnostic?.httpStatus ?? null;
+          diagnostic.responseMessage = error.diagnostic?.responseMessage ?? null;
+          diagnostic.responseBody = error.diagnostic?.responseBody ?? null;
         }
+        candidateDiagnostics.push(diagnostic);
       }
       if (queryHydrationFailures) errors.push(`${item.id || item.query}: ${queryHydrationFailures} post hydration failures (first: ${firstHydrationError}).`);
     } catch (error) { errors.push(`${item.id || item.query}: ${error.message}`); }
@@ -287,7 +312,7 @@ export async function buildSnapshot({ previous = { posts: [] }, now = new Date()
     schemaVersion: 2, source: "Parallel/Exa public web indexes + FxTwitter public syndication",
     retrievedAt, windowHours: WINDOW_HOURS, status: errors.length ? "partial" : "ok",
     scanMode, providers: [...providers], queriesSucceeded, queryErrors: errors,
-    keywordHitCount: keywordHits, keywordPostCount: posts.filter(post => (post.source || "").includes("public web index") && post.kind === "community-post").length, keywordHydratedCount, hydrationFailures, postCount: posts.length, posts
+    keywordHitCount: keywordHits, keywordPostCount: posts.filter(post => (post.source || "").includes("public web index") && post.kind === "community-post").length, keywordHydratedCount, hydrationFailures, candidateDiagnostics, postCount: posts.length, posts
   };
 }
 
@@ -304,6 +329,17 @@ async function main() {
     const previousSnapshot = readPrevious(previousPath);
     const previousIds = new Set((previousSnapshot?.posts || []).map(post => String(post.id)));
     let snapshot = await buildSnapshot({ previous: previousSnapshot });
+    const controlPosts = (previousSnapshot?.posts || []).filter(post => post?.id && post?.url).slice(0, 3);
+    const controlTest = [];
+    for (const post of controlPosts) {
+      try {
+        const hydrated = await hydrateHit({ id: String(post.id), url: post.url, originalUrl: post.url }, "stored-post-control", attemptedAt);
+        controlTest.push({ id: String(post.id), url: post.url, outcome: hydrated ? "hydrated" : "normalizer_returned_null", normalizedId: hydrated?.id ? String(hydrated.id) : null, createdAt: hydrated?.createdAt || null });
+      } catch (error) {
+        controlTest.push({ id: String(post.id), url: post.url, outcome: "request_failed", error: error.message, httpStatus: error.diagnostic?.httpStatus ?? null, responseMessage: error.diagnostic?.responseMessage ?? null, responseBody: error.diagnostic?.responseBody ?? null });
+      }
+    }
+    snapshot.controlTest = controlTest;
     // Never let a transient upstream/normalization regression erase a healthy rolling snapshot.
     if (snapshot.postCount === 0 && (previousSnapshot?.posts || []).length > 0) {
       const cutoff = Date.now() - WINDOW_HOURS * 3600000;
@@ -334,13 +370,15 @@ async function main() {
           hydrationFailures: snapshot.hydrationFailures,
           dead404,
           storedPosts: snapshot.keywordPostCount,
-          newPosts: snapshot.posts.filter(post => (post.source || "").includes("public web index") && !previousIds.has(String(post.id))).length
+          newPosts: snapshot.posts.filter(post => (post.source || "").includes("public web index") && !previousIds.has(String(post.id))).length,
+          candidateDetails: snapshot.candidateDiagnostics || []
         },
         fallback: {
           posts: snapshot.posts.filter(post => !(post.source || "").includes("public web index")).length
         }
       },
-      errors: snapshot.queryErrors || []
+      errors: snapshot.queryErrors || [],
+      controlTest: snapshot.controlTest || []
     };
     fs.writeFileSync(statusPath, JSON.stringify(status, null, 2) + "\n");
     console.log(JSON.stringify({ ...status, lastSuccessAt: status.lastSuccessAt }, null, 2));

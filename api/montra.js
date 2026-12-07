@@ -1,4 +1,12 @@
-const UPSTREAMS = ["https://api.montraxyz.com", "https://api.montramarkets.xyz"];
+const API_ORIGINS = ["https://api.montramarkets.xyz", "https://api.montraxyz.com"];
+function getUpstreams() {
+  let configured = null;
+  try {
+    const candidate = new URL(process.env.MONTRA_API_URL || "");
+    if (candidate.protocol === "https:" && API_ORIGINS.includes(candidate.origin)) configured = candidate.origin;
+  } catch {}
+  return [...new Set([configured, ...API_ORIGINS].filter(Boolean))];
+}
 const ADDRESS = /^0x[a-fA-F0-9]{40}$/;
 const ALLOWED = [
   /^\/api\/tokens$/,
@@ -66,7 +74,7 @@ module.exports = async function handler(req, res) {
   };
 
   let lastError = null;
-  for (const host of UPSTREAMS) {
+  for (const host of getUpstreams()) {
     for (let attempt = 0; attempt < 2; attempt++) {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), 9000);

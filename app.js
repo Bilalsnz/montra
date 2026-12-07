@@ -300,7 +300,7 @@ async function lookupWallet(){
 }
 
 
-const X_PULSE_URL="https://raw.githubusercontent.com/Bilalsnz/montra/x-pulse-data/data/x-pulse.json";
+const X_PULSE_URL="/data/x-pulse.json";
 let xPulseTimer=null;
 function formatXAge(value){const date=new Date(value);if(!Number.isFinite(date.getTime()))return "TIME UNKNOWN";const minutes=Math.max(0,Math.floor((Date.now()-date.getTime())/60000));return minutes<60?minutes+"m ago":minutes<1440?Math.floor(minutes/60)+"h ago":Math.floor(minutes/1440)+"d ago";}
 function renderXPulse(data){

@@ -8,7 +8,7 @@ function extractRulesVersion(html) {
     .replace(/&amp;/gi, "&")
     .replace(/\s+/g, " ");
   const pattern = /\brules?\s*(?:version\s*)?(?:v\s*)?(\d{1,3})\b/gi;
-  const matches = [...visibleText.matchAll(pattern), ...html.matchAll(pattern)]
+  const matches = [...visibleText.matchAll(pattern)]
     .map(match => Number(match[1]))
     .filter(Number.isInteger);
   return matches.length ? Math.max(...matches) : null;

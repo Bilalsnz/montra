@@ -317,7 +317,7 @@ async function main() {
       };
     }
     fs.mkdirSync(path.dirname(outputPath), { recursive: true });
-    fs.writeFileSync(outputPath, JSON.stringify(snapshot, null, 2) + "\\n");
+    fs.writeFileSync(outputPath, JSON.stringify(snapshot, null, 2) + "\n");
     const dead404 = (snapshot.queryErrors || []).filter(error => /HTTP 404/i.test(error)).length;
     const status = {
       schemaVersion: 1,
@@ -342,7 +342,7 @@ async function main() {
       },
       errors: snapshot.queryErrors || []
     };
-    fs.writeFileSync(statusPath, JSON.stringify(status, null, 2) + "\\n");
+    fs.writeFileSync(statusPath, JSON.stringify(status, null, 2) + "\n");
     console.log(JSON.stringify({ ...status, lastSuccessAt: status.lastSuccessAt }, null, 2));
   } catch (error) {
     const status = {
@@ -356,7 +356,7 @@ async function main() {
       channels: previousStatus.channels || {},
       errors: [error?.stack || error?.message || String(error)]
     };
-    fs.writeFileSync(statusPath, JSON.stringify(status, null, 2) + "\\n");
+    fs.writeFileSync(statusPath, JSON.stringify(status, null, 2) + "\n");
     console.error(error?.stack || error?.message || error);
     process.exitCode = 1;
   }

@@ -169,6 +169,12 @@ async function fetchConversationFallback(now = new Date()) {
   return { posts, handlesSucceeded, errors };
 }
 
+function matchesQueryTerms(post, terms = []) {
+  if (!Array.isArray(terms) || !terms.length) return true;
+  const haystack = `${post?.text || ""} ${post?.handle || ""} ${post?.author || ""}`.toLowerCase();
+  return terms.some(term => haystack.includes(String(term).toLowerCase()));
+}
+
 function readPrevious(file) {
   try { return JSON.parse(fs.readFileSync(file, "utf8")); } catch { return { posts: [] }; }
 }
@@ -178,7 +184,8 @@ export async function buildSnapshot({ previous = { posts: [] }, now = new Date()
   const cutoff = now.getTime() - WINDOW_HOURS * 3600000;
   const activeKeywords = keywords || loadKeywords();
   const prior = Array.isArray(previous?.posts) ? previous.posts : [];
-  const byId = new Map(prior.filter(p => p?.id && Date.parse(p.createdAt) >= cutoff).map(p => [String(p.id), p]));
+  const relevanceTerms = [...new Set(activeKeywords.flatMap(item => item.queryTerms || []))];
+  const byId = new Map(prior.filter(p => p?.id && Date.parse(p.createdAt) >= cutoff && (!(p.source || "").includes("Xearch") || matchesQueryTerms(p, relevanceTerms))).map(p => [String(p.id), p]));
   const queriesSucceeded = [], errors = [], providers = new Set();
   let keywordHits = 0;
   let keywordHydratedCount = 0;
@@ -207,7 +214,7 @@ export async function buildSnapshot({ previous = { posts: [] }, now = new Date()
           const post = await hydrator(hit, item.query, retrievedAt);
           if (!post || !post.id || !post.createdAt || Date.parse(post.createdAt) < cutoff) continue;
           if (item.excludeReplies !== false && post.kind === "community-reply") continue;
-          if (item.requireTextMatch && !item.queryTerms?.some(term => post.text.toLowerCase().includes(String(term).toLowerCase()))) continue;
+          if (item.requireTextMatch && !matchesQueryTerms(post, item.queryTerms)) continue;
           const existing = byId.get(post.id);
           byId.set(post.id, existing ? { ...existing, ...post, firstSeenAt: existing.firstSeenAt || retrievedAt } : { ...post, firstSeenAt: retrievedAt });
           keywordHydratedCount++;

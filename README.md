@@ -37,3 +37,12 @@ Open `index.html` directly or run `npx serve .`.
 Research and source notes: [DATA_SOURCES.md](DATA_SOURCES.md)
 
 Not affiliated with Montra.
+
+
+## Montra Post Studio
+
+- AI-assisted, editable Montra and Elysium post drafts; no automatic publishing.
+- One draft per generation, with short, medium, and long length controls and selectable post styles/voice.
+- Four generations per rolling hour are enforced in the browser for the MVP. This is not account-level identity; clearing browser storage or switching devices can reset the local counter. The API also applies a best-effort per-IP safety limit.
+- Optional latest market context is fetched from the allowlisted Montra public API. If it is unavailable, the draft is generated without live market claims and the UI labels that limitation.
+- Configure the Vercel environment variable `GEMINI_API_KEY` with a Google AI Studio Gemini API key to enable generation. The key is used only by the serverless API route and is never sent to the browser. Without it, Post Studio reports that setup is required.

@@ -49,3 +49,24 @@ test("scanner refuses to publish if every upstream query fails", async () => {
     fetcher: async () => { throw new Error("upstream unavailable"); }
   }), /All FxTwitter search queries failed/);
 });
+
+
+test("scanner falls back to a public account timeline and its replies when search is unavailable", async () => {
+  const { buildSnapshot } = await import("../scripts/scan-x-pulse.mjs");
+  const now = new Date("2026-12-07T10:00:00.000Z");
+  const snapshot = await buildSnapshot({
+    previous: { posts: [] }, now,
+    fetcher: async () => { throw new Error("search disabled"); },
+    fallbackFetcher: async () => ({
+      handlesSucceeded: 1, errors: [],
+      posts: [{
+        id: "77", url: "https://x.com/community/status/77", text: "Reply about Montra",
+        author: "Community", handle: "community", createdAt: "2026-12-07T09:50:00.000Z",
+        kind: "community-reply", conversationRoot: "Official Montra post"
+      }]
+    })
+  });
+  assert.equal(snapshot.scanMode, "official-account-replies-fallback");
+  assert.equal(snapshot.posts.length, 1);
+  assert.equal(snapshot.posts[0].kind, "community-reply");
+});

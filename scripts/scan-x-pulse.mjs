@@ -31,7 +31,7 @@ export function normalizeStatus(input, query, retrievedAt = new Date().toISOStri
   const text = status.text || status.full_text || status.raw_text?.text || "";
   if (!id || !text || !createdAt) return null;
   const url = status.url || (handle ? `https://x.com/${handle}/status/${id}` : `https://x.com/i/web/status/${id}`);
-  const isReply = Boolean(status.in_reply_to_status_id || status.in_reply_to_status_id_str || status.reply_to || status.inReplyTo);
+  const isReply = Boolean(status.in_reply_to_status_id || status.in_reply_to_status_id_str || status.replying_to_status || status.replying_to || status.reply_to || status.inReplyTo);
   return {
     id: String(id), url, text: String(text).slice(0, 1200),
     author: author.name || author.display_name || handle || "X user",
@@ -98,16 +98,25 @@ async function searchMcp(provider, query) {
   return extractStatusIds(parsed);
 }
 
-async function fetchSearch(query) {
+async function fetchSearch(query, limit = 20) {
   const errors = [];
+  const combined = new Map();
+  const providers = [];
   for (const provider of ["parallel", "exa"]) {
+    if (combined.size >= limit) break;
     try {
       const hits = await searchMcp(provider, query);
-      if (hits.length) return { hits, provider, errors };
-      errors.push(`${provider}: no indexed X status URLs`);
+      if (!hits.length) errors.push(`${provider}: no indexed X status URLs`);
+      else {
+        providers.push(provider);
+        for (const hit of hits) {
+          if (!combined.has(hit.id) && combined.size < limit) combined.set(hit.id, hit);
+        }
+      }
     } catch (error) { errors.push(`${provider}: ${error.message}`); }
   }
-  throw new Error(errors.join(" | ") || "No free search backend returned results.");
+  if (!combined.size) throw new Error(errors.join(" | ") || "No free search backend returned results.");
+  return { hits: [...combined.values()], provider: providers.join("+"), errors };
 }
 
 async function hydrateHit(hit, query, retrievedAt) {
@@ -162,21 +171,42 @@ export async function buildSnapshot({ previous = { posts: [] }, now = new Date()
   const byId = new Map(prior.filter(p => p?.id && Date.parse(p.createdAt) >= cutoff).map(p => [String(p.id), p]));
   const queriesSucceeded = [], errors = [], providers = new Set();
   let keywordHits = 0;
+  let keywordPostCount = 0;
+  let hydrationFailures = 0;
+  const seenHitIds = new Set();
 
-  for (const item of activeKeywords) {
+  for (let index = 0; index < activeKeywords.length && keywordHits < MAX_KEYWORD_HITS_PER_SCAN; index++) {
+    const item = activeKeywords[index];
+    const remainingQueries = activeKeywords.length - index;
+    const remainingBudget = MAX_KEYWORD_HITS_PER_SCAN - keywordHits;
+    const queryLimit = Math.min(Number(item.maxResults || 20), Math.max(1, Math.ceil(remainingBudget / remainingQueries)));
     try {
-      const result = await searcher(item.query);
+      const result = await searcher(item.query, queryLimit);
       queriesSucceeded.push(item.id || item.query);
       providers.add(result.provider || "public-web-index");
-      for (const hit of (result.hits || []).slice(0, Number(item.maxResults || 20))) {
+      const providerErrors = result.errors || [];
+      for (const providerError of providerErrors) errors.push(`${item.id || item.query}: ${providerError}`);
+      let queryHydrationFailures = 0;
+      let firstHydrationError = "";
+      for (const hit of (result.hits || []).slice(0, queryLimit)) {
+        if (!hit?.id || seenHitIds.has(String(hit.id)) || keywordHits >= MAX_KEYWORD_HITS_PER_SCAN) continue;
+        seenHitIds.add(String(hit.id));
         keywordHits++;
-        const post = await hydrator(hit, item.query, retrievedAt);
-        if (!post || Date.parse(post.createdAt) < cutoff) continue;
-        if (item.excludeReplies !== false && post.kind === "community-reply") continue;
-        if (item.requireTextMatch && !item.queryTerms?.some(term => post.text.toLowerCase().includes(String(term).toLowerCase()))) continue;
-        const existing = byId.get(post.id);
-        byId.set(post.id, existing ? { ...existing, ...post, firstSeenAt: existing.firstSeenAt || retrievedAt } : { ...post, firstSeenAt: retrievedAt });
+        try {
+          const post = await hydrator(hit, item.query, retrievedAt);
+          if (!post || !post.id || !post.createdAt || Date.parse(post.createdAt) < cutoff) continue;
+          if (item.excludeReplies !== false && post.kind === "community-reply") continue;
+          if (item.requireTextMatch && !item.queryTerms?.some(term => post.text.toLowerCase().includes(String(term).toLowerCase()))) continue;
+          const existing = byId.get(post.id);
+          byId.set(post.id, existing ? { ...existing, ...post, firstSeenAt: existing.firstSeenAt || retrievedAt } : { ...post, firstSeenAt: retrievedAt });
+          keywordPostCount++;
+        } catch (error) {
+          queryHydrationFailures++;
+          hydrationFailures++;
+          if (!firstHydrationError) firstHydrationError = error.message;
+        }
       }
+      if (queryHydrationFailures) errors.push(`${item.id || item.query}: ${queryHydrationFailures} post hydration failures (first: ${firstHydrationError}).`);
     } catch (error) { errors.push(`${item.id || item.query}: ${error.message}`); }
   }
 
@@ -210,7 +240,7 @@ export async function buildSnapshot({ previous = { posts: [] }, now = new Date()
     schemaVersion: 2, source: "Keyless public web indexes (Xearch approach) + FxTwitter public syndication",
     retrievedAt, windowHours: WINDOW_HOURS, status: errors.length ? "partial" : "ok",
     scanMode, providers: [...providers], queriesSucceeded, queryErrors: errors,
-    keywordHitCount: keywordHits, postCount: posts.length, posts
+    keywordHitCount: keywordHits, keywordPostCount, hydrationFailures, postCount: posts.length, posts
   };
 }
 

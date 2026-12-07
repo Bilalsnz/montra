@@ -318,7 +318,7 @@ function renderXPulse(data){
     const url=validXPostUrl(post.url)?post.url:"https://x.com/"+encodeURIComponent(handle);
     const metrics=[post.replies!=null?count(post.replies)+" replies":null,post.reposts!=null?count(post.reposts)+" reposts":null,post.likes!=null?count(post.likes)+" likes":null].filter(Boolean).join(" · ");
     const context=post.kind==="community-reply"&&post.conversationRoot?'<small class="x-context-label">REPLYING TO MONTRA · '+esc(post.conversationRoot.slice(0,115))+'</small>':"";
-    return '<article class="x-post-card"><div class="x-post-top"><b>'+author+'</b><span>@'+esc(handle||"unknown")+'</span><time>'+esc(formatXAge(post.createdAt))+'</time></div><p>'+esc(post.text||"")+'</p><div class="x-post-bottom"><span>'+esc(metrics||"Public post")+'</span><a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">View on X ↗</a></div></article>';
+    return '<article class="x-post-card"><div class="x-post-top"><b>'+author+'</b><span>@'+esc(handle||"unknown")+'</span><time>'+esc(formatXAge(post.createdAt))+'</time></div>'+context+'<p>'+esc(post.text||"")+'</p><div class="x-post-bottom"><span>'+esc(metrics||"Public post")+'</span><a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">View on X ↗</a></div></article>';
   }).join("");
 }
 async function loadXPulse(){

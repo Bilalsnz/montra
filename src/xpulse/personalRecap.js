@@ -6,7 +6,7 @@ const compact = value => Intl.NumberFormat("en", { notation:"compact", maximumFr
 const DAY = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
 const STOP = new Set(("about after again all also and any are around back because been before being both but can can't come could day did does doing dont down each even every few for from get getting give got had has have having her here him his how into its just know like make many may more most much my new not now off one only our out over people really said same see she should since some still such take than that the their them then there these they thing think this those through time too use very want was way we well were what when where which who why will with would you your").split(" "));
 
-function normalizePosts(raw) {
+export function normalizePosts(raw) {
   return (Array.isArray(raw) ? raw : []).map(post => {
     const text = String(post.text || post.full_text || "");
     const refs = Array.isArray(post.referenced_tweets) ? post.referenced_tweets : [];
@@ -33,7 +33,7 @@ function tally(values, limit) {
   values.forEach(value => map.set(value, (map.get(value) || 0) + 1));
   return [...map.entries()].sort((a,b) => b[1]-a[1] || a[0].localeCompare(b[0])).slice(0,limit);
 }
-function buildRecap(user, rawPosts) {
+export function buildRecap(user, rawPosts) {
   const posts = normalizePosts(rawPosts);
   if (posts.length < 3) throw new Error("This account returned fewer than 3 usable public posts. There is not enough data to build a recap.");
   const originals = posts.filter(post => !post.retweet);

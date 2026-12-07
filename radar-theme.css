@@ -177,3 +177,5 @@ a{color:var(--brand)}
 .x-feed-footer button:disabled{opacity:.5;cursor:wait}
 .x-scan-warning{background:#fff1d6;color:#93600a}
 @media(max-width:760px){.x-pulse-feed{max-height:500px}.x-post-top time{margin-left:0}}
+
+.x-context-label{display:block;margin-top:7px;color:var(--brand);font:600 9px/1.5 Inter,sans-serif;letter-spacing:.03em}

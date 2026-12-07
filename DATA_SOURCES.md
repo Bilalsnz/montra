@@ -20,11 +20,11 @@ API documentation link supplied in the handoff: https://montramarkets.xyz/docs/a
 
 | Feature | Source status | Product treatment |
 |---|---|---|
-| Token discovery, prices, market cap, 24h volume, holders | Official API data categories confirmed; route/schema compatibility being tested | Show live only after a successful response |
+| Token discovery, prices, market cap, 24h volume, holders | Production proxy response observed; route/schema compatibility continues to be tested | Show live only after a successful response |
 | Live trade tape | Official SSE support confirmed; route compatibility being tested | Show indexed trades only when stream connects |
 | Platform totals | Official API data category confirmed; response fields being checked | Missing fields remain “—” |
-| Season 2 points leaderboard | Visible on official airdrop page; not documented in market API | Link to official source; never infer points |
-| Wallet points lookup | Official airdrop page supports address standing lookup; no public API route documented in the market API reference | Direct users to official checker |
+| Season 2 points leaderboard | Reported on the linked airdrop page; not documented in market API, and domain ownership remains unverified | Link to the reported source; never infer points |
+| Wallet points lookup | Mentor handoff reports address standing lookup on the airdrop page; no public API route documented in the market API reference | Direct users to the linked checker, while clearly treating its domain as unverified |
 | Historical weekly Top 10 | Campaign has a Top 10 allocation; no verified public historical endpoint identified | Do not invent old weeks; add snapshots only from verified source |
 | Early Discoverer ranking | Can be derived from timestamped indexed swaps and token outcomes, but needs durable historical collection and disclosed methodology | Not yet published as a ranking |
 | Daily Radar | Can use verified live SSE trades plus verified market changes | Label event source and timestamp |

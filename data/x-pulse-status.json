@@ -1,33 +1,32 @@
 {
   "schemaVersion": 1,
-  "lastAttemptAt": "2026-12-07T17:59:35.894Z",
+  "lastAttemptAt": "2026-12-07T18:00:36.979Z",
   "lastSuccessAt": null,
   "status": "partial",
   "scanMode": "keyword-discovery",
-  "snapshotRetrievedAt": "2026-12-07T17:59:35.895Z",
-  "postCount": 66,
+  "snapshotRetrievedAt": "2026-12-07T18:00:36.980Z",
+  "postCount": 0,
   "channels": {
     "keyword": {
-      "candidates": 15,
+      "candidates": 16,
       "hydrated": 0,
-      "hydrationFailures": 1,
-      "dead404": 4,
-      "newPosts": 2
+      "hydrationFailures": 2,
+      "dead404": 3,
+      "storedPosts": 0,
+      "newPosts": 0
     },
     "fallback": {
-      "posts": 64
+      "posts": 0
     }
   },
   "errors": [
-    "montra-core: exa: no indexed X status URLs",
-    "elysium-ecosystem: exa: no indexed X status URLs",
+    "montra-core: exa: no indexed X status URLs | parallel: parallel returned an invalid or error MCP response",
+    "elysium-ecosystem: exa: no indexed X status URLs | parallel: parallel returned an invalid or error MCP response",
     "montra-markets: exa: no indexed X status URLs",
+    "montra-markets: 1 post hydration failures (first: api.fxtwitter.com returned HTTP 404: Not Found).",
     "elysium-launches: exa: no indexed X status URLs",
     "montra-community: exa: no indexed X status URLs",
     "montra-community: 1 post hydration failures (first: api.fxtwitter.com returned HTTP 404: Not Found).",
-    "@kingjimmyc timeline: api.fxtwitter.com returned HTTP 404: Not Found",
-    "@bbone_x timeline: api.fxtwitter.com returned HTTP 500: Internal Server Error",
-    "@flyest timeline: api.fxtwitter.com returned HTTP 404: Not Found",
-    "@Zerone100x timeline: api.fxtwitter.com returned HTTP 404: Not Found"
+    "api.fxtwitter.com returned HTTP 404: Not Found"
   ]
 }\n

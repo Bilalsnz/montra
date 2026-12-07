@@ -1,38 +1,20 @@
 # Montra Radar — data source and contribution research
 
-Research checked: 6 December 2026.
+Research status: updated 8 December 2026. The new airdrop domain was supplied in a mentor handoff; its ownership has not yet been independently confirmed against the verified @MontraXYZ X profile or announcement. Keep this distinction visible in internal research and do not ask users to connect a wallet based only on a copied link.
 
-## What the official campaign says
+## Airdrop details reported in the mentor handoff
 
-The official [Montra Airdrop page](https://montramarkets.xyz/airdrop) describes five 5% allocations within a 25% airdrop. The Contributions allocation is described as going to **verified quality creator and builder referrals and social media engagement**, including exclusive X posts, retweets, YouTube videos, and other meaningful forms of content creation and distribution.
+The reported current page is https://montramarkets.xyz/airdrop. The handoff says the programme describes a 25% MONTRA allocation across five parts, with the early-adopters' 5% allocation split between Season 1 and Season 2. Season 1 reportedly closed on 10 November 2026 at $MONTRA launch; Season 2 is described as the current post-launch activity period.
 
-This means building a useful public tool is relevant supporting work, but the official wording does **not** promise that software development alone earns contribution rewards. We should distribute the tool with original explainers, demos, research and useful updates, and must not claim guaranteed eligibility or points.
+These details are represented in the Campaign Radar card, but the card's source status stays **SOURCE UNAVAILABLE** until the automated scanner successfully fetches the page and extracts its rules version. Do not treat the reported domain as verified official until it is confirmed from @MontraXYZ's own profile or an official announcement.
 
-The campaign page also says reviews are subject to change and may remove abuse, farming and misconduct. Do not spam, manufacture engagement, use fake accounts, or make unsupported claims.
+## Confirmed production API observation
 
-## Confirmed public data surfaces
+On 8 December 2026, the production Radar proxy returned HTTP 200 for a GET request to its stats route and identified `api.montramarkets.xyz` as the actual upstream host in the response metadata. This confirms that the live API route used by the deployed Radar was responding; it does not independently establish website ownership.
 
-The Montra API documentation is now linked at `https://montramarkets.xyz/docs/api`. On 8 Dec 2026, the production Radar proxy returned HTTP 200 and reported `api.montramarkets.xyz` as its upstream host. This confirms the live market API path used by Radar, not the ownership of the website domain.
-- Base URL: `https://api.montraxyz.com`
-- Public read endpoints require no key and allow browser reads.
-- The indexed data layer includes tokens, prices, charts, trades, holders and platform totals.
-- Live trades are delivered over Server-Sent Events (SSE).
-- Respect HTTP 429 and back off.
+The Vercel project did not have a `MONTRA_API_URL` environment variable at the time of inspection. The proxy now prefers `https://api.montramarkets.xyz` and retains `https://api.montraxyz.com` as a compatibility fallback. A validated `MONTRA_API_URL` override is supported for those two HTTPS origins only.
 
-Official docs: https://montramarkets.xyz/docs/api
-
-## Important documentation discrepancy
-
-The Montra-XYZ community docs repository's API reference lists detailed routes such as:
-- `GET /api/tokens?sort=trending&limit=50`
-- `GET /api/stats`
-- `GET /api/tokens/{token}/trades`
-- `GET /api/stream`
-- `GET /api/wallets/{wallet}/holdings`, `/launches`, `/trades`
-
-However, that reference names a different base host (`https://api.montramarkets.xyz`). Earlier documentation identified `https://api.montraxyz.com`; Radar retains it as a compatibility fallback. Do not silently treat the old host and current host as interchangeable. The app currently tests the current official host using the documented route conventions and validates the returned payload before displaying it as live. If the route or schema does not match, it remains in clearly labelled preview mode.
-
-Detailed community API reference: https://github.com/Montra-XYZ/montra-docs-hub/blob/main/docs/for-builders/api.md
+API documentation link supplied in the handoff: https://montramarkets.xyz/docs/api. Its page content and current route contract have not yet been independently fetched in this session.
 
 ## Data classification
 

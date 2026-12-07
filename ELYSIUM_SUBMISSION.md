@@ -24,9 +24,9 @@ Official form: https://docs.google.com/forms/d/e/1FAIpQLSfDGLc42-begOHUtcOe7YRLY
 **Description:**
 Montra Radar is an independent ecosystem-intelligence platform for Montra on Elysium (chain ID 99901). It brings live market discovery, market activity, dated weekly market archives and wallet-level indexed activity into one public dashboard. Its Early Discoverer research aims to identify wallets that repeatedly participate in Montra tokens early and measure whether those tokens later reach transparent, independently recorded market milestones. Rankings will be based on timestamped indexed trades and reproducible rules, with clear coverage limits and anti-sybil caveats. Radar is read-only: it does not custody funds, sign transactions or execute trades. It is designed to help users explore the ecosystem and make on-chain activity easier to understand.
 
-**Does the project have a token?** No, and we won't launch one.
+**Does the project have a token?** No token is currently associated with Montra Radar. The form offers two distinct “no” choices; confirm whether the project will remain tokenless before selecting “No, and we won't launch one” versus “No, but we plan to launch one.”
 
-**Token address:** Not applicable.
+**Token address:** Not applicable while no token exists.
 
 **How can the Elysium team help?**
 We would value a technical point of contact for validating the recommended public indexer/API routes and historical trade-data coverage on Elysium, guidance on the best supported read-only RPC/indexer path for reliable event history, and feedback on how Montra Radar can contribute to ecosystem discovery and onboarding. Introductions to ecosystem projects and opportunities to demo the product to Elysium users would also help us improve the tool based on real usage.

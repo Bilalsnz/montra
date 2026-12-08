@@ -3,7 +3,8 @@
   "trailingSlash": false,
   "functions": {
     "api/daily-signal.js": {
-      "includeFiles": "data/**/*.json"
+      "includeFiles": "data/**/*.json",
+      "maxDuration": 60
     }
   }
 }

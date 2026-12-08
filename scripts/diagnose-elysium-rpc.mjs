@@ -27,7 +27,19 @@ report.tests.head={...brief(head),value:head.result};
 report.tests.genesis={...brief(genesis),resultType:genesis.result===null?"null":Array.isArray(genesis.result)?"array":typeof genesis.result,number:genesis.result?.number?num(genesis.result.number):null,timestamp:genesis.result?.timestamp||null,hash:genesis.result?.hash||null};
 if(typeof head.result!=="string"||!/^0x[0-9a-f]+$/i.test(head.result))report.fatal="RPC returned an invalid eth_blockNumber result: "+JSON.stringify({result:head.result,error:head.error});
 else{
- const latest=num(head.result),base={address:POOL_MANAGER,topics:[INITIALIZE]};
+ const latest=num(head.result);
+ const [headBlock,rangeStartBlock]=await Promise.all([
+  rpc("eth_getBlockByNumber",[head.result,false]),
+  rpc("eth_getBlockByNumber",[hex(Math.max(0,latest-99999)),false])
+ ]);
+ report.tests.blockTimeRange={
+  fromBlock:Math.max(0,latest-99999),toBlock:latest,
+  fromTimestamp:rangeStartBlock.result?.timestamp?num(rangeStartBlock.result.timestamp):null,
+  toTimestamp:headBlock.result?.timestamp?num(headBlock.result.timestamp):null,
+  spanSeconds:rangeStartBlock.result?.timestamp&&headBlock.result?.timestamp?num(headBlock.result.timestamp)-num(rangeStartBlock.result.timestamp):null,
+  errors:{from:rangeStartBlock.error||null,to:headBlock.error||null}
+ };
+ const base={address:POOL_MANAGER,topics:[INITIALIZE]};
  const recent=await rpc("eth_getLogs",[{...base,fromBlock:hex(Math.max(0,latest-9999)),toBlock:hex(latest)}]);
  const recentMontra=hookMatches(recent.result);
  const currencies=new Map();
@@ -36,7 +48,7 @@ else{
  report.tests.recentInitialize={requestedBlocks:10000,...brief(recent),montraHookMatches:recentMontra.length,mostCommonIndexedCurrency:quote,currencyFrequency:currencies.get(quote)||0};
  const indexed=topicAddress(quote);
  const windows=[];
- for(let i=0;i<21;i++){const to=latest-i*100000;const from=Math.max(0,to-99999);if(to>=from)windows.push({from,to,blocks:to-from+1});}
+ for(let i=0;i<22;i++){const to=latest-i*100000;const from=Math.max(0,to-99999);if(to>=from)windows.push({from,to,blocks:to-from+1});}
  if(!windows.some(w=>w.from===0))windows.push({from:0,to:99999,blocks:100000});
  const historyResults=new Array(windows.length);
  let cursor=0;
@@ -46,7 +58,7 @@ else{
  const errors=historyResults.filter(x=>x.error||x.httpStatus!==200);
  const montraLogs=successful.flatMap(x=>x.logs);
  montraLogs.sort((a,b)=>num(a.blockNumber)-num(b.blockNumber));
- report.tests.historyCoverageProbe={windowSizeBlocks:100000,windowsAttempted:windows.length,windowsSucceeded:successful.length,windowsFailed:errors.length,scanScope:"latest 2,100,000 blocks plus genesis 0-99,999; not a full-chain scan",errors:errors.map(({range,httpStatus,error,elapsedMs})=>({range,httpStatus,error,elapsedMs})),totalMontraInitializeLogs:montraLogs.length,earliestMontraLaunchBlock:montraLogs.length?num(montraLogs[0].blockNumber):null,latestMontraLaunchBlock:montraLogs.length?num(montraLogs.at(-1).blockNumber):null,oldestWindowWithMontraLogs:[...historyResults].reverse().find(x=>x.montraHookMatches>0)?.range||null,windowResults:historyResults.map(({range,httpStatus,error,elapsedMs,montraHookMatches})=>({range,httpStatus,error,elapsedMs,montraHookMatches})),genesisRange:historyResults.find(x=>x.range.from===0)||null,latestWindow:historyResults[0]?{range:historyResults[0].range,montraHookMatches:historyResults[0].montraHookMatches}:null};
+ report.tests.historyCoverageProbe={windowSizeBlocks:100000,windowsAttempted:windows.length,windowsSucceeded:successful.length,windowsFailed:errors.length,scanScope:"latest 2,200,000 blocks plus genesis 0-99,999; not a full-chain scan",errors:errors.map(({range,httpStatus,error,elapsedMs})=>({range,httpStatus,error,elapsedMs})),totalMontraInitializeLogs:montraLogs.length,earliestMontraLaunchBlock:montraLogs.length?num(montraLogs[0].blockNumber):null,latestMontraLaunchBlock:montraLogs.length?num(montraLogs.at(-1).blockNumber):null,oldestWindowWithMontraLogs:[...historyResults].reverse().find(x=>x.montraHookMatches>0)?.range||null,windowResults:historyResults.map(({range,httpStatus,error,elapsedMs,montraHookMatches})=>({range,httpStatus,error,elapsedMs,montraHookMatches})),genesisRange:historyResults.find(x=>x.range.from===0)||null,latestWindow:historyResults[0]?{range:historyResults[0].range,montraHookMatches:historyResults[0].montraHookMatches}:null};
  const sample=montraLogs[0]||null;
  if(sample){
   const poolId=sample.topics[1],launchBlock=num(sample.blockNumber),swapTo=Math.min(latest,launchBlock+99999);

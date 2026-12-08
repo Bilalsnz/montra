@@ -1,0 +1,38 @@
+name: Daily Montra market snapshot
+
+on:
+  schedule:
+    - cron: "10 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-market-snapshot
+  cancel-in-progress: false
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Capture the previous UTC day's market snapshot
+        env:
+          SITE_URL: https://montra-radar.vercel.app
+        run: node scripts/capture-daily-market.mjs
+      - name: Commit daily market snapshot
+        run: |
+          if [[ -n "$(git status --porcelain data/daily-market)" ]]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/daily-market
+            git commit -m "Archive daily Montra market snapshot"
+            git push
+          else
+            echo "No new daily market snapshot to commit."
+          fi

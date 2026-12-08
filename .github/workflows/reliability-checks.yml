@@ -45,5 +45,15 @@ jobs:
           path: rpc-diagnostic-report.json
           if-no-files-found: warn
           retention-days: 14
+      - name: Compare market prices with pool Swap logs
+        run: node scripts/diagnose-market-pool-prices.mjs | tee market-pool-price-report.json
+      - name: Preserve market pool price report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: market-pool-price-report
+          path: market-pool-price-report.json
+          if-no-files-found: warn
+          retention-days: 14
       - name: Reliability regression tests
         run: node --test tests/*.test.cjs

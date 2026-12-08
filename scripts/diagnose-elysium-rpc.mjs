@@ -16,7 +16,7 @@ async function rpc(method,params){
   finally{clearTimeout(timer)}
  }
 }
-const hex=n=>"0x"+BigInt(n).toString(16),num=v=>{if(v==null)return null;try{return Number(BigInt(v))}catch{return null}};
+const hex=n=>"0x"+BigInt(n).toString(16),num=v=>{if(typeof v==="number")return v;if(typeof v==="bigint")return Number(v);if(typeof v!=="string"||!(/^(0x[0-9a-f]+|[0-9]+)$/i.test(v)))return null;try{return Number(BigInt(v))}catch{return null}};
 const topicAddress=a=>"0x"+a.toLowerCase().replace(/^0x/,"").padStart(64,"0");
 const brief=r=>({httpStatus:r.httpStatus,elapsedMs:r.elapsedMs,retryAfter:r.retryAfter,error:r.error,raw:r.raw,count:Array.isArray(r.result)?r.result.length:null,firstBlock:Array.isArray(r.result)&&r.result.length?num(r.result[0].blockNumber):null,lastBlock:Array.isArray(r.result)&&r.result.length?num(r.result.at(-1).blockNumber):null});
 const hookMatches=logs=>Array.isArray(logs)?logs.filter(log=>{const word=log.data?.slice(2+64*2,2+64*3);return word&&("0x"+word.slice(-40)).toLowerCase()===MONTRA_HOOK}):[];
@@ -25,7 +25,7 @@ const [chain,head,genesis]=await Promise.all([rpc("eth_chainId",[]),rpc("eth_blo
 report.tests.chainId={...brief(chain),value:chain.result};
 report.tests.head={...brief(head),value:head.result};
 report.tests.genesis={...brief(genesis),resultType:genesis.result===null?"null":Array.isArray(genesis.result)?"array":typeof genesis.result,number:genesis.result?.number?num(genesis.result.number):null,timestamp:genesis.result?.timestamp||null,hash:genesis.result?.hash||null};
-if(!head.result)report.fatal="No head block returned; range checks skipped.";
+if(typeof head.result!=="string"||!/^0x[0-9a-f]+$/i.test(head.result))report.fatal="RPC returned an invalid eth_blockNumber result: "+JSON.stringify({result:head.result,error:head.error});
 else{
  const latest=num(head.result),base={address:POOL_MANAGER,topics:[INITIALIZE]};
  const recent=await rpc("eth_getLogs",[{...base,fromBlock:hex(Math.max(0,latest-9999)),toBlock:hex(latest)}]);
@@ -41,7 +41,7 @@ else{
  const historyResults=new Array(windows.length);
  let cursor=0;
  async function worker(){while(true){const i=cursor++;if(i>=windows.length)return;const w=windows[i];const result=await rpc("eth_getLogs",[{address:POOL_MANAGER,topics:[INITIALIZE,null,indexed],fromBlock:hex(w.from),toBlock:hex(w.to)}]);const montra=hookMatches(result.result);historyResults[i]={range:w,...brief(result),montraHookMatches:montra.length,earliestMontraBlock:montra.length?Math.min(...montra.map(x=>num(x.blockNumber))):null,latestMontraBlock:montra.length?Math.max(...montra.map(x=>num(x.blockNumber))):null,logs:montra};}}
- await Promise.all(Array.from({length:2},worker));
+ await Promise.all(Array.from({length:1},worker));
  const successful=historyResults.filter(x=>x.httpStatus===200&&!x.error&&Array.isArray(x.logs));
  const errors=historyResults.filter(x=>x.error||x.httpStatus!==200);
  const montraLogs=successful.flatMap(x=>x.logs);

@@ -238,3 +238,5 @@ a{color:var(--brand)}
 .campaign-footnote{margin:12px 3px 0;color:var(--muted);font:10px/1.6 Inter,sans-serif}
 .campaign-empty{grid-column:1/-1;padding:25px;color:var(--muted);font:12px/1.7 Inter,sans-serif}
 @media(max-width:680px){.campaign-grid{grid-template-columns:1fr}.campaign-intro{align-items:flex-start;flex-direction:column}.campaign-card{padding:17px}.campaign-card h3{font-size:22px}.campaign-card-bottom{align-items:flex-start;flex-direction:column}.campaign-card-bottom a{width:100%;text-align:center}}
+
+.no-trades{color:var(--muted);font:600 10px Inter,sans-serif;white-space:nowrap}

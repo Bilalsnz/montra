@@ -1,12 +1,11 @@
 {
   "schemaVersion": 2,
   "source": "Parallel/Exa public web indexes + FxTwitter public syndication",
-  "retrievedAt": "2026-12-08T14:19:29.784Z",
+  "retrievedAt": "2026-12-08T19:03:56.497Z",
   "windowHours": 72,
   "status": "partial",
   "scanMode": "keyword-discovery",
   "providers": [
-    "parallel+exa",
     "parallel"
   ],
   "queriesSucceeded": [
@@ -17,14 +16,17 @@
     "montra-community"
   ],
   "queryErrors": [
+    "montra-core: exa: no indexed X status URLs",
+    "elysium-ecosystem: exa: no indexed X status URLs",
+    "montra-markets: exa: no indexed X status URLs",
     "elysium-launches: exa: no indexed X status URLs",
     "elysium-launches: 1 post hydration failures (first: api.fxtwitter.com returned HTTP 404: Not Found).",
     "montra-community: exa: no indexed X status URLs",
     "api.fxtwitter.com returned HTTP 404: Not Found"
   ],
-  "keywordHitCount": 19,
+  "keywordHitCount": 18,
   "keywordPostCount": 3,
-  "keywordHydratedCount": 1,
+  "keywordHydratedCount": 0,
   "hydrationFailures": 1,
   "candidateDiagnostics": [
     {
@@ -38,15 +40,6 @@
     },
     {
       "query": "montra-core",
-      "originalUrl": "https://x.com/Kinetiq_xyz/status/2130001684659339510",
-      "parsedId": "2130001684659339510",
-      "outcome": "failed_query_term_match",
-      "normalizedId": "2129864717636354330",
-      "createdAt": "2026-12-07T09:04:54.000Z",
-      "kind": "community-post"
-    },
-    {
-      "query": "montra-core",
       "originalUrl": "https://x.com/patryx/status/2129611726672777724",
       "parsedId": "2129611726672777724",
       "outcome": "excluded_reply",
@@ -56,12 +49,21 @@
     },
     {
       "query": "montra-core",
-      "originalUrl": "https://x.com/liquidvxyz/status/2130022058000318784",
-      "parsedId": "2130022058000318784",
-      "outcome": "failed_query_term_match",
-      "normalizedId": "2130022058000318784",
-      "createdAt": "2026-12-07T19:30:07.000Z",
-      "kind": "community-post"
+      "originalUrl": "https://x.com/patryx/status/2129611644565148052",
+      "parsedId": "2129611644565148052",
+      "outcome": "excluded_reply",
+      "normalizedId": "2129611644565148052",
+      "createdAt": "2026-12-06T16:19:16.000Z",
+      "kind": "community-reply"
+    },
+    {
+      "query": "montra-core",
+      "originalUrl": "https://x.com/patryx/status/2129611619160174804",
+      "parsedId": "2129611619160174804",
+      "outcome": "excluded_reply",
+      "normalizedId": "2129611619160174804",
+      "createdAt": "2026-12-06T16:19:10.000Z",
+      "kind": "community-reply"
     },
     {
       "query": "elysium-ecosystem",
@@ -74,29 +76,20 @@
     },
     {
       "query": "elysium-ecosystem",
-      "originalUrl": "https://x.com/motiondotxyz/status/2129993566453633521",
-      "parsedId": "2129993566453633521",
-      "outcome": "stored",
-      "normalizedId": "2129993566453633521",
-      "createdAt": "2026-12-07T17:36:54.000Z",
-      "kind": "community-post"
-    },
-    {
-      "query": "montra-markets",
-      "originalUrl": "https://x.com/patryx/status/2129611619160174804",
-      "parsedId": "2129611619160174804",
-      "outcome": "excluded_reply",
-      "normalizedId": "2129611619160174804",
-      "createdAt": "2026-12-06T16:19:10.000Z",
-      "kind": "community-reply"
-    },
-    {
-      "query": "elysium-launches",
       "originalUrl": "https://x.com/monetastrade/status/2129705822439837802",
       "parsedId": "2129705822439837802",
       "outcome": "failed_query_term_match",
       "normalizedId": "2129705822439837802",
       "createdAt": "2026-12-06T22:33:30.000Z",
+      "kind": "community-post"
+    },
+    {
+      "query": "montra-markets",
+      "originalUrl": "https://x.com/MontraXYZ/status/2128170833197854758",
+      "parsedId": "2128170833197854758",
+      "outcome": "outside_72h_window",
+      "normalizedId": "2128170833197854758",
+      "createdAt": "2026-12-02T16:54:00.000Z",
       "kind": "community-post"
     },
     {
@@ -200,7 +193,7 @@
       "kind": "community-post"
     }
   ],
-  "postCount": 53,
+  "postCount": 47,
   "posts": [
     {
       "id": "2130157005457543593",
@@ -1128,126 +1121,6 @@
       "source": "FxTwitter / FxEmbed",
       "retrievedAt": "2026-12-08T06:16:17.634Z",
       "kind": "official-post",
-      "firstSeenAt": "2026-12-07T18:01:57.466Z"
-    },
-    {
-      "id": "2129289667774238910",
-      "url": "https://x.com/mbm16898/status/2129289667774238910",
-      "text": "@MontraXYZ @sonofsun1984 @Enter_Elysium @IMGonElysium ♾️🎡",
-      "author": "MBM",
-      "handle": "mbm16898",
-      "avatar": "https://pbs.twimg.com/profile_images/2120762813970808832/nb6S3zDs_200x200.jpg",
-      "createdAt": "2026-12-05T18:59:51.000Z",
-      "likes": 0,
-      "reposts": 0,
-      "replies": 0,
-      "views": 29,
-      "query": "replies to @MontraXYZ",
-      "source": "FxTwitter / FxEmbed",
-      "retrievedAt": "2026-12-08T06:16:17.634Z",
-      "kind": "community-reply",
-      "conversationRoot": "Today we expand the Montra ecosystem with our newest product: Composites.\n\nTurn any mix of tokens into one. A building block for  @Enter_Elysium, open to anyone. \n\nWe'll be running a $10,000 competition for Composite builders, more info soo",
-      "conversationRootUrl": "https://x.com/MontraXYZ/status/2129048566085910642",
-      "firstSeenAt": "2026-12-07T18:01:57.466Z"
-    },
-    {
-      "id": "2129267967984537981",
-      "url": "https://x.com/DavidGcluc/status/2129267967984537981",
-      "text": "@MontraXYZ @Enter_Elysium Interesting 🤔 \nComposite",
-      "author": "Dxolog¥.Tech",
-      "handle": "DavidGcluc",
-      "avatar": "https://pbs.twimg.com/profile_images/2091434526694117376/xlQJwaXi_200x200.jpg",
-      "createdAt": "2026-12-05T17:33:38.000Z",
-      "likes": 0,
-      "reposts": 0,
-      "replies": 0,
-      "views": 28,
-      "query": "replies to @MontraXYZ",
-      "source": "FxTwitter / FxEmbed",
-      "retrievedAt": "2026-12-08T06:16:17.634Z",
-      "kind": "community-reply",
-      "conversationRoot": "Today we expand the Montra ecosystem with our newest product: Composites.\n\nTurn any mix of tokens into one. A building block for  @Enter_Elysium, open to anyone. \n\nWe'll be running a $10,000 competition for Composite builders, more info soo",
-      "conversationRootUrl": "https://x.com/MontraXYZ/status/2129048566085910642",
-      "firstSeenAt": "2026-12-07T18:01:57.466Z"
-    },
-    {
-      "id": "2129264579435958778",
-      "url": "https://x.com/Jadsltd/status/2129264579435958778",
-      "text": "@MontraXYZ @Enter_Elysium Instead of doing constant buy backs into montra , maybe consider doing 1 day a week into buying all the good coins on chain , tek and top memes etc!",
-      "author": "jads",
-      "handle": "Jadsltd",
-      "avatar": "https://pbs.twimg.com/profile_images/2128107566928433152/GLL3Cz9W_200x200.jpg",
-      "createdAt": "2026-12-05T17:20:10.000Z",
-      "likes": 1,
-      "reposts": 0,
-      "replies": 0,
-      "views": 347,
-      "query": "replies to @MontraXYZ",
-      "source": "FxTwitter / FxEmbed",
-      "retrievedAt": "2026-12-08T06:16:17.634Z",
-      "kind": "community-reply",
-      "conversationRoot": "Today we expand the Montra ecosystem with our newest product: Composites.\n\nTurn any mix of tokens into one. A building block for  @Enter_Elysium, open to anyone. \n\nWe'll be running a $10,000 competition for Composite builders, more info soo",
-      "conversationRootUrl": "https://x.com/MontraXYZ/status/2129048566085910642",
-      "firstSeenAt": "2026-12-07T18:01:57.466Z"
-    },
-    {
-      "id": "2129258247244628042",
-      "url": "https://x.com/homentheomen/status/2129258247244628042",
-      "text": "@MontraXYZ @Enter_Elysium Very nice!",
-      "author": "Joni",
-      "handle": "homentheomen",
-      "avatar": "https://pbs.twimg.com/profile_images/2130012387730141184/wS1Jm0UO_200x200.jpg",
-      "createdAt": "2026-12-05T16:55:00.000Z",
-      "likes": 0,
-      "reposts": 0,
-      "replies": 0,
-      "views": 242,
-      "query": "replies to @MontraXYZ",
-      "source": "FxTwitter / FxEmbed",
-      "retrievedAt": "2026-12-08T06:16:17.634Z",
-      "kind": "community-reply",
-      "conversationRoot": "Today we expand the Montra ecosystem with our newest product: Composites.\n\nTurn any mix of tokens into one. A building block for  @Enter_Elysium, open to anyone. \n\nWe'll be running a $10,000 competition for Composite builders, more info soo",
-      "conversationRootUrl": "https://x.com/MontraXYZ/status/2129048566085910642",
-      "firstSeenAt": "2026-12-07T18:01:57.466Z"
-    },
-    {
-      "id": "2129248485195370529",
-      "url": "https://x.com/Satsyxbt/status/2129248485195370529",
-      "text": "@MontraXYZ @Enter_Elysium internesting",
-      "author": "Satsy",
-      "handle": "Satsyxbt",
-      "avatar": "https://pbs.twimg.com/profile_images/1984411407387934720/jT6l3Lcw_200x200.jpg",
-      "createdAt": "2026-12-05T16:16:13.000Z",
-      "likes": 0,
-      "reposts": 0,
-      "replies": 0,
-      "views": 61,
-      "query": "replies to @MontraXYZ",
-      "source": "FxTwitter / FxEmbed",
-      "retrievedAt": "2026-12-08T06:16:17.634Z",
-      "kind": "community-reply",
-      "conversationRoot": "Today we expand the Montra ecosystem with our newest product: Composites.\n\nTurn any mix of tokens into one. A building block for  @Enter_Elysium, open to anyone. \n\nWe'll be running a $10,000 competition for Composite builders, more info soo",
-      "conversationRootUrl": "https://x.com/MontraXYZ/status/2129048566085910642",
-      "firstSeenAt": "2026-12-07T18:01:57.466Z"
-    },
-    {
-      "id": "2129244633783849120",
-      "url": "https://x.com/Frank_TheCook/status/2129244633783849120",
-      "text": "@MontraXYZ @Enter_Elysium okay\n\nblob",
-      "author": "Frank Castle",
-      "handle": "Frank_TheCook",
-      "avatar": "https://pbs.twimg.com/profile_images/2130055386602274816/uoPcgoee_200x200.jpg",
-      "createdAt": "2026-12-05T16:00:54.000Z",
-      "likes": 0,
-      "reposts": 0,
-      "replies": 0,
-      "views": 82,
-      "query": "replies to @MontraXYZ",
-      "source": "FxTwitter / FxEmbed",
-      "retrievedAt": "2026-12-08T06:16:17.634Z",
-      "kind": "community-reply",
-      "conversationRoot": "Today we expand the Montra ecosystem with our newest product: Composites.\n\nTurn any mix of tokens into one. A building block for  @Enter_Elysium, open to anyone. \n\nWe'll be running a $10,000 competition for Composite builders, more info soo",
-      "conversationRootUrl": "https://x.com/MontraXYZ/status/2129048566085910642",
       "firstSeenAt": "2026-12-07T18:01:57.466Z"
     }
   ],

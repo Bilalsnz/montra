@@ -23,6 +23,8 @@ jobs:
           node --check app.js
           node --check reliability.js
           node --check api/montra.js
+          node --check api/post-studio.js
+          node --check post-studio.js
           node --check api/stream.js
           node --check scripts/capture-market-snapshot.mjs
           node --check scripts/scan-x-pulse.mjs

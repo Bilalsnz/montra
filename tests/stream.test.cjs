@@ -1,7 +1,10 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const { EventEmitter } = require("node:events");
+const configuredApiUrl = process.env.MONTRA_API_URL;
+delete process.env.MONTRA_API_URL;
 const handler = require("../api/stream.js");
+if (configuredApiUrl !== undefined) process.env.MONTRA_API_URL = configuredApiUrl;
 
 function recorder({ backpressure = false } = {}) {
   const res = new EventEmitter();
@@ -14,8 +17,16 @@ function recorder({ backpressure = false } = {}) {
   return res;
 }
 async function withFetch(fetchImpl, run) {
-  const original = global.fetch; global.fetch = fetchImpl;
-  try { return await run(); } finally { global.fetch = original; }
+  const original = global.fetch;
+  const originalApiUrl = process.env.MONTRA_API_URL;
+  delete process.env.MONTRA_API_URL;
+  global.fetch = fetchImpl;
+  try { return await run(); }
+  finally {
+    global.fetch = original;
+    if (originalApiUrl === undefined) delete process.env.MONTRA_API_URL;
+    else process.env.MONTRA_API_URL = originalApiUrl;
+  }
 }
 async function probe(fetchImpl) {
   return withFetch(fetchImpl, async () => {
@@ -47,7 +58,7 @@ test("stream probe falls back to the compatibility host after primary failure", 
   });
   assert.equal(result.res.statusCode, 200);
   assert.equal(calls, 2);
-  assert.equal(result.body.upstreamHost, "api.montramarkets.xyz");
+  assert.equal(result.body.upstreamHost, "api.montraxyz.com");
 });
 test("stream probe reports offline when neither upstream supports SSE", async () => {
   const result = await probe(async () => new Response("unavailable", { status: 503 }));

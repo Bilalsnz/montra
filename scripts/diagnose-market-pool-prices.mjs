@@ -37,9 +37,10 @@ async function inspect(token,head,from,kind){
  const poolId=String(token.poolId).toLowerCase();
  const swaps=await rpc("eth_getLogs",[{address:POOL_MANAGER,topics:[SWAP,poolId],fromBlock:hex(from),toBlock:hex(head)}]);
  const swapLogs=Array.isArray(swaps.result)?swaps.result.sort((a,b)=>num(a.blockNumber)-num(b.blockNumber)||num(a.transactionIndex)-num(b.transactionIndex)||num(a.logIndex)-num(b.logIndex)):[];
- let initLog=null;
+ let initLog=null,initializeError=null;
  if(!swapLogs.length){
   const init=await rpc("eth_getLogs",[{address:POOL_MANAGER,topics:[INITIALIZE,poolId],fromBlock:hex(from),toBlock:hex(head)}]);
+  initializeError=init.error||null;
   initLog=Array.isArray(init.result)?init.result.at(-1)||null:null;
  }
  const lastSwap=swapLogs.at(-1)||null,priceLog=lastSwap||initLog;
@@ -62,7 +63,7 @@ async function inspect(token,head,from,kind){
   apiLastTradeAt:token.lastTradeAt||null,chainLastSwapBlock:lastSwap?num(lastSwap.blockNumber):null,chainLastSwapAt:lastSwap?chainEventAt:null,
   apiLaunchedAt:token.launchedAt||null,chainInitializeBlock:initLog?num(initLog.blockNumber):null,chainInitializeAt:initLog?chainEventAt:null,
   apiVsChainEventSeconds:apiTime&&chainEventAt?Math.abs(apiTime-chainEventAt)/1000:null,
-  queryErrors:{swaps:swaps.error||null,blockTimestamp:blockTimestampError}
+  queryErrors:{swaps:swaps.error||null,initialize:initializeError,blockTimestamp:blockTimestampError}
  };
 }
 const report={checkedAt:new Date().toISOString(),apiUrl:SITE+"/api/montra",rpc:RPC,requestedSamplesPerGroup:20,groups:{}};
@@ -86,7 +87,7 @@ report.groups.activeTrades=await group(active.slice(0,10),"active");
 report.groups.noTradeYet=await group(untraded,"untraded");
 function summarize(rows){
  const compared=rows.filter(x=>x.poolPriceQuote!=null&&x.apiPriceQuote>0&&x.mismatchPct!=null);
- return{sampled:rows.length,withChainPrice:compared.length,matchingWithin1Pct:compared.filter(x=>x.mismatchPct<=1).length,mismatchesOver1Pct:compared.filter(x=>x.mismatchPct>1).length,missingChainPrice:rows.length-compared.length,averageMismatchPct:compared.length?compared.reduce((s,x)=>s+x.mismatchPct,0)/compared.length:null,apiZeroSwap:rows.filter(x=>x.apiSwapCount===0).length,chainZeroSwapsInWindow:rows.filter(x=>x.chainSwapCountInLast100k===0).length,apiAndChainEventTimeWithin60s:rows.filter(x=>x.apiVsChainEventSeconds!=null&&x.apiVsChainEventSeconds<=60).length,comparedEventTimes:rows.filter(x=>x.apiVsChainEventSeconds!=null).length,queryErrors:rows.filter(x=>x.queryErrors.swaps||x.queryErrors.blockTimestamp).length};
+ return{sampled:rows.length,withChainPrice:compared.length,matchingWithin1Pct:compared.filter(x=>x.mismatchPct<=1).length,mismatchesOver1Pct:compared.filter(x=>x.mismatchPct>1).length,missingChainPrice:rows.length-compared.length,averageMismatchPct:compared.length?compared.reduce((s,x)=>s+x.mismatchPct,0)/compared.length:null,apiZeroSwap:rows.filter(x=>x.apiSwapCount===0).length,chainZeroSwapsInWindow:rows.filter(x=>x.chainSwapCountInLast100k===0).length,apiAndChainEventTimeWithin60s:rows.filter(x=>x.apiVsChainEventSeconds!=null&&x.apiVsChainEventSeconds<=60).length,comparedEventTimes:rows.filter(x=>x.apiVsChainEventSeconds!=null).length,queryErrors:rows.filter(x=>x.queryErrors.swaps||x.queryErrors.initialize||x.queryErrors.blockTimestamp).length};
 }
 report.summary={
  activeTrades:summarize(report.groups.activeTrades),

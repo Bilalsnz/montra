@@ -58,6 +58,34 @@ else{
  const errors=historyResults.filter(x=>x.error||x.httpStatus!==200);
  const montraLogs=successful.flatMap(x=>x.logs);
  montraLogs.sort((a,b)=>num(a.blockNumber)-num(b.blockNumber));
+
+ const hookCodeAtLatest=await rpc("eth_getCode",[MONTRA_HOOK,head.result]);
+ const hookCodeAtGenesis=await rpc("eth_getCode",[MONTRA_HOOK,"0x0"]);
+ const hookDeployment={
+  latestCodeHttpStatus:hookCodeAtLatest.httpStatus??null,
+  latestCodeBytes:typeof hookCodeAtLatest.result==="string"&&hookCodeAtLatest.result.startsWith("0x")?(hookCodeAtLatest.result.length-2)/2:null,
+  genesisCodeHttpStatus:hookCodeAtGenesis.httpStatus??null,
+  genesisCode:hookCodeAtGenesis.result??null,
+  error:hookCodeAtLatest.error||hookCodeAtGenesis.error||null
+ };
+ if(!hookDeployment.error&&typeof hookCodeAtLatest.result==="string"&&hookCodeAtLatest.result!=="0x"&&hookCodeAtGenesis.result==="0x"){
+  let low=0,high=latest,binaryError=null;
+  while(high-low>1){
+   const mid=Math.floor((low+high)/2);
+   const probe=await rpc("eth_getCode",[MONTRA_HOOK,hex(mid)]);
+   if(probe.error||typeof probe.result!=="string"){binaryError=probe.error||{message:"eth_getCode returned no bytecode string"};break;}
+   if(probe.result==="0x")low=mid;else high=mid;
+  }
+  hookDeployment.previousEmptyCodeBlock=low;
+  hookDeployment.firstCodeBlock=binaryError?null:high;
+  hookDeployment.firstCodeBytes=binaryError?null:(await rpc("eth_getCode",[MONTRA_HOOK,hex(high)])).result?.length>2?((await rpc("eth_getCode",[MONTRA_HOOK,hex(high)])).result.length-2)/2:0;
+  hookDeployment.binarySearchError=binaryError;
+  hookDeployment.scanStartBlock=Math.max(0,latest-2200000);
+  hookDeployment.historyScanCoversHookLifetime=!binaryError&&high>=hookDeployment.scanStartBlock;
+  hookDeployment.earliestMontraInitializeBlock=montraLogs.length?num(montraLogs[0].blockNumber):null;
+  hookDeployment.firstInitializeAtOrAfterDeployment=!binaryError&&montraLogs.length>0&&num(montraLogs[0].blockNumber)>=high;
+ }else if(!hookDeployment.error){hookDeployment.error="Hook bytecode was not present at latest or was already present at genesis; binary search was not run."}
+ report.tests.hookDeployment=hookDeployment;
  report.tests.historyCoverageProbe={windowSizeBlocks:100000,windowsAttempted:windows.length,windowsSucceeded:successful.length,windowsFailed:errors.length,scanScope:"latest 2,200,000 blocks plus genesis 0-99,999; not a full-chain scan",errors:errors.map(({range,httpStatus,error,elapsedMs})=>({range,httpStatus,error,elapsedMs})),totalMontraInitializeLogs:montraLogs.length,earliestMontraLaunchBlock:montraLogs.length?num(montraLogs[0].blockNumber):null,latestMontraLaunchBlock:montraLogs.length?num(montraLogs.at(-1).blockNumber):null,oldestWindowWithMontraLogs:[...historyResults].reverse().find(x=>x.montraHookMatches>0)?.range||null,windowResults:historyResults.map(({range,httpStatus,error,elapsedMs,montraHookMatches})=>({range,httpStatus,error,elapsedMs,montraHookMatches})),genesisRange:historyResults.find(x=>x.range.from===0)||null,latestWindow:historyResults[0]?{range:historyResults[0].range,montraHookMatches:historyResults[0].montraHookMatches}:null};
  const sample=montraLogs[0]||null;
  if(sample){

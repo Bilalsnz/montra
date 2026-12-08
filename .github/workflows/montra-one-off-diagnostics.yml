@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - ".github/workflows/montra-one-off-diagnostics.yml"
+      - "scripts/diagnose-elysium-rpc.mjs"
   workflow_dispatch:
 
 permissions:

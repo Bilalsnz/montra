@@ -16,7 +16,7 @@ async function rpc(method,params){
   finally{clearTimeout(timer)}
  }
 }
-const hex=n=>"0x"+BigInt(n).toString(16),num=v=>{if(v==null)return null;try{return Number(BigInt(v))}catch{return null}};
+const hex=n=>"0x"+BigInt(n).toString(16),num=v=>{if(typeof v==="number")return v;if(typeof v==="bigint")return Number(v);if(typeof v!=="string"||!(/^(0x[0-9a-f]+|[0-9]+)$/i.test(v)))return null;try{return Number(BigInt(v))}catch{return null}};
 const word=(data,index)=>data?.slice(2+64*index,2+64*(index+1))||"";
 function priceFromSqrt(log,token){
  const quote=token.quote||{},qa=String(quote.address||"0x0000000000000000000000000000000000000000").toLowerCase(),ta=String(token.address).toLowerCase();
@@ -70,22 +70,30 @@ const [newest,market]=await Promise.all([readTokens("new"),readTokens("trending"
 report.api={newestFetchedAt:newest.envelope.fetchedAt||null,marketFetchedAt:market.envelope.fetchedAt||null,upstreamHost:newest.envelope.upstreamHost||market.envelope.upstreamHost||null,newestRecords:newest.tokens.length,marketRecords:market.tokens.length};
 const headResponse=await rpc("eth_blockNumber",[]);
 if(!headResponse.result)throw new Error("RPC did not return the current block: "+JSON.stringify(headResponse.error));
+if(typeof headResponse.result!=="string"||!/^0x[0-9a-f]+$/i.test(headResponse.result))throw new Error("RPC returned an invalid eth_blockNumber result: "+JSON.stringify({result:headResponse.result,error:headResponse.error}));
 const head=num(headResponse.result),from=Math.max(0,head-99999);
 report.rpcHead=head;report.queryRange={from,to:head,blocks:head-from+1};
 const cluster=market.tokens.filter(t=>Number(t.marketCapUsd)>=2000&&Number(t.marketCapUsd)<=2600&&Number(t.swaps)>0&&t.address&&t.poolId&&t.price!=null);
 const active=[...cluster];
 for(const token of market.tokens.filter(t=>Number(t.swaps)>0&&!active.some(x=>x.address===t.address)).sort((a,b)=>Math.abs(Number(a.marketCapUsd)-2500)-Math.abs(Number(b.marketCapUsd)-2500))){if(active.length>=20)break;if(token.address&&token.poolId&&token.price!=null)active.push(token);}
-const untraded=newest.tokens.filter(t=>Number(t.swaps)===0&&!t.lastTradeAt&&t.address&&t.poolId&&t.price!=null).slice(0,20);
+const untraded=newest.tokens.filter(t=>Number(t.swaps)===0&&!t.lastTradeAt&&t.address&&t.poolId&&t.price!=null).slice(0,10);
 async function group(tokens,kind){
  const out=new Array(tokens.length);let cursor=0;
  async function worker(){while(true){const i=cursor++;if(i>=tokens.length)return;out[i]=await inspect(tokens[i],head,from,kind);}}
- await Promise.all(Array.from({length:2},worker));return out;
+ await Promise.all(Array.from({length:1},worker));return out;
 }
-report.groups.activeTrades=await group(active.slice(0,20),"active");
+report.groups.activeTrades=await group(active.slice(0,10),"active");
 report.groups.noTradeYet=await group(untraded,"untraded");
 function summarize(rows){
  const compared=rows.filter(x=>x.poolPriceQuote!=null&&x.apiPriceQuote>0&&x.mismatchPct!=null);
  return{sampled:rows.length,withChainPrice:compared.length,matchingWithin1Pct:compared.filter(x=>x.mismatchPct<=1).length,mismatchesOver1Pct:compared.filter(x=>x.mismatchPct>1).length,missingChainPrice:rows.length-compared.length,averageMismatchPct:compared.length?compared.reduce((s,x)=>s+x.mismatchPct,0)/compared.length:null,apiZeroSwap:rows.filter(x=>x.apiSwapCount===0).length,chainZeroSwapsInWindow:rows.filter(x=>x.chainSwapCountInLast100k===0).length,apiAndChainEventTimeWithin60s:rows.filter(x=>x.apiVsChainEventSeconds!=null&&x.apiVsChainEventSeconds<=60).length,comparedEventTimes:rows.filter(x=>x.apiVsChainEventSeconds!=null).length,queryErrors:rows.filter(x=>x.queryErrors.swaps||x.queryErrors.blockTimestamp).length};
 }
-report.summary={activeTrades:summarize(report.groups.activeTrades),noTradeYet:summarize(report.groups.noTradeYet)};
+report.summary={
+ activeTrades:summarize(report.groups.activeTrades),
+ noTradeYet:{
+  ...summarize(report.groups.noTradeYet),
+  confirmedNoTradeOnChain:report.groups.noTradeYet.filter(x=>x.apiSwapCount===0&&x.chainSwapCountInLast100k===0&&!x.queryErrors.swaps&&!x.queryErrors.initialize).length,
+  openingPriceMatchesWithin1Pct:report.groups.noTradeYet.filter(x=>x.poolPriceQuote!=null&&x.mismatchPct!=null&&x.mismatchPct<=1).length
+ }
+};
 console.log(JSON.stringify(report,null,2));

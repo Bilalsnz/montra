@@ -37,7 +37,7 @@ test("prompt prohibits fabricated facts and community-consensus claims", () => {
   const prompt = handler._buildPrompt({date:"2026-12-07",coverage:{caveat:"not all of X"},marketCaveat:"No history"}, "full");
   assert.match(prompt,/Never use outside knowledge or invent/);
   assert.match(prompt,/not all of X/);
-  assert.match(prompt,/Do not infer movers/);
+  assert.match(prompt,/do not infer movers/i);
 });
 
 test("extracts final Interactions API text only", () => {

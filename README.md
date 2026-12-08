@@ -39,10 +39,11 @@ Research and source notes: [DATA_SOURCES.md](DATA_SOURCES.md)
 Not affiliated with Montra.
 
 
-## Montra Post Studio
+## The Daily Signal
 
-- AI-assisted, editable Montra and Elysium post drafts; no automatic publishing.
-- One draft per generation, with short, medium, and long length controls and selectable post styles/voice.
-- Four generations per rolling hour are enforced in the browser for the MVP. This is not account-level identity; clearing browser storage or switching devices can reset the local counter. The API also applies a best-effort per-IP safety limit.
-- Optional latest market context is fetched from the allowlisted Montra public API. If it is unavailable, the draft is generated without live market claims and the UI labels that limitation.
-- Configure the Vercel environment variable `GEMINI_API_KEY` with a Google AI Studio Gemini API key to enable generation. The server uses the Gemini Interactions API with `gemini-3.5-flash-lite`; the key is used only by the serverless API route and is never sent to the browser. Without it, Post Studio reports that setup is required.
+- Replaces post drafting with a Gemini-powered recap of the previous UTC calendar day across Montra and Elysium.
+- Uses the collected X Pulse snapshot, separating Montra official posts, community original posts, and replies. X Pulse is a partial public-data sample, not all of X; reply fallback is disclosed and never treated as community consensus.
+- Daily market snapshots are collected shortly after 00:00 UTC and stored under `data/daily-market/YYYY-MM-DD.json`. Comparisons are made only when both dated snapshots exist and share comparable token identifiers/fields. Rolling 24h API metrics are not described as exact calendar-day totals.
+- Historical daily market data starts collecting when the workflow first runs; earlier dates are not backfilled. The recap states when a baseline is unavailable.
+- Formats: Full recap, Quick brief, X thread, and Market edition. Nothing is auto-published.
+- Configure `GEMINI_API_KEY` in Vercel. The server uses the Gemini Interactions API with `gemini-3.5-flash-lite`; the key stays server-side. The endpoint has a best-effort per-IP daily limit.

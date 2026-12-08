@@ -68,7 +68,7 @@ function normalize(t){
     quoteSymbol:t.quote?.symbol||"",change:toNum(t.change24hPct),
     marketCapUsd:toNum(t.marketCapUsd),marketCap:toNum(t.marketCap),
     volume24hUsd:toNum(t.volume24hUsd),volume24h:toNum(t.volume24h),
-    holders:toNum(t.holders),swaps:toNum(t.swaps),stage:t.graduation?.stage||""
+    holders:toNum(t.holders),swaps:toNum(t.swaps),lastTradeAt:t.lastTradeAt||null,stage:t.graduation?.stage||""
   };
 }
 function renderMarkets(){
@@ -86,7 +86,8 @@ function renderMarkets(){
   }else{
     body.innerHTML=rows.map(t=>{
       const avatar=t.imageUrl?'<img src="'+esc(t.imageUrl)+'" alt="" loading="lazy">':esc(t.symbol.slice(0,1));
-      const p=t.priceUsd!==null?"$"+price(t.priceUsd):(t.price!==null?price(t.price)+" "+esc(t.quoteSymbol):"—");
+      const noTrades=t.swaps===0&&!t.lastTradeAt;
+      const p=noTrades?'<span class="no-trades">No trades yet</span>':(t.priceUsd!==null?"$"+price(t.priceUsd):(t.price!==null?price(t.price)+" "+esc(t.quoteSymbol):"—"));
       const cap=t.marketCapUsd!==null?usd(t.marketCapUsd):usd(t.marketCap);
       const vol=t.volume24hUsd!==null?usd(t.volume24hUsd):"—";
       const change=t.change===null?"—":(t.change>0?"+":"")+t.change.toFixed(2)+"%";

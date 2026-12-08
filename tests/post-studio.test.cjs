@@ -21,3 +21,24 @@ test("prompt includes only supplied market context", () => {
   assert.match(prompt, /2026-12-08/);
   assert.match(prompt, /Montra public API/);
 });
+
+
+test("uses the current Gemini Flash-Lite model", () => {
+  assert.equal(handler._model, "gemini-3.5-flash-lite");
+});
+
+test("extracts final text from Interactions API model_output steps", () => {
+  const draft = handler._extractDraft({
+    status: "completed",
+    steps: [
+      { type: "thought", summary: [{ type: "text", text: "internal summary" }] },
+      { type: "model_output", content: [{ type: "text", text: "A useful Montra " }, { type: "text", text: "update." }] }
+    ]
+  });
+  assert.equal(draft, "A useful Montra update.");
+});
+
+test("supports output_text and rejects missing model output", () => {
+  assert.equal(handler._extractDraft({ output_text: "  Ready to post.  " }), "Ready to post.");
+  assert.equal(handler._extractDraft({ status: "completed", steps: [{ type: "thought" }] }), "");
+});

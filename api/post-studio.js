@@ -1,4 +1,6 @@
 const API_ORIGINS = ["https://api.montramarkets.xyz", "https://api.montraxyz.com"];
+const GEMINI_MODEL = "gemini-3.5-flash-lite";
+const GEMINI_INTERACTIONS_URL = "https://generativelanguage.googleapis.com/v1beta/interactions";
 const HOUR = 60 * 60 * 1000;
 const ipWindows = new Map();
 
@@ -46,6 +48,17 @@ function buildPrompt(input, marketData) {
     "Latest Montra market snapshot (may be unavailable or incomplete): " + (marketData ? JSON.stringify(marketData).slice(0, 9000) : "Not available. Do not invent current market facts.")
   ].join("\n\n");
 }
+function extractDraft(payload) {
+  if (typeof payload?.output_text === "string" && payload.output_text.trim()) return payload.output_text.trim();
+  const steps = Array.isArray(payload?.steps) ? payload.steps : [];
+  return steps
+    .filter(step => step?.type === "model_output")
+    .flatMap(step => Array.isArray(step.content) ? step.content : [])
+    .filter(part => part?.type === "text" && typeof part.text === "string")
+    .map(part => part.text)
+    .join("")
+    .trim();
+}
 async function fetchMarketContext() {
   for (const origin of API_ORIGINS) {
     const controller = new AbortController();
@@ -84,13 +97,19 @@ module.exports = async function handler(req, res) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 25000);
   try {
-    const response = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent", {
+    const response = await fetch(GEMINI_INTERACTIONS_URL, {
       method: "POST",
       headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
       signal: controller.signal,
       body: JSON.stringify({
-        contents: [{ role: "user", parts: [{ text: buildPrompt(input, marketData) }] }],
-        generationConfig: { temperature: 0.85, maxOutputTokens: input.length === "long" ? 850 : 500 }
+        model: GEMINI_MODEL,
+        input: buildPrompt(input, marketData),
+        store: false,
+        generation_config: {
+          temperature: 0.85,
+          max_output_tokens: input.length === "long" ? 1400 : 900,
+          thinking_level: "minimal"
+        }
       })
     });
     const payload = await response.json().catch(() => null);
@@ -98,13 +117,22 @@ module.exports = async function handler(req, res) {
       const message = payload?.error?.message || "The AI provider could not generate a draft.";
       return json(res, response.status === 429 ? 429 : 502, { error: message });
     }
-    const draft = (payload?.candidates?.[0]?.content?.parts || []).map(part => part.text || "").join("").trim();
-    if (!draft) return json(res, 502, { error: "The AI provider returned an empty draft. Please try again." });
-    return json(res, 200, { draft, marketContextUsed: !!marketData, marketFetchedAt: marketData?.fetchedAt || null, model: "gemini-2.5-flash" });
+    if (payload?.status === "incomplete") {
+      return json(res, 502, { error: "Gemini stopped before completing the draft. Please try again." });
+    }
+    if (payload?.status === "failed") {
+      const message = payload?.error?.message || payload?.errors?.[0]?.message || "Gemini could not complete the draft.";
+      return json(res, 502, { error: message });
+    }
+    const draft = extractDraft(payload);
+    if (!draft) return json(res, 502, { error: "Gemini returned no draft text. Please try again." });
+    return json(res, 200, { draft, marketContextUsed: !!marketData, marketFetchedAt: marketData?.fetchedAt || null, model: GEMINI_MODEL });
   } catch (error) {
     return json(res, error.name === "AbortError" ? 504 : 502, { error: error.name === "AbortError" ? "Draft generation timed out. Try again." : "Could not reach the AI provider." });
   } finally { clearTimeout(timer); }
 };
 module.exports._validate = validate;
 module.exports._buildPrompt = buildPrompt;
+module.exports._extractDraft = extractDraft;
+module.exports._model = GEMINI_MODEL;
 module.exports._resetRateLimits = () => ipWindows.clear();

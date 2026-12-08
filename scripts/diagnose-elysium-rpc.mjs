@@ -31,7 +31,8 @@ else{
  report.tests.recentInitialize={requestedBlocks:10000,...brief(recent),montraHookMatches:recentMontra.length,mostCommonIndexedCurrency:quote,currencyFrequency:currencies.get(quote)||0};
  const indexed=topicAddress(quote);
  const windows=[];
- for(let end=latest;end>=0;end-=100000){const from=Math.max(0,end-99999);windows.push({from,to:end,blocks:end-from+1});}
+ for(let i=0;i<20;i++){const to=latest-i*100000;const from=Math.max(0,to-99999);if(to>=from)windows.push({from,to,blocks:to-from+1});}
+ if(!windows.some(w=>w.from===0))windows.push({from:0,to:99999,blocks:100000});
  const historyResults=new Array(windows.length);
  let cursor=0;
  async function worker(){while(true){const i=cursor++;if(i>=windows.length)return;const w=windows[i];const result=await rpc("eth_getLogs",[{address:POOL_MANAGER,topics:[INITIALIZE,null,indexed],fromBlock:hex(w.from),toBlock:hex(w.to)}]);const montra=hookMatches(result.result);historyResults[i]={range:w,...brief(result),montraHookMatches:montra.length,earliestMontraBlock:montra.length?Math.min(...montra.map(x=>num(x.blockNumber))):null,latestMontraBlock:montra.length?Math.max(...montra.map(x=>num(x.blockNumber))):null,logs:montra};}}
@@ -40,7 +41,7 @@ else{
  const errors=historyResults.filter(x=>x.error||x.httpStatus!==200);
  const montraLogs=successful.flatMap(x=>x.logs);
  montraLogs.sort((a,b)=>num(a.blockNumber)-num(b.blockNumber));
- report.tests.fullHistoryScan={windowSizeBlocks:100000,windowsAttempted:windows.length,windowsSucceeded:successful.length,windowsFailed:errors.length,errors:errors.slice(0,10).map(({range,httpStatus,error,elapsedMs})=>({range,httpStatus,error,elapsedMs})),totalMontraInitializeLogs:montraLogs.length,earliestMontraLaunchBlock:montraLogs.length?num(montraLogs[0].blockNumber):null,latestMontraLaunchBlock:montraLogs.length?num(montraLogs.at(-1).blockNumber):null,oldestWindowWithMontraLogs:historyResults.find(x=>x.montraHookMatches>0)?.range||null,latestWindow:historyResults.at(0)?{range:historyResults[0].range,montraHookMatches:historyResults[0].montraHookMatches}:null};
+ report.tests.historyCoverageProbe={windowSizeBlocks:100000,windowsAttempted:windows.length,windowsSucceeded:successful.length,windowsFailed:errors.length,scanScope:"latest 2,000,000 blocks plus genesis 0-99,999; not a full-chain scan",errors:errors.slice(0,10).map(({range,httpStatus,error,elapsedMs})=>({range,httpStatus,error,elapsedMs})),totalMontraInitializeLogs:montraLogs.length,earliestMontraLaunchBlock:montraLogs.length?num(montraLogs[0].blockNumber):null,latestMontraLaunchBlock:montraLogs.length?num(montraLogs.at(-1).blockNumber):null,oldestWindowWithMontraLogs:historyResults.find(x=>x.montraHookMatches>0)?.range||null,latestWindow:historyResults[0]?{range:historyResults[0].range,montraHookMatches:historyResults[0].montraHookMatches}:null};
  const sample=montraLogs[0]||null;
  if(sample){
   const poolId=sample.topics[1],launchBlock=num(sample.blockNumber),swapTo=Math.min(latest,launchBlock+99999);

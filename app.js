@@ -301,111 +301,6 @@ async function lookupWallet(){
 }
 
 
-const X_PULSE_URL="/data/x-pulse.json";
-let xPulseTimer=null;
-function formatXAge(value){const date=new Date(value);if(!Number.isFinite(date.getTime()))return "TIME UNKNOWN";const minutes=Math.max(0,Math.floor((Date.now()-date.getTime())/60000));return minutes<60?minutes+"m ago":minutes<1440?Math.floor(minutes/60)+"h ago":Math.floor(minutes/1440)+"d ago";}
-function renderXPulse(data){
-  const root=$("#xPulseFeed");if(!root)return;
-  const posts=Array.isArray(data?.posts)?data.posts:[];
-  const updated=data?.retrievedAt?new Date(data.retrievedAt):null;
-  $("#xScanUpdated").textContent=updated&&Number.isFinite(updated.getTime())?"LAST SCAN · "+updated.toLocaleString():"NO VERIFIED SCAN YET";
-  $("#xPostTotal").textContent=posts.length+" POSTS · "+(data?.windowHours||72)+"H WINDOW";
-  $("#xScanStatus").textContent=data?.scanMode==="official-account-replies-fallback"?"REPLY FALLBACK":data?.status==="partial"?"PARTIAL SCAN":data?.status==="ok"?"HOURLY SCAN":"SCAN UNAVAILABLE";
-  $("#xScanStatus").classList.toggle("x-scan-warning",data?.status!=="ok");
-  if(!posts.length){root.innerHTML='<div class="empty-state">'+(data?.message?esc(data.message):"No matching public posts in the current scan window.")+'</div>';return;}
-  root.innerHTML=posts.slice(0,30).map(post=>{
-    const handle=String(post.handle||"").replace(/^@/,"");
-    const author=esc(post.author||handle||"X user");
-    const url=validXPostUrl(post.url)?post.url:"https://x.com/"+encodeURIComponent(handle);
-    const metrics=[post.replies!=null?count(post.replies)+" replies":null,post.reposts!=null?count(post.reposts)+" reposts":null,post.likes!=null?count(post.likes)+" likes":null].filter(Boolean).join(" · ");
-    const context=post.kind==="community-reply"&&post.conversationRoot?'<small class="x-context-label">THREAD ROOT · '+esc(post.conversationRoot.slice(0,115))+(validXPostUrl(post.conversationRootUrl)?' <a href="'+esc(post.conversationRootUrl)+'" target="_blank" rel="noopener noreferrer">open ↗</a>':"")+'</small>':"";
-    return '<article class="x-post-card"><div class="x-post-top"><b>'+author+'</b><span>@'+esc(handle||"unknown")+'</span><time>'+esc(formatXAge(post.createdAt))+'</time></div>'+context+'<p>'+esc(post.text||"")+'</p><div class="x-post-bottom"><span>'+esc(metrics||"Public post")+'</span><a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">View on X ↗</a></div></article>';
-  }).join("");
-}
-async function loadXPulse(){
-  const root=$("#xPulseFeed");if(!root)return;
-  const button=$("#xPulseRefresh");if(button)button.disabled=true;
-  try{
-    const response=await fetch(X_PULSE_URL+"?v="+Date.now(),{headers:{Accept:"application/json"},cache:"no-store"});
-    if(!response.ok)throw new Error("Hourly X scan is not published yet (HTTP "+response.status+").");
-    const data=await response.json();
-    if(!data||!Array.isArray(data.posts))throw new Error("X scan returned an invalid snapshot.");
-    renderXPulse(data);
-  }catch(error){
-    if(root.querySelector(".empty-state"))root.innerHTML='<div class="empty-state">'+esc(error.message||"X Pulse data is temporarily unavailable.")+'</div>';
-    $("#xScanStatus").textContent="SCAN UNAVAILABLE";
-  }finally{if(button)button.disabled=false;}
-}
-
-const X_POSTS_KEY="montra-radar:x-posts:v1";
-function readSavedXPosts(){try{const rows=JSON.parse(localStorage.getItem(X_POSTS_KEY)||"[]");return Array.isArray(rows)?rows.filter(x=>x&&x.url):[];}catch{return [];}}
-let savedXPosts=readSavedXPosts();
-function validXPostUrl(value){try{const url=new URL(value);return ["x.com","www.x.com","twitter.com","www.twitter.com"].includes(url.hostname)&&/\/status\/\d+/.test(url.pathname);}catch{return false;}}
-function renderSavedXPosts(){
-  const root=$("#xSavedPosts"),badge=$("#xSavedCount");if(!root)return;
-  if(badge)badge.textContent=savedXPosts.length+" SAVED";
-  root.innerHTML=savedXPosts.length?savedXPosts.map((post,index)=>'<article class="x-saved-item"><div><b>'+esc(post.topic||"Montra discussion")+'</b><span>'+esc(new Date(post.savedAt).toLocaleString())+'</span><a href="'+esc(post.url)+'" target="_blank" rel="noopener noreferrer">'+esc(post.url)+'</a></div><button type="button" data-remove-x-post="'+index+'" aria-label="Remove saved post">×</button></article>').join(""):'<div class="empty-state">No saved posts yet. Add a useful public X post above.</div>';
-  root.querySelectorAll("[data-remove-x-post]").forEach(button=>button.addEventListener("click",()=>{savedXPosts.splice(Number(button.dataset.removeXPost),1);localStorage.setItem(X_POSTS_KEY,JSON.stringify(savedXPosts));renderSavedXPosts();}));
-}
-function shareMarketToken(address){
-  const token=markets.find(item=>String(item.address).toLowerCase()===String(address).toLowerCase());if(!token)return;
-  const market=token.priceUsd!==null?"Price $"+price(token.priceUsd):"Montra market";
-  const text="Tracking "+token.symbol+" on Montra: "+market+". Explore the market on Montra Radar.";
-  const url="https://x.com/intent/post?text="+encodeURIComponent(text)+"&url="+encodeURIComponent("https://montra-radar.vercel.app/#markets");
-  window.open(url,"_blank","noopener,noreferrer");
-}
-function initXPulse(){
-  renderSavedXPosts();loadXPulse();xPulseTimer=setInterval(loadXPulse,5*60*1000);
-  $("#xPulseRefresh")?.addEventListener("click",loadXPulse);
-  $("#xCustomSearch")?.addEventListener("submit",event=>{event.preventDefault();const query=$("#xSearchInput").value.trim();if(!query)return;window.open("https://x.com/search?q="+encodeURIComponent(query)+"&src=typed_query","_blank","noopener,noreferrer");});
-  $("#xPostForm")?.addEventListener("submit",event=>{
-    event.preventDefault();const input=$("#xPostUrl"),url=input.value.trim(),topic=$("#xPostToken").value.trim();
-    if(!validXPostUrl(url)){toast("Enter a public X or Twitter status URL.");return;}
-    if(savedXPosts.some(post=>post.url===url)){toast("That post is already in your reading list.");return;}
-    savedXPosts.unshift({url,topic,savedAt:Date.now()});savedXPosts=savedXPosts.slice(0,50);
-    try{localStorage.setItem(X_POSTS_KEY,JSON.stringify(savedXPosts));}catch{toast("Browser storage is full; post could not be saved.");return;}
-    input.value="";$("#xPostToken").value="";renderSavedXPosts();toast("X post saved to your personal reading list.");
-  });
-}
-
-
-const CAMPAIGNS_URL="/data/campaigns.json";
-let campaignFilter="all",campaignRows=[];
-function campaignStatus(campaign){
-  if(campaign.status==="announced")return "announced";
-  if(campaign.endDate){
-    const end=new Date(campaign.endDate+"T23:59:59Z");
-    if(Number.isFinite(end.getTime())&&end<Date.now())return "ended";
-  }
-  return campaign.status==="live"?"live":"upcoming";
-}
-function renderCampaigns(){
-  const root=$("#campaignGrid");if(!root)return;
-  const rows=campaignRows.filter(c=>campaignFilter==="all"?(campaignStatus(c)!=="ended"):campaignStatus(c)===campaignFilter);
-  const live=campaignRows.filter(c=>campaignStatus(c)==="live").length;
-  const countLabel=$("#campaignLiveCount");if(countLabel)countLabel.textContent=live+" live campaign"+(live===1?"":"s")+" · "+campaignRows.length+" tracked";
-  if(!rows.length){root.innerHTML='<div class="panel campaign-empty">No '+(campaignFilter==="live"?"live":campaignFilter)+' campaigns are currently listed. Check back after the next verified announcement.</div>';return;}
-  root.innerHTML=rows.map(c=>{
-    const status=campaignStatus(c),badge=status==="live"?"LIVE NOW":status==="announced"?"ANNOUNCED":"UPCOMING";
-    const deadline=c.endDate?"Ends "+new Date(c.endDate+"T00:00:00Z").toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"}):"No announced end date";
-    const tags=(c.tags||[]).map(tag=>'<span>'+esc(tag)+'</span>').join("");
-    const sourceMeta=c.sourceCheck?.status==="ok"&&c.sourceCheck.fetchedAt
-      ?"SOURCE CHECKED · "+new Date(c.sourceCheck.fetchedAt).toLocaleString()+(c.sourceCheck.rulesVersion?" · RULES v"+esc(c.sourceCheck.rulesVersion):"")
-      :(c.id==="montra-season-2"?"SOURCE UNAVAILABLE":"CURATED LISTING · VERIFY WITH ORGANIZER");
-    return '<article class="campaign-card '+(status==="live"?"campaign-is-live":"")+'"><div class="campaign-card-top"><span class="campaign-ecosystem '+(c.ecosystem==="Elysium"?"elysium":"montra")+'">'+esc(c.ecosystem)+'</span><span class="campaign-status '+status+'">'+badge+'</span></div><div class="campaign-type">'+esc(c.type||"ECOSYSTEM PROGRAMME")+'</div><h3>'+esc(c.title)+'</h3><p class="campaign-description">'+esc(c.description)+'</p><div class="campaign-meta"><span>◷ '+esc(deadline)+'</span><span>↗ '+esc(c.requirement||"See published rules")+'</span></div><div class="campaign-tags">'+tags+'</div><div class="campaign-card-bottom"><span class="campaign-verified">'+esc(sourceMeta)+'</span><a href="'+esc(c.url)+'" target="_blank" rel="noopener noreferrer">'+esc(c.cta||"View campaign")+' ↗</a></div></article>';
-  }).join("");
-}
-async function loadCampaigns(){
-  const root=$("#campaignGrid");if(!root)return;
-  try{
-    const response=await fetch(CAMPAIGNS_URL+"?v="+Date.now(),{headers:{Accept:"application/json"},cache:"no-store"});
-    if(!response.ok)throw new Error("Campaign list unavailable (HTTP "+response.status+").");
-    const data=await response.json();
-    if(!Array.isArray(data.campaigns))throw new Error("Campaign list format is invalid.");
-    campaignRows=data.campaigns.filter(c=>c&&c.title&&c.ecosystem&&c.url&&/^https:\/\//i.test(c.url));
-    renderCampaigns();
-  }catch(error){root.innerHTML='<div class="panel campaign-empty"><b>Campaign feed unavailable.</b><br>'+esc(error.message)+' The rest of Montra Radar is unaffected.</div>';}
-}
 function initCampaigns(){
   loadCampaigns();
   document.querySelectorAll("[data-campaign-filter]").forEach(button=>button.addEventListener("click",()=>{
@@ -415,7 +310,7 @@ function initCampaigns(){
 }
 
 function init(){
-  initCampaigns();renderArchive();renderPoints();renderFeed();renderMarkets();initXPulse();
+  initCampaigns();renderArchive();renderPoints();renderFeed();renderMarkets();
   document.querySelectorAll("[data-market-tab]").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("[data-market-tab]").forEach(x=>x.classList.toggle("active",x===b));marketTab=b.dataset.marketTab;renderMarkets();}));
   $("#marketSearch").addEventListener("input",renderMarkets);
   document.querySelectorAll("[data-feed-filter]").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("[data-feed-filter]").forEach(x=>x.classList.toggle("active",x===b));feedFilter=b.dataset.feedFilter;renderFeed();}));
@@ -428,6 +323,6 @@ function init(){
   document.addEventListener("visibilitychange",()=>{if(document.hidden){if(stream){stream.close();stream=null;}if(streamRetryTimer){clearTimeout(streamRetryTimer);streamRetryTimer=null;}stopFeedPolling();setFeedStatus("offline");}else{refresh();connectStream();}});
   window.addEventListener("online",()=>{refresh();connectStream();});
   window.addEventListener("offline",()=>{if(stream){stream.close();stream=null;}stopFeedPolling();setFeedStatus("offline");});
-  window.addEventListener("beforeunload",()=>{clearInterval(pollTimer);clearInterval(xPulseTimer);stopStream();});
+  window.addEventListener("beforeunload",()=>{clearInterval(pollTimer);stopStream();});
 }
 document.addEventListener("DOMContentLoaded",init);

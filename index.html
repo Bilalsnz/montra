@@ -48,7 +48,7 @@
   <header class="topbar">
     <a class="brand" href="#overview" aria-label="Montra Radar home"><span class="brand-mark">M<span>✳</span></span><span class="brand-name">MONTRA<span>RADAR</span></span></a>
     <nav class="main-nav" aria-label="Main navigation">
-      <a class="nav-link active" href="#overview">Overview</a><a class="nav-link" href="#markets">Markets</a><a class="nav-link" href="#campaigns">Campaigns</a><a class="nav-link" href="#xpulse">X Pulse</a><a class="nav-link" href="#post-studio">Post Studio</a><a class="nav-link" href="#archive">Top 10 archive</a><a class="nav-link" href="#points">Points intel</a><a class="nav-link" href="#discoverers">Discoverers</a>
+      <a class="nav-link active" href="#overview">Overview</a><a class="nav-link" href="#markets">Markets</a><a class="nav-link" href="#campaigns">Campaigns</a><a class="nav-link" href="#xpulse">X Pulse</a><a class="nav-link" href="#daily-signal">Daily Signal</a><a class="nav-link" href="#archive">Top 10 archive</a><a class="nav-link" href="#points">Points intel</a><a class="nav-link" href="#discoverers">Discoverers</a>
     </nav>
     <div class="top-actions"><span class="network-pill"><i></i> ELYSIUM · 99901</span><button class="icon-btn" id="refreshBtn" aria-label="Refresh data" title="Refresh">↻</button><button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button></div>
   </header>
@@ -137,31 +137,26 @@
       <div class="x-disclaimer">Social posts are public context, not proof of demand or a recommendation. Scans may be incomplete when X search or the independent FxTwitter service is unavailable.</div>
     </section>
 
-    <section class="section-block" id="post-studio">
-      <div class="section-heading"><div><div class="section-kicker">04 / COMMUNITY CREATION</div><h2>Montra Post Studio<span class="heading-period">.</span></h2></div><div class="section-side">Turn real ecosystem context into thoughtful posts. Drafts are yours to edit — nothing is published automatically.</div></div>
-      <div class="panel post-studio-panel">
-        <div class="post-studio-intro"><div><span class="tiny-label">YOUR CONTENT ASSISTANT</span><h3>Make something worth sharing.</h3><p>Generate one original draft at a time, grounded in the latest available market snapshot when possible.</p></div><div class="post-studio-quota"><b id="postStudioRemaining">4</b><span>DRAFTS LEFT<br>THIS HOUR</span></div></div>
-        <form id="postStudioForm" class="post-studio-form">
-          <label for="postStudioTopic">WHAT SHOULD THE POST BE ABOUT?</label>
-          <textarea id="postStudioTopic" maxlength="500" rows="3" placeholder="e.g. Explain what today's Montra market activity might mean for new builders…" required></textarea>
-          <div class="post-studio-controls">
-            <label>FORMAT<select id="postStudioType"><option value="observation">Market observation</option><option value="education">Educational explainer</option><option value="ecosystem">Ecosystem update</option><option value="builder">Builder spotlight</option><option value="opinion">Personal perspective</option><option value="thread">Thread opener</option></select></label>
-            <label>LENGTH<select id="postStudioLength"><option value="short">Short · 40–70 words</option><option value="medium" selected>Medium · 90–140 words</option><option value="long">Long · 180–260 words</option></select></label>
-            <label>VOICE<select id="postStudioTone"><option value="natural">Natural and human</option><option value="analytical">Analytical</option><option value="enthusiastic">Enthusiastic, not hype</option><option value="curious">Curious and conversational</option></select></label>
-          </div>
-          <label class="post-studio-check"><input id="postStudioUseMarket" type="checkbox" checked> Use latest available Montra market snapshot</label>
-          <button id="postStudioGenerate" class="post-studio-generate" type="submit">✳ Generate draft <span>↗</span></button>
-          <div class="post-studio-status" id="postStudioStatus" role="status" aria-live="polite">4 drafts per hour on this browser. You review and publish everything yourself.</div>
-        </form>
-        <div class="post-studio-result" id="postStudioResult" hidden>
-          <div class="post-studio-result-head"><span class="tiny-label">YOUR DRAFT · EDIT BEFORE SHARING</span><span id="postStudioSource" class="post-studio-source">SOURCE CHECK</span></div>
-          <textarea id="postStudioOutput" rows="9" maxlength="3000" aria-label="Generated post draft"></textarea>
-          <div class="post-studio-result-actions"><span id="postStudioWordCount">0 words</span><div><button id="postStudioCopy" type="button">Copy draft</button><button id="postStudioClear" type="button">Clear</button></div></div>
+    <section class="section-block" id="daily-signal">
+      <div class="section-heading"><div><div class="section-kicker">04 / DAILY INTELLIGENCE</div><h2>The Daily Signal<span class="heading-period">.</span></h2></div><div class="section-side">What moved. What launched. What mattered across Montra and Elysium yesterday.</div></div>
+      <div class="panel daily-signal-panel">
+        <div class="daily-signal-top">
+          <div><span class="tiny-label">THE PREVIOUS DAY, IN CONTEXT</span><h3 id="dailySignalHeading">Yesterday in focus</h3><p>Gemini turns collected market snapshots and public ecosystem posts into a sourced daily briefing. It does not invent missing history.</p></div>
+          <div class="daily-signal-date"><span>EDITION DATE</span><b id="dailySignalDate">Loading…</b><small>00:00–23:59 UTC</small></div>
         </div>
-        <p class="post-studio-disclaimer">AI drafts can be wrong. Check every claim and source before posting. No auto-posting, fabricated metrics, guaranteed outcomes or engagement bait. The hourly browser limit is a lightweight MVP control, not verified account-level identity.</p>
+        <div class="daily-signal-controls">
+          <label for="dailySignalEdition">RECAP FORMAT<select id="dailySignalEdition"><option value="full">Full recap</option><option value="quick">Quick brief</option><option value="thread">X thread</option><option value="market">Market edition</option></select></label>
+          <button id="dailySignalGenerate" class="daily-signal-generate" type="button">✳ Generate yesterday’s recap <span>↗</span></button>
+        </div>
+        <div class="daily-signal-status" id="dailySignalStatus" role="status" aria-live="polite">Checking yesterday’s collected data…</div>
+        <div class="daily-signal-result" id="dailySignalResult" hidden>
+          <div class="daily-signal-result-head"><span class="tiny-label">THE DAILY SIGNAL · SOURCE-LED RECAP</span><span id="dailySignalSources" class="daily-signal-sources"></span></div>
+          <div id="dailySignalOutput" class="daily-signal-output" aria-live="polite"></div>
+          <div class="daily-signal-actions"><span id="dailySignalMeta">Generated from collected sources</span><button id="dailySignalCopy" type="button">Copy recap</button></div>
+        </div>
+        <p class="daily-signal-disclaimer">Coverage depends on collected public data. X Pulse may be incomplete and can include replies under Montra posts; it is not all of X. Daily market history begins collecting now and earlier dates are not backfilled. Missing data is reported as missing, never guessed.</p>
       </div>
     </section>
-
     <section class="two-col section-block" id="archive">
       <div>
         <div class="section-heading compact"><div><div class="section-kicker">04 / RANKINGS</div><h2>Top 10 archive<span class="heading-period">.</span></h2></div></div>
@@ -183,12 +178,12 @@
       <div class="panel feed-panel"><div class="feed-toolbar"><div class="feed-filters"><button class="feed-filter active" data-feed-filter="all">All activity</button><button class="feed-filter" data-feed-filter="launch">Launches</button><button class="feed-filter" data-feed-filter="market">Market moves</button><button class="feed-filter" data-feed-filter="volume">Volume</button></div><span class="badge badge-live" id="streamStatus"><i></i> CONNECTING TO STREAM</span></div><div id="feedRows" class="feed-list"></div><div class="panel-bottom"><span>SSE trade events when connected; labelled market changes while polling.</span><span class="source-label">CHECKING STREAM</span></div></div>
     </section>
 
-    <footer class="footer"><a class="brand footer-brand" href="#overview"><span class="brand-mark">M<span>✳</span></span><span class="brand-name">MONTRA<span>RADAR</span></span></a><span>Independent ecosystem intelligence by <a href="https://x.com/0x_primee" target="_blank" rel="noopener noreferrer">@0x_primee</a>.</span><a href="https://montramarkets.xyz/" target="_blank" rel="noreferrer">MONTRA MARKETS ↗</a></footer>
+    <footer class="footer"><a class="brand footer-brand" href="#overview"><span class="brand-mark">M<span>✳</span></span><span class="brand-name">MONTRA<span>RADAR</span></span></a><a href="https://montramarkets.xyz/" target="_blank" rel="noreferrer">MONTRA MARKETS ↗</a><div class="footer-credit"><span>INDEPENDENTLY BUILT BY</span><a href="https://x.com/0x_primee" target="_blank" rel="noopener noreferrer">@0x_primee ↗</a></div></footer>
   </main>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="/reliability.js" defer></script>
   <script src="/app.js" defer></script>
-  <script src="/post-studio.js" defer></script>
+  <script src="/daily-signal.js" defer></script>
   <script type="module">
     import { mountXPulse } from "/src/xpulse/XPulseCards.js";
     mountXPulse(document.getElementById("xpulse-cards"));

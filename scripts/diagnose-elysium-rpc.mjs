@@ -16,7 +16,7 @@ async function rpc(method,params){
   finally{clearTimeout(timer)}
  }
 }
-const hex=n=>"0x"+BigInt(n).toString(16),num=v=>v==null?null:Number(BigInt(v));
+const hex=n=>"0x"+BigInt(n).toString(16),num=v=>{if(v==null)return null;try{return Number(BigInt(v))}catch{return null}};
 const topicAddress=a=>"0x"+a.toLowerCase().replace(/^0x/,"").padStart(64,"0");
 const brief=r=>({httpStatus:r.httpStatus,elapsedMs:r.elapsedMs,retryAfter:r.retryAfter,error:r.error,raw:r.raw,count:Array.isArray(r.result)?r.result.length:null,firstBlock:Array.isArray(r.result)&&r.result.length?num(r.result[0].blockNumber):null,lastBlock:Array.isArray(r.result)&&r.result.length?num(r.result.at(-1).blockNumber):null});
 const hookMatches=logs=>Array.isArray(logs)?logs.filter(log=>{const word=log.data?.slice(2+64*2,2+64*3);return word&&("0x"+word.slice(-40)).toLowerCase()===MONTRA_HOOK}):[];

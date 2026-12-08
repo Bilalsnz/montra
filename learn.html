@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d1b">
+  <meta name="description" content="A beginner-friendly guide to Elysium, Montra, token launches, Uniswap v4 markets and onchain research.">
+  <title>Learn Elysium & Montra — Montra Radar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/learn.css">
+</head>
+<body>
+<header class="topbar learn-topbar">
+  <a class="brand" href="/"><span class="brand-mark">M<span>✳</span></span><span class="brand-name">MONTRA<span>RADAR</span></span></a>
+  <nav class="learn-nav"><a href="#start">Start here</a><a href="#elysium">Elysium</a><a href="#montra">Montra</a><a href="#markets">How markets work</a><a href="#glossary">Glossary</a></nav>
+  <a class="learn-back" href="/">← Radar</a>
+</header>
+<main class="learn-shell">
+  <section class="learn-hero" id="start">
+    <div class="learn-eyebrow"><i></i> THE ECOSYSTEM FIELD GUIDE · BEGINNER FRIENDLY</div>
+    <h1>New to <em>Elysium</em><br>or <em>Montra</em>? Start here.</h1>
+    <p class="learn-lede">A practical guide to the network, the launch platform, how tokens become markets, what the numbers mean, and how to explore without getting caught out.</p>
+    <div class="learn-hero-actions"><a class="learn-primary" href="#elysium">Understand the network ↓</a><a class="learn-secondary" href="/">Explore live Radar data ↗</a></div>
+    <div class="learn-facts"><div><b>99901</b><span>ELYSIUM CHAIN ID</span></div><div><b>HYPE</b><span>NATIVE GAS TOKEN</span></div><div><b>UNISWAP v4</b><span>MONTRA MARKET VENUE</span></div></div>
+  </section>
+
+  <section class="learn-section" id="elysium">
+    <div class="learn-section-head"><span>01 / THE NETWORK</span><h2>First, what is Elysium?</h2></div>
+    <div class="learn-feature-grid">
+      <article class="learn-feature learn-feature-main"><div class="learn-orbit">E</div><span class="learn-tag">THE FOUNDATION</span><h3>Elysium is the blockchain.</h3><p>Elysium is an EVM-compatible Layer 2 network in the Hyperliquid ecosystem. It is the onchain environment where applications, smart contracts, token launches and trades can run. Elysium settles to HyperEVM.</p><p>Think of it as the road system. Apps are the services built on top of it; tokens and transactions are activity taking place on that network.</p></article>
+      <article class="learn-fact-card"><span class="learn-tag">NETWORK BASICS</span><dl><div><dt>Network name</dt><dd>Elysium</dd></div><div><dt>Chain ID</dt><dd>99901</dd></div><div><dt>Gas currency</dt><dd>HYPE</dd></div><div><dt>Compatibility</dt><dd>EVM</dd></div></dl><a href="https://montralaunch.com/docs/rpc" target="_blank" rel="noopener">Network &amp; RPC guide ↗</a></article>
+    </div>
+    <div class="learn-note"><b>What is gas?</b><span>Gas is the network fee paid to process a transaction. On Elysium, that fee is paid in HYPE. It is separate from the amount of a token you buy or sell.</span></div>
+  </section>
+
+  <section class="learn-section" id="montra">
+    <div class="learn-section-head"><span>02 / THE APPLICATION</span><h2>Then, what is Montra?</h2></div>
+    <div class="learn-two-col">
+      <div><p class="learn-lede small">Montra is a token-launch and trading platform built on Elysium.</p><p>It gives creators a way to launch tokens and gives people a place to discover and trade the resulting markets. Montra is an application using Elysium; it is not the blockchain itself.</p><p>Montra's standard launch flow uses one transaction to create the token, establish its Uniswap v4 pool and seed that pool with liquidity. Trading can begin from the first block.</p></div>
+      <div class="learn-contrast"><div><span>ELYSIUM</span><b>The network</b><small>Processes and records onchain activity.</small></div><div class="contrast-arrow">↓ BUILT ON</div><div><span>MONTRA</span><b>The launch &amp; trading app</b><small>Creates token markets and makes them discoverable.</small></div></div>
+    </div>
+    <div class="learn-callout"><b>Important distinction</b><p>“Montra” can mean the platform, while <strong>MONTRA</strong> can also refer to the platform's own token. A token with the same name or ticker is not automatically the official one. Verify the official token marker and contract address through Montra's own documentation before relying on it.</p></div>
+  </section>
+
+  <section class="learn-section" id="markets">
+    <div class="learn-section-head"><span>03 / HOW A MARKET STARTS</span><h2>From token idea to live market.</h2></div>
+    <p class="learn-intro">A standard Montra launch is different from launchpads that start with a bonding curve and later migrate liquidity.</p>
+    <div class="learn-steps">
+      <article><span>01</span><div class="step-icon">✳</div><h3>Create</h3><p>The creator chooses the token details, quote asset and fee configuration.</p></article>
+      <article><span>02</span><div class="step-icon">◈</div><h3>Pool is created</h3><p>The launch transaction creates the token's own Uniswap v4 pool on Elysium.</p></article>
+      <article><span>03</span><div class="step-icon">⌁</div><h3>Liquidity is seeded</h3><p>The launch supply is placed into the pool as the initial liquidity position, subject to the launch hook's rules.</p></article>
+      <article><span>04</span><div class="step-icon">↗</div><h3>Trading begins</h3><p>Buy and sell activity in that pool determines the market price. The same pool continues; there is no later bonding-curve migration in this standard flow.</p></article>
+    </div>
+    <div class="learn-note"><b>Does “locked liquidity” mean no risk?</b><span>No. It describes the launch liquidity mechanism, not a guarantee that a token will hold value, have buyers, or be safe. Prices can fall sharply and tokens can become nearly worthless.</span></div>
+  </section>
+
+  <section class="learn-section" id="read-market">
+    <div class="learn-section-head"><span>04 / READ THE NUMBERS</span><h2>How to read a token market.</h2></div>
+    <div class="learn-gloss-grid">
+      <article><b>Price</b><p>The latest pool price. If a pool has never traded, its displayed opening price is not evidence of market demand.</p></article>
+      <article><b>Market cap</b><p>A valuation estimate based on price and token supply. Check how the data provider defines supply and whether the figure is fully diluted.</p></article>
+      <article><b>Volume</b><p>The value traded during a stated time window. A rolling 24-hour figure is not automatically the same as a UTC calendar day's total.</p></article>
+      <article><b>Liquidity</b><p>Assets available in the pool to facilitate swaps. Thin liquidity can mean larger price impact and more volatile execution.</p></article>
+      <article><b>Holders</b><p>Addresses holding a token, as counted by the data source. One address is not necessarily one person.</p></article>
+      <article><b>Quote asset</b><p>The asset paired with the token in its pool, such as HYPE or another supported asset. It affects how the price is expressed.</p></article>
+    </div>
+  </section>
+
+  <section class="learn-section" id="radar">
+    <div class="learn-section-head"><span>05 / USING THIS SITE</span><h2>What Montra Radar is for.</h2></div>
+    <div class="learn-radar-grid">
+      <article><span>MARKET PULSE</span><h3>See what is trading</h3><p>Compare indexed tokens, price, volume, market cap and holders. Treat each figure according to its source and timestamp.</p></article>
+      <article><span>CAMPAIGN RADAR</span><h3>Find opportunities</h3><p>Review listed campaigns and verify eligibility, dates and terms on the organizer's own page.</p></article>
+      <article><span>X PULSE</span><h3>Follow public discussion</h3><p>Discover a sample of public posts. Scans can be incomplete and are not a measure of total community sentiment.</p></article>
+      <article><span>DAILY SIGNAL</span><h3>Understand what changed</h3><p>Read source-led recaps. Historical comparisons only become possible when dated snapshots exist.</p></article>
+    </div>
+    <div class="learn-note"><b>Radar is independent.</b><span>It is a read-only research and discovery tool. It is not the Montra platform, does not execute trades, does not connect or sign with your wallet, and does not endorse tokens.</span></div>
+  </section>
+
+  <section class="learn-section" id="safety">
+    <div class="learn-section-head"><span>06 / BEFORE YOU CONNECT OR TRADE</span><h2>Stay curious. Verify first.</h2></div>
+    <div class="learn-safety">
+      <div><b>Check the network</b><p>Confirm Elysium and chain ID 99901 in your wallet before signing anything.</p></div>
+      <div><b>Check the exact token</b><p>Names, tickers, images and social links can be copied. Verify the contract address from an official source.</p></div>
+      <div><b>Understand fees</b><p>Review the pool fee and network gas before confirming a swap. Different pools can have different fee tiers.</p></div>
+      <div><b>Understand the risk</b><p>New tokens are highly speculative. Locked launch liquidity does not prevent price declines, scams, low activity or losses.</p></div>
+    </div>
+  </section>
+
+  <section class="learn-section glossary-section" id="glossary">
+    <div class="learn-section-head"><span>07 / QUICK REFERENCE</span><h2>Small glossary.</h2></div>
+    <div class="glossary-list">
+      <div><b>Blockchain</b><span>A shared ledger maintained by a network of computers.</span></div>
+      <div><b>Layer 2</b><span>A network built to process activity with its own execution environment while settling to another chain.</span></div>
+      <div><b>Smart contract</b><span>Code deployed on a blockchain that executes when called under its rules.</span></div>
+      <div><b>Uniswap v4 pool</b><span>A smart-contract market where two assets can be swapped under a configured fee and pool logic.</span></div>
+      <div><b>Hook</b><span>Contract logic attached to a Uniswap v4 pool that can run at defined points in pool operations.</span></div>
+      <div><b>Swap</b><span>A trade that exchanges one asset for another through a pool.</span></div>
+      <div><b>Slippage</b><span>The difference between the expected trade price and the execution price.</span></div>
+      <div><b>Onchain</b><span>Recorded or executed on the blockchain, rather than only in an app's private database.</span></div>
+    </div>
+  </section>
+
+  <section class="learn-sources">
+    <div><span class="learn-tag">KEEP LEARNING</span><h2>Go to the primary sources.</h2><p>This guide is an introduction, not a substitute for the live protocol documentation. Contract addresses, fees and product features can change; check the current docs before acting.</p></div>
+    <div class="learn-source-links"><a href="https://montralaunch.com/" target="_blank" rel="noopener">Montra Launch ↗</a><a href="https://montralaunch.com/docs" target="_blank" rel="noopener">Montra documentation ↗</a><a href="https://montralaunch.com/docs/launching" target="_blank" rel="noopener">How launches work ↗</a><a href="https://montralaunch.com/docs/contracts" target="_blank" rel="noopener">Contracts &amp; addresses ↗</a><a href="https://montralaunch.com/docs/rpc" target="_blank" rel="noopener">Elysium RPC guide ↗</a><a href="https://montralaunch.com/docs/montra" target="_blank" rel="noopener">The MONTRA token ↗</a></div>
+  </section>
+  <footer class="learn-footer"><span>MONTRA RADAR · INDEPENDENT ECOSYSTEM INTELLIGENCE</span><a href="/">Back to live Radar →</a><span>Educational information only · Not financial advice</span></footer>
+</main>
+</body>
+</html>

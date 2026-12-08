@@ -24,7 +24,6 @@ jobs:
           node --check reliability.js
           node --check api/montra.js
           node --check api/daily-signal.js
-          node --check api/diagnostics/gemini-once.js
           node --check daily-signal.js
           node --check api/stream.js
           node --check scripts/capture-market-snapshot.mjs

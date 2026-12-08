@@ -1,0 +1,39 @@
+name: Montra one-off diagnostics
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  diagnostics:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check diagnostic scripts
+        run: |
+          node --check scripts/diagnose-elysium-rpc.mjs
+          node --check scripts/diagnose-market-pool-prices.mjs
+      - name: Probe Elysium RPC history and limits
+        run: |
+          set -o pipefail
+          node scripts/diagnose-elysium-rpc.mjs | tee rpc-diagnostic-report.json
+      - name: Compare Montra prices with pool logs
+        run: |
+          set -o pipefail
+          node scripts/diagnose-market-pool-prices.mjs | tee market-pool-price-report.json
+      - name: Preserve diagnostic reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: montra-one-off-diagnostics
+          path: |
+            rpc-diagnostic-report.json
+            market-pool-price-report.json
+          if-no-files-found: warn
+          retention-days: 30

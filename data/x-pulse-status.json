@@ -1,25 +1,25 @@
 {
   "schemaVersion": 1,
-  "lastAttemptAt": "2026-12-09T14:47:40.867Z",
+  "lastAttemptAt": "2026-12-09T18:27:00.314Z",
   "lastSuccessAt": null,
   "status": "partial",
   "scanMode": "keyword-discovery",
-  "snapshotRetrievedAt": "2026-12-09T14:47:40.868Z",
-  "postCount": 57,
+  "snapshotRetrievedAt": "2026-12-09T18:27:00.315Z",
+  "postCount": 54,
   "channels": {
     "keyword": {
-      "candidates": 13,
+      "candidates": 16,
       "hydrated": 4,
       "hydrationFailures": 0,
-      "dead404": 5,
+      "dead404": 1,
       "storedPosts": 4,
-      "newPosts": 1,
+      "newPosts": 0,
       "candidateDetails": [
         {
           "query": "montra-core",
           "originalUrl": "https://x.com/patryx/status/2129611726672777724",
           "parsedId": "2129611726672777724",
-          "outcome": "excluded_reply",
+          "outcome": "outside_72h_window",
           "normalizedId": "2129611726672777724",
           "createdAt": "2026-12-06T16:19:36.000Z",
           "kind": "community-reply"
@@ -28,7 +28,7 @@
           "query": "montra-core",
           "originalUrl": "https://x.com/patryx/status/2129611434514391075",
           "parsedId": "2129611434514391075",
-          "outcome": "excluded_reply",
+          "outcome": "outside_72h_window",
           "normalizedId": "2129611434514391075",
           "createdAt": "2026-12-06T16:18:26.000Z",
           "kind": "community-reply"
@@ -37,7 +37,7 @@
           "query": "montra-core",
           "originalUrl": "https://x.com/patryx/status/2129611644565148052",
           "parsedId": "2129611644565148052",
-          "outcome": "excluded_reply",
+          "outcome": "outside_72h_window",
           "normalizedId": "2129611644565148052",
           "createdAt": "2026-12-06T16:19:16.000Z",
           "kind": "community-reply"
@@ -46,7 +46,7 @@
           "query": "montra-core",
           "originalUrl": "https://x.com/patryx/status/2129611619160174804",
           "parsedId": "2129611619160174804",
-          "outcome": "excluded_reply",
+          "outcome": "outside_72h_window",
           "normalizedId": "2129611619160174804",
           "createdAt": "2026-12-06T16:19:10.000Z",
           "kind": "community-reply"
@@ -71,20 +71,20 @@
         },
         {
           "query": "elysium-ecosystem",
+          "originalUrl": "https://x.com/wreckddotio/status/2130449596283232373",
+          "parsedId": "2130449596283232373",
+          "outcome": "failed_query_term_match",
+          "normalizedId": "2130449596283232373",
+          "createdAt": "2026-12-08T23:49:00.000Z",
+          "kind": "community-post"
+        },
+        {
+          "query": "elysium-ecosystem",
           "originalUrl": "https://x.com/Pairdfamily/status/2130396719611252776",
           "parsedId": "2130396719611252776",
           "outcome": "stored",
           "normalizedId": "2130396719611252776",
           "createdAt": "2026-12-08T20:18:53.000Z",
-          "kind": "community-post"
-        },
-        {
-          "query": "elysium-ecosystem",
-          "originalUrl": "https://x.com/corbelfinance/status/2130045949930258776",
-          "parsedId": "2130045949930258776",
-          "outcome": "stored",
-          "normalizedId": "2130045949930258776",
-          "createdAt": "2026-12-07T21:05:03.000Z",
           "kind": "community-post"
         },
         {
@@ -94,6 +94,24 @@
           "outcome": "stored",
           "normalizedId": "2129943271610757350",
           "createdAt": "2026-12-07T14:17:03.000Z",
+          "kind": "community-post"
+        },
+        {
+          "query": "elysium-launches",
+          "originalUrl": "https://x.com/corbelfinance/status/2130045949930258776",
+          "parsedId": "2130045949930258776",
+          "outcome": "stored",
+          "normalizedId": "2130045949930258776",
+          "createdAt": "2026-12-07T21:05:03.000Z",
+          "kind": "community-post"
+        },
+        {
+          "query": "elysium-launches",
+          "originalUrl": "https://x.com/Crypt0_Andrii/status/2129826304141001094",
+          "parsedId": "2129826304141001094",
+          "outcome": "failed_query_term_match",
+          "normalizedId": "2129826304141001094",
+          "createdAt": "2026-12-07T06:32:15.000Z",
           "kind": "community-post"
         },
         {
@@ -131,11 +149,20 @@
           "normalizedId": "2117730699985760540",
           "createdAt": "2026-11-03T21:28:39.000Z",
           "kind": "community-post"
+        },
+        {
+          "query": "montra-community",
+          "originalUrl": "https://x.com/MontraXYZ/status/2113313783334441158",
+          "parsedId": "2113313783334441158",
+          "outcome": "outside_72h_window",
+          "normalizedId": "2113313783334441158",
+          "createdAt": "2026-10-22T16:57:24.000Z",
+          "kind": "community-post"
         }
       ]
     },
     "fallback": {
-      "posts": 53
+      "posts": 50
     }
   },
   "errors": [
@@ -144,34 +171,29 @@
     "montra-markets: exa: no indexed X status URLs",
     "elysium-launches: exa: no indexed X status URLs",
     "montra-community: exa: no indexed X status URLs",
-    "@jimbowling timeline: api.fxtwitter.com returned HTTP 404: Not Found",
-    "@RG6401 timeline: api.fxtwitter.com returned HTTP 404: Not Found",
-    "@dollarxbt timeline: api.fxtwitter.com returned HTTP 404: Not Found",
-    "@aksr_hl timeline: api.fxtwitter.com returned HTTP 404: Not Found",
-    "@homentheomen timeline: api.fxtwitter.com returned HTTP 500: Internal Server Error",
-    "@amv_hinata timeline: api.fxtwitter.com returned HTTP 404: Not Found"
+    "api.fxtwitter.com returned HTTP 404: Not Found"
   ],
   "controlTest": [
     {
-      "id": "2130508220989079800",
-      "url": "https://x.com/xAvellesch/status/2130508220989079800",
+      "id": "2130645974423134505",
+      "url": "https://x.com/FiFiTheMouse/status/2130645974423134505",
       "outcome": "hydrated",
-      "normalizedId": "2130508220989079800",
-      "createdAt": "2026-12-09T03:41:57.000Z"
+      "normalizedId": "2130645974423134505",
+      "createdAt": "2026-12-09T12:49:20.000Z"
     },
     {
-      "id": "2130496764310683995",
-      "url": "https://x.com/ChadGenArc/status/2130496764310683995",
+      "id": "2130640521442038008",
+      "url": "https://x.com/Psywarnco/status/2130640521442038008",
       "outcome": "hydrated",
-      "normalizedId": "2130496764310683995",
-      "createdAt": "2026-12-09T02:56:25.000Z"
+      "normalizedId": "2130640521442038008",
+      "createdAt": "2026-12-09T12:27:40.000Z"
     },
     {
-      "id": "2130490796256419916",
-      "url": "https://x.com/Joker19999999/status/2130490796256419916",
+      "id": "2130637232877064341",
+      "url": "https://x.com/FiFiTheMouse/status/2130637232877064341",
       "outcome": "hydrated",
-      "normalizedId": "2130490796256419916",
-      "createdAt": "2026-12-09T02:32:43.000Z"
+      "normalizedId": "2130637232877064341",
+      "createdAt": "2026-12-09T12:14:36.000Z"
     }
   ]
 }

@@ -1,19 +1,19 @@
 {
   "schemaVersion": 1,
-  "lastAttemptAt": "2026-12-09T04:19:01.840Z",
+  "lastAttemptAt": "2026-12-09T14:47:40.867Z",
   "lastSuccessAt": null,
   "status": "partial",
   "scanMode": "keyword-discovery",
-  "snapshotRetrievedAt": "2026-12-09T04:19:01.841Z",
-  "postCount": 39,
+  "snapshotRetrievedAt": "2026-12-09T14:47:40.868Z",
+  "postCount": 57,
   "channels": {
     "keyword": {
       "candidates": 13,
-      "hydrated": 3,
+      "hydrated": 4,
       "hydrationFailures": 0,
-      "dead404": 3,
-      "storedPosts": 3,
-      "newPosts": 0,
+      "dead404": 5,
+      "storedPosts": 4,
+      "newPosts": 1,
       "candidateDetails": [
         {
           "query": "montra-core",
@@ -71,20 +71,20 @@
         },
         {
           "query": "elysium-ecosystem",
+          "originalUrl": "https://x.com/Pairdfamily/status/2130396719611252776",
+          "parsedId": "2130396719611252776",
+          "outcome": "stored",
+          "normalizedId": "2130396719611252776",
+          "createdAt": "2026-12-08T20:18:53.000Z",
+          "kind": "community-post"
+        },
+        {
+          "query": "elysium-ecosystem",
           "originalUrl": "https://x.com/corbelfinance/status/2130045949930258776",
           "parsedId": "2130045949930258776",
           "outcome": "stored",
           "normalizedId": "2130045949930258776",
           "createdAt": "2026-12-07T21:05:03.000Z",
-          "kind": "community-post"
-        },
-        {
-          "query": "montra-markets",
-          "originalUrl": "https://x.com/MontraXYZ/status/2120659282353922352",
-          "parsedId": "2120659282353922352",
-          "outcome": "outside_72h_window",
-          "normalizedId": "2120659282353922352",
-          "createdAt": "2026-11-11T23:25:47.000Z",
           "kind": "community-post"
         },
         {
@@ -135,7 +135,7 @@
       ]
     },
     "fallback": {
-      "posts": 36
+      "posts": 53
     }
   },
   "errors": [
@@ -145,30 +145,33 @@
     "elysium-launches: exa: no indexed X status URLs",
     "montra-community: exa: no indexed X status URLs",
     "@jimbowling timeline: api.fxtwitter.com returned HTTP 404: Not Found",
-    "@L33xCrypto timeline: api.fxtwitter.com returned HTTP 404: Not Found",
-    "@tracyeasy0604 timeline: api.fxtwitter.com returned HTTP 404: Not Found"
+    "@RG6401 timeline: api.fxtwitter.com returned HTTP 404: Not Found",
+    "@dollarxbt timeline: api.fxtwitter.com returned HTTP 404: Not Found",
+    "@aksr_hl timeline: api.fxtwitter.com returned HTTP 404: Not Found",
+    "@homentheomen timeline: api.fxtwitter.com returned HTTP 500: Internal Server Error",
+    "@amv_hinata timeline: api.fxtwitter.com returned HTTP 404: Not Found"
   ],
   "controlTest": [
     {
-      "id": "2130157005457543593",
-      "url": "https://x.com/KaiElysiumShib/status/2130157005457543593",
+      "id": "2130508220989079800",
+      "url": "https://x.com/xAvellesch/status/2130508220989079800",
       "outcome": "hydrated",
-      "normalizedId": "2130157005457543593",
-      "createdAt": "2026-12-08T04:26:21.000Z"
+      "normalizedId": "2130508220989079800",
+      "createdAt": "2026-12-09T03:41:57.000Z"
     },
     {
-      "id": "2130090989541015969",
-      "url": "https://x.com/kingjimmyc/status/2130090989541015969",
+      "id": "2130496764310683995",
+      "url": "https://x.com/ChadGenArc/status/2130496764310683995",
       "outcome": "hydrated",
-      "normalizedId": "2130090989541015969",
-      "createdAt": "2026-12-08T00:04:01.000Z"
+      "normalizedId": "2130496764310683995",
+      "createdAt": "2026-12-09T02:56:25.000Z"
     },
     {
-      "id": "2130086606317252998",
-      "url": "https://x.com/illworkforelove/status/2130086606317252998",
+      "id": "2130490796256419916",
+      "url": "https://x.com/Joker19999999/status/2130490796256419916",
       "outcome": "hydrated",
-      "normalizedId": "2130086606317252998",
-      "createdAt": "2026-12-07T23:46:36.000Z"
+      "normalizedId": "2130490796256419916",
+      "createdAt": "2026-12-09T02:32:43.000Z"
     }
   ]
 }

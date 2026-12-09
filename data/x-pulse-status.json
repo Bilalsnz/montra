@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "lastAttemptAt": "2026-12-09T01:18:26.826Z",
+  "lastAttemptAt": "2026-12-09T04:19:01.840Z",
   "lastSuccessAt": null,
   "status": "partial",
   "scanMode": "keyword-discovery",
-  "snapshotRetrievedAt": "2026-12-09T01:18:26.827Z",
-  "postCount": 28,
+  "snapshotRetrievedAt": "2026-12-09T04:19:01.841Z",
+  "postCount": 39,
   "channels": {
     "keyword": {
       "candidates": 13,
       "hydrated": 3,
       "hydrationFailures": 0,
-      "dead404": 1,
+      "dead404": 3,
       "storedPosts": 3,
       "newPosts": 0,
       "candidateDetails": [
@@ -98,20 +98,20 @@
         },
         {
           "query": "montra-community",
-          "originalUrl": "https://x.com/MCGlive/status/2126045292781011014",
-          "parsedId": "2126045292781011014",
-          "outcome": "outside_72h_window",
-          "normalizedId": "2126045292781011014",
-          "createdAt": "2026-11-26T20:07:52.000Z",
-          "kind": "community-post"
-        },
-        {
-          "query": "montra-community",
           "originalUrl": "https://x.com/MontraXYZ/status/2110450949118480844",
           "parsedId": "2110450949118480844",
           "outcome": "outside_72h_window",
           "normalizedId": "2110450949118480844",
           "createdAt": "2026-10-14T19:21:31.000Z",
+          "kind": "community-post"
+        },
+        {
+          "query": "montra-community",
+          "originalUrl": "https://x.com/MCGlive/status/2126045292781011014",
+          "parsedId": "2126045292781011014",
+          "outcome": "outside_72h_window",
+          "normalizedId": "2126045292781011014",
+          "createdAt": "2026-11-26T20:07:52.000Z",
           "kind": "community-post"
         },
         {
@@ -135,7 +135,7 @@
       ]
     },
     "fallback": {
-      "posts": 25
+      "posts": 36
     }
   },
   "errors": [
@@ -144,7 +144,9 @@
     "montra-markets: exa: no indexed X status URLs",
     "elysium-launches: exa: no indexed X status URLs",
     "montra-community: exa: no indexed X status URLs",
-    "api.fxtwitter.com returned HTTP 404: Not Found"
+    "@jimbowling timeline: api.fxtwitter.com returned HTTP 404: Not Found",
+    "@L33xCrypto timeline: api.fxtwitter.com returned HTTP 404: Not Found",
+    "@tracyeasy0604 timeline: api.fxtwitter.com returned HTTP 404: Not Found"
   ],
   "controlTest": [
     {

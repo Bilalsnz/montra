@@ -34,3 +34,6 @@ body{isolation:isolate;background:transparent}
 @media(prefers-reduced-motion:reduce){.aurora-glow-one,.aurora-glow-two{animation:none}}
 
 .favorite-btn{width:31px;height:29px;border:1px solid var(--line);border-radius:8px;background:#ffffff08;color:#9aabc8;font-size:19px;line-height:1;cursor:pointer;transition:.18s}.favorite-btn:hover{border-color:#ffd36b;color:#ffd36b;background:#ffd36b12}.favorite-btn.is-saved{color:#ffd36b;border-color:#ffd36b66;background:#ffd36b15}.favorite-btn:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}#favoriteCount{display:inline-grid;place-items:center;min-width:16px;height:16px;margin-left:3px;padding:0 4px;border-radius:99px;background:#ffd36b1c;color:#ffd36b;font-size:9px}
+
+/* Direct token-market navigation */
+.market-link{width:31px;height:29px;display:inline-grid;place-items:center;border:1px solid #6f9cff45;border-radius:8px;background:#6f9cff12;color:#9fc0ff;text-decoration:none;font:16px var(--mono);line-height:1;transition:.18s}.market-link:hover{border-color:var(--cyan);background:#51e2e81a;color:var(--cyan);transform:translateY(-1px)}.market-link:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}

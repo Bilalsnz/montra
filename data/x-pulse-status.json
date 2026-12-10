@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "lastAttemptAt": "2026-12-10T05:41:38.792Z",
+  "lastAttemptAt": "2026-12-10T07:54:53.687Z",
   "lastSuccessAt": null,
   "status": "partial",
   "scanMode": "keyword-discovery",
-  "snapshotRetrievedAt": "2026-12-10T05:41:38.792Z",
-  "postCount": 53,
+  "snapshotRetrievedAt": "2026-12-10T07:54:53.688Z",
+  "postCount": 51,
   "channels": {
     "keyword": {
       "candidates": 18,
@@ -13,7 +13,7 @@
       "hydrationFailures": 0,
       "dead404": 1,
       "storedPosts": 5,
-      "newPosts": 1,
+      "newPosts": 0,
       "candidateDetails": [
         {
           "query": "montra-core",
@@ -180,7 +180,7 @@
       ]
     },
     "fallback": {
-      "posts": 48
+      "posts": 46
     }
   },
   "errors": [

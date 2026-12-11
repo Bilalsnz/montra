@@ -22,8 +22,8 @@
         "status": "ok",
         "sourceUrl": "https://montramarkets.xyz/airdrop",
         "rulesVersion": 9,
-        "fetchedAt": "2026-12-10T23:07:43.487Z",
-        "attemptedAt": "2026-12-10T23:07:42.654Z",
+        "fetchedAt": "2026-12-11T15:25:07.533Z",
+        "attemptedAt": "2026-12-11T15:25:06.740Z",
         "error": null
       }
     },
@@ -66,8 +66,8 @@
     "status": "ok",
     "sourceUrl": "https://montramarkets.xyz/airdrop",
     "rulesVersion": 9,
-    "fetchedAt": "2026-12-10T23:07:43.487Z",
-    "attemptedAt": "2026-12-10T23:07:42.654Z",
+    "fetchedAt": "2026-12-11T15:25:07.533Z",
+    "attemptedAt": "2026-12-11T15:25:06.740Z",
     "error": null
   }
 }

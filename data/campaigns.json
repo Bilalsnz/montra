@@ -19,12 +19,12 @@
         "25% across five allocations"
       ],
       "sourceCheck": {
-        "status": "ok",
+        "status": "unavailable",
         "sourceUrl": "https://montramarkets.xyz/airdrop",
-        "rulesVersion": 9,
-        "fetchedAt": "2026-12-11T15:25:07.533Z",
-        "attemptedAt": "2026-12-11T15:25:06.740Z",
-        "error": null
+        "rulesVersion": null,
+        "fetchedAt": null,
+        "attemptedAt": "2026-12-12T09:45:57.062Z",
+        "error": "Airdrop page fetched, but no rules version could be extracted."
       }
     },
     {
@@ -63,11 +63,11 @@
     }
   ],
   "sourceCheck": {
-    "status": "ok",
+    "status": "unavailable",
     "sourceUrl": "https://montramarkets.xyz/airdrop",
-    "rulesVersion": 9,
-    "fetchedAt": "2026-12-11T15:25:07.533Z",
-    "attemptedAt": "2026-12-11T15:25:06.740Z",
-    "error": null
+    "rulesVersion": null,
+    "fetchedAt": null,
+    "attemptedAt": "2026-12-12T09:45:57.062Z",
+    "error": "Airdrop page fetched, but no rules version could be extracted."
   }
 }

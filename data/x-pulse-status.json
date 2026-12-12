@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "lastAttemptAt": "2026-12-12T05:50:57.651Z",
+  "lastAttemptAt": "2026-12-12T09:56:08.497Z",
   "lastSuccessAt": null,
   "status": "partial",
   "scanMode": "keyword-discovery",
-  "snapshotRetrievedAt": "2026-12-12T05:50:57.652Z",
-  "postCount": 18,
+  "snapshotRetrievedAt": "2026-12-12T09:56:08.497Z",
+  "postCount": 12,
   "channels": {
     "keyword": {
       "candidates": 16,
       "hydrated": 0,
       "hydrationFailures": 0,
-      "dead404": 1,
+      "dead404": 0,
       "storedPosts": 1,
       "newPosts": 0,
       "candidateDetails": [
@@ -162,7 +162,7 @@
       ]
     },
     "fallback": {
-      "posts": 17
+      "posts": 11
     }
   },
   "errors": [
@@ -171,7 +171,7 @@
     "montra-markets: exa: no indexed X status URLs",
     "elysium-launches: exa: no indexed X status URLs",
     "montra-community: exa: no indexed X status URLs",
-    "api.fxtwitter.com returned HTTP 404: Not Found"
+    "api.fxtwitter.com returned HTTP 500: Internal Server Error"
   ],
   "controlTest": [
     {

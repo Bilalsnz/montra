@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "lastAttemptAt": "2026-12-13T09:39:44.776Z",
+  "lastAttemptAt": "2026-12-13T16:40:33.641Z",
   "lastSuccessAt": null,
   "status": "partial",
   "scanMode": "keyword-discovery",
-  "snapshotRetrievedAt": "2026-12-13T09:39:44.776Z",
+  "snapshotRetrievedAt": "2026-12-13T16:40:33.642Z",
   "postCount": 0,
   "channels": {
     "keyword": {
@@ -134,20 +134,20 @@
         },
         {
           "query": "elysium-launches",
-          "originalUrl": "https://x.com/Enter_Elysium/status/2121234695950324171",
-          "parsedId": "2121234695950324171",
-          "outcome": "outside_72h_window",
-          "normalizedId": "2121234695950324171",
-          "createdAt": "2026-11-13T13:32:16.000Z",
-          "kind": "community-post"
-        },
-        {
-          "query": "elysium-launches",
           "originalUrl": "https://x.com/Enter_Elysium/status/2121336059925598697",
           "parsedId": "2121336059925598697",
           "outcome": "outside_72h_window",
           "normalizedId": "2121336059925598697",
           "createdAt": "2026-11-13T20:15:03.000Z",
+          "kind": "community-post"
+        },
+        {
+          "query": "elysium-launches",
+          "originalUrl": "https://x.com/Enter_Elysium/status/2121234695950324171",
+          "parsedId": "2121234695950324171",
+          "outcome": "outside_72h_window",
+          "normalizedId": "2121234695950324171",
+          "createdAt": "2026-11-13T13:32:16.000Z",
           "kind": "community-post"
         },
         {

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "source": "Parallel/Exa public web indexes + FxTwitter public syndication",
-  "retrievedAt": "2026-12-13T09:39:44.776Z",
+  "retrievedAt": "2026-12-13T16:40:33.642Z",
   "windowHours": 72,
   "status": "partial",
   "scanMode": "keyword-discovery",
@@ -146,20 +146,20 @@
     },
     {
       "query": "elysium-launches",
-      "originalUrl": "https://x.com/Enter_Elysium/status/2121234695950324171",
-      "parsedId": "2121234695950324171",
-      "outcome": "outside_72h_window",
-      "normalizedId": "2121234695950324171",
-      "createdAt": "2026-11-13T13:32:16.000Z",
-      "kind": "community-post"
-    },
-    {
-      "query": "elysium-launches",
       "originalUrl": "https://x.com/Enter_Elysium/status/2121336059925598697",
       "parsedId": "2121336059925598697",
       "outcome": "outside_72h_window",
       "normalizedId": "2121336059925598697",
       "createdAt": "2026-11-13T20:15:03.000Z",
+      "kind": "community-post"
+    },
+    {
+      "query": "elysium-launches",
+      "originalUrl": "https://x.com/Enter_Elysium/status/2121234695950324171",
+      "parsedId": "2121234695950324171",
+      "outcome": "outside_72h_window",
+      "normalizedId": "2121234695950324171",
+      "createdAt": "2026-11-13T13:32:16.000Z",
       "kind": "community-post"
     },
     {

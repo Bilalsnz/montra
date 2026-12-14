@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "source": "Parallel/Exa public web indexes + FxTwitter public syndication",
-  "retrievedAt": "2026-12-14T06:45:59.001Z",
+  "retrievedAt": "2026-12-14T17:20:41.946Z",
   "windowHours": 72,
   "status": "partial",
   "scanMode": "keyword-discovery",
@@ -21,13 +21,7 @@
     "montra-markets: exa: no indexed X status URLs",
     "elysium-launches: exa: no indexed X status URLs",
     "montra-community: exa: no indexed X status URLs",
-    "@IzzyBlckWell timeline: api.fxtwitter.com returned HTTP 404: Not Found",
-    "@LinkerToad timeline: api.fxtwitter.com returned HTTP 404: Not Found",
-    "@NothingnessEye timeline: api.fxtwitter.com returned HTTP 404: Not Found",
-    "@KryptoSupe18335 timeline: api.fxtwitter.com returned HTTP 404: Not Found",
-    "@0xLarp6 timeline: api.fxtwitter.com returned HTTP 404: Not Found",
-    "@buquyoueryuan timeline: api.fxtwitter.com returned HTTP 404: Not Found",
-    "@kun090120 timeline: api.fxtwitter.com returned HTTP 404: Not Found"
+    "api.fxtwitter.com returned HTTP 500: Internal Server Error"
   ],
   "keywordHitCount": 16,
   "keywordPostCount": 0,
@@ -179,7 +173,7 @@
       "kind": "community-post"
     }
   ],
-  "postCount": 42,
+  "postCount": 39,
   "posts": [
     {
       "id": "2132342033494970866",
@@ -951,89 +945,29 @@
       "kind": "community-post",
       "discoverySource": "community-author-timeline",
       "firstSeenAt": "2026-12-14T01:53:20.598Z"
-    },
-    {
-      "id": "2131375938541613516",
-      "url": "https://x.com/ProMarco9/status/2131375938541613516",
-      "text": "@MontraXYZ Manipulated fuckin scam. Fuck this criminal shit",
-      "author": "Horus. Trader. Specialist.",
-      "handle": "ProMarco9",
-      "avatar": "https://pbs.twimg.com/profile_images/1703851191988264960/NR5KVG9d_200x200.jpg",
-      "createdAt": "2026-12-11T13:09:57.000Z",
-      "likes": 0,
-      "reposts": 0,
-      "replies": 0,
-      "views": 28,
-      "query": "replies to @MontraXYZ",
-      "source": "FxTwitter / FxEmbed",
-      "retrievedAt": "2026-12-14T06:45:59.001Z",
-      "kind": "community-reply",
-      "conversationRoot": "$1.07M of $MONTRA is currently staked on Montra, accounting for 13.8% of the circulating supply.\n\nThat's $75k in mYIELD lined up for 236 stakers.\n\nThe mYIELD flywheel means that $75k worth of yield to stakers is also $75k worth of buy press",
-      "conversationRootUrl": "https://x.com/MontraXYZ/status/2130477352811364396",
-      "firstSeenAt": "2026-12-14T01:53:20.598Z"
-    },
-    {
-      "id": "2131362620313571587",
-      "url": "https://x.com/ProMarco9/status/2131362620313571587",
-      "text": "@MontraXYZ Scam as fuck",
-      "author": "Horus. Trader. Specialist.",
-      "handle": "ProMarco9",
-      "avatar": "https://pbs.twimg.com/profile_images/1703851191988264960/NR5KVG9d_200x200.jpg",
-      "createdAt": "2026-12-11T12:17:02.000Z",
-      "likes": 0,
-      "reposts": 0,
-      "replies": 0,
-      "views": 29,
-      "query": "replies to @MontraXYZ",
-      "source": "FxTwitter / FxEmbed",
-      "retrievedAt": "2026-12-14T06:45:59.001Z",
-      "kind": "community-reply",
-      "conversationRoot": "$1.07M of $MONTRA is currently staked on Montra, accounting for 13.8% of the circulating supply.\n\nThat's $75k in mYIELD lined up for 236 stakers.\n\nThe mYIELD flywheel means that $75k worth of yield to stakers is also $75k worth of buy press",
-      "conversationRootUrl": "https://x.com/MontraXYZ/status/2130477352811364396",
-      "firstSeenAt": "2026-12-14T01:53:20.598Z"
-    },
-    {
-      "id": "2131326633126850959",
-      "url": "https://x.com/IzzyBlckWell/status/2131326633126850959",
-      "text": "@MontraXYZ What happened with montra?",
-      "author": "Izzy Blackwell",
-      "handle": "IzzyBlckWell",
-      "avatar": "https://pbs.twimg.com/profile_images/2118971272457822208/CnVEssll_200x200.jpg",
-      "createdAt": "2026-12-11T09:54:02.000Z",
-      "likes": 0,
-      "reposts": 0,
-      "replies": 1,
-      "views": 103,
-      "query": "replies to @MontraXYZ",
-      "source": "FxTwitter / FxEmbed",
-      "retrievedAt": "2026-12-14T06:45:59.001Z",
-      "kind": "community-reply",
-      "conversationRoot": "$1.07M of $MONTRA is currently staked on Montra, accounting for 13.8% of the circulating supply.\n\nThat's $75k in mYIELD lined up for 236 stakers.\n\nThe mYIELD flywheel means that $75k worth of yield to stakers is also $75k worth of buy press",
-      "conversationRootUrl": "https://x.com/MontraXYZ/status/2130477352811364396",
-      "firstSeenAt": "2026-12-14T01:53:20.598Z"
     }
   ],
   "controlTest": [
+    {
+      "id": "2132342033494970866",
+      "url": "https://x.com/0xLarp6/status/2132342033494970866",
+      "outcome": "hydrated",
+      "normalizedId": "2132342033494970866",
+      "createdAt": "2026-12-14T05:08:52.000Z"
+    },
+    {
+      "id": "2132308822010331492",
+      "url": "https://x.com/0xLarp6/status/2132308822010331492",
+      "outcome": "hydrated",
+      "normalizedId": "2132308822010331492",
+      "createdAt": "2026-12-14T02:56:54.000Z"
+    },
     {
       "id": "2132289641038651746",
       "url": "https://x.com/buquyoueryuan/status/2132289641038651746",
       "outcome": "hydrated",
       "normalizedId": "2132289641038651746",
       "createdAt": "2026-12-14T01:40:41.000Z"
-    },
-    {
-      "id": "2132271701820113203",
-      "url": "https://x.com/kun090120/status/2132271701820113203",
-      "outcome": "hydrated",
-      "normalizedId": "2132271701820113203",
-      "createdAt": "2026-12-14T00:29:24.000Z"
-    },
-    {
-      "id": "2132246277920522593",
-      "url": "https://x.com/buquyoueryuan/status/2132246277920522593",
-      "outcome": "hydrated",
-      "normalizedId": "2132246277920522593",
-      "createdAt": "2026-12-13T22:48:22.000Z"
     }
   ]
 }

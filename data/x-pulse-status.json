@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "lastAttemptAt": "2026-12-13T16:40:33.641Z",
+  "lastAttemptAt": "2026-12-14T01:53:20.597Z",
   "lastSuccessAt": null,
   "status": "partial",
   "scanMode": "keyword-discovery",
-  "snapshotRetrievedAt": "2026-12-13T16:40:33.642Z",
-  "postCount": 0,
+  "snapshotRetrievedAt": "2026-12-14T01:53:20.598Z",
+  "postCount": 44,
   "channels": {
     "keyword": {
-      "candidates": 19,
+      "candidates": 16,
       "hydrated": 0,
       "hydrationFailures": 0,
       "dead404": 0,
@@ -53,33 +53,6 @@
         },
         {
           "query": "elysium-ecosystem",
-          "originalUrl": "https://x.com/gkisokay/status/2130469534645776580",
-          "parsedId": "2130469534645776580",
-          "outcome": "outside_72h_window",
-          "normalizedId": "2130469534645776580",
-          "createdAt": "2026-12-09T01:08:13.000Z",
-          "kind": "community-post"
-        },
-        {
-          "query": "elysium-ecosystem",
-          "originalUrl": "https://x.com/TheVsCrypto/status/2130483159028383901",
-          "parsedId": "2130483159028383901",
-          "outcome": "outside_72h_window",
-          "normalizedId": "2130483159028383901",
-          "createdAt": "2026-12-09T02:02:22.000Z",
-          "kind": "community-reply"
-        },
-        {
-          "query": "elysium-ecosystem",
-          "originalUrl": "https://x.com/Aizensu/status/2130478841290449301",
-          "parsedId": "2130478841290449301",
-          "outcome": "outside_72h_window",
-          "normalizedId": "2130478841290449301",
-          "createdAt": "2026-12-09T01:45:12.000Z",
-          "kind": "community-reply"
-        },
-        {
-          "query": "elysium-ecosystem",
           "originalUrl": "https://x.com/ChillTRD/status/2125999023761015077",
           "parsedId": "2125999023761015077",
           "outcome": "outside_72h_window",
@@ -88,13 +61,40 @@
           "kind": "community-post"
         },
         {
-          "query": "montra-markets",
-          "originalUrl": "https://x.com/MontraXYZ/status/2120659282353922352",
-          "parsedId": "2120659282353922352",
+          "query": "elysium-ecosystem",
+          "originalUrl": "https://x.com/duckingnator/status/2125741106042445856",
+          "parsedId": "2125741106042445856",
           "outcome": "outside_72h_window",
-          "normalizedId": "2120659282353922352",
-          "createdAt": "2026-11-11T23:25:47.000Z",
+          "normalizedId": "2125741106042445856",
+          "createdAt": "2026-11-25T23:59:08.000Z",
+          "kind": "community-reply"
+        },
+        {
+          "query": "elysium-ecosystem",
+          "originalUrl": "https://x.com/sdkpointnever/status/2126007034600726673",
+          "parsedId": "2126007034600726673",
+          "outcome": "outside_72h_window",
+          "normalizedId": "2126007034600726673",
+          "createdAt": "2026-11-26T17:35:51.000Z",
+          "kind": "community-reply"
+        },
+        {
+          "query": "elysium-ecosystem",
+          "originalUrl": "https://x.com/gkisokay/status/2130469534645776580",
+          "parsedId": "2130469534645776580",
+          "outcome": "outside_72h_window",
+          "normalizedId": "2130469534645776580",
+          "createdAt": "2026-12-09T01:08:13.000Z",
           "kind": "community-post"
+        },
+        {
+          "query": "montra-markets",
+          "originalUrl": "https://x.com/Enter_Elysium/status/2124918796200845397",
+          "parsedId": "2124918796200845397",
+          "outcome": "outside_72h_window",
+          "normalizedId": "2124918796200845397",
+          "createdAt": "2026-11-23T17:31:34.000Z",
+          "kind": "community-reply"
         },
         {
           "query": "elysium-launches",
@@ -134,20 +134,20 @@
         },
         {
           "query": "elysium-launches",
-          "originalUrl": "https://x.com/Enter_Elysium/status/2121336059925598697",
-          "parsedId": "2121336059925598697",
+          "originalUrl": "https://x.com/arbitrum/status/2119802433857888572",
+          "parsedId": "2119802433857888572",
           "outcome": "outside_72h_window",
-          "normalizedId": "2121336059925598697",
-          "createdAt": "2026-11-13T20:15:03.000Z",
-          "kind": "community-post"
+          "normalizedId": "2119802433857888572",
+          "createdAt": "2026-11-09T14:40:58.000Z",
+          "kind": "community-reply"
         },
         {
           "query": "elysium-launches",
-          "originalUrl": "https://x.com/Enter_Elysium/status/2121234695950324171",
-          "parsedId": "2121234695950324171",
+          "originalUrl": "https://x.com/arbitrum/status/2119802430485406145",
+          "parsedId": "2119802430485406145",
           "outcome": "outside_72h_window",
-          "normalizedId": "2121234695950324171",
-          "createdAt": "2026-11-13T13:32:16.000Z",
+          "normalizedId": "2119802430485406145",
+          "createdAt": "2026-11-09T14:40:58.000Z",
           "kind": "community-post"
         },
         {
@@ -158,38 +158,11 @@
           "normalizedId": "2119840504795812285",
           "createdAt": "2026-11-09T17:12:15.000Z",
           "kind": "community-post"
-        },
-        {
-          "query": "montra-community",
-          "originalUrl": "https://x.com/MontraXYZ/status/2110450949118480844",
-          "parsedId": "2110450949118480844",
-          "outcome": "outside_72h_window",
-          "normalizedId": "2110450949118480844",
-          "createdAt": "2026-10-14T19:21:31.000Z",
-          "kind": "community-post"
-        },
-        {
-          "query": "montra-community",
-          "originalUrl": "https://x.com/ChillTRD/status/2125978389916098688",
-          "parsedId": "2125978389916098688",
-          "outcome": "outside_72h_window",
-          "normalizedId": "2125978389916098688",
-          "createdAt": "2026-11-26T15:42:01.000Z",
-          "kind": "community-post"
-        },
-        {
-          "query": "montra-community",
-          "originalUrl": "https://x.com/MCGlive/status/2124488076299010278",
-          "parsedId": "2124488076299010278",
-          "outcome": "outside_72h_window",
-          "normalizedId": "2124488076299010278",
-          "createdAt": "2026-11-22T13:00:03.000Z",
-          "kind": "community-post"
         }
       ]
     },
     "fallback": {
-      "posts": 0
+      "posts": 44
     }
   },
   "errors": [

@@ -1,0 +1,119 @@
+{
+  "capturedAt": "2026-12-14T11:04:43.436Z",
+  "week": "2026-W51",
+  "source": "Montra Radar server-side proxy → Montra public market API",
+  "methodology": "Top 10 in the API's trending order at capture time. This is a dated point-in-time market snapshot, not a claim about the official Montra points leaderboard.",
+  "chainId": 99901,
+  "entries": [
+    {
+      "rank": 1,
+      "address": "0x063f7cc5339f92a5fd7baf3d22233044fda1f327",
+      "symbol": "MONTRA",
+      "name": "Montra",
+      "marketCapUsd": 9177625.831365705,
+      "volume24hUsd": 276748.2784656424,
+      "priceUsd": 0.010587114573148555,
+      "change24hPct": -25.235958248042206,
+      "holders": 11891
+    },
+    {
+      "rank": 2,
+      "address": "0x1044ff2854e2ec16b2fde81a75e0d03ef1be7b8c",
+      "symbol": "STRIKE",
+      "name": "STRIKE",
+      "marketCapUsd": 13426.4362636138,
+      "volume24hUsd": 16427.36263289,
+      "priceUsd": 0.0000134264362636138,
+      "change24hPct": null,
+      "holders": 154
+    },
+    {
+      "rank": 3,
+      "address": "0x6d1523348ad84210ee51d08676618ff5dd2b2819",
+      "symbol": "UNSEEN",
+      "name": "unseen",
+      "marketCapUsd": 326388.0531595294,
+      "volume24hUsd": 61269.684489688996,
+      "priceUsd": 0.0003279505121141448,
+      "change24hPct": -12.48387877911209,
+      "holders": 3732
+    },
+    {
+      "rank": 4,
+      "address": "0x95b1a956c528cad84ae1781896f9a798c38e2dc8",
+      "symbol": "RETAIN",
+      "name": "retain",
+      "marketCapUsd": 20141.722305999552,
+      "volume24hUsd": 16531.86750624,
+      "priceUsd": 0.00002053458326758849,
+      "change24hPct": 3.496821136945752,
+      "holders": 131
+    },
+    {
+      "rank": 5,
+      "address": "0x3b3ea2cd857d75415793b34e89f8ea9e8f47e3ef",
+      "symbol": "SLEIGH",
+      "name": "Sleigh",
+      "marketCapUsd": 3653.599926954222,
+      "volume24hUsd": 6770.409709719499,
+      "priceUsd": 0.000003653599926954222,
+      "change24hPct": null,
+      "holders": 3
+    },
+    {
+      "rank": 6,
+      "address": "0x547a2a9c5af6e4372ead794e80eaf3f42dbbaaac",
+      "symbol": "BLOB",
+      "name": "Blob",
+      "marketCapUsd": 907439.1308799692,
+      "volume24hUsd": 80191.20532341645,
+      "priceUsd": 0.0009111515286146091,
+      "change24hPct": -9.631256638955774,
+      "holders": 4392
+    },
+    {
+      "rank": 7,
+      "address": "0x0d442948a8748f0296af853c85ec054d875c010f",
+      "symbol": "LEASH",
+      "name": "Leash",
+      "marketCapUsd": 213229.9411349849,
+      "volume24hUsd": 33455.969541756,
+      "priceUsd": 0.0002140028954414008,
+      "change24hPct": -27.103769203791327,
+      "holders": 1392
+    },
+    {
+      "rank": 8,
+      "address": "0xd12609ddb1cd18280c7c14fb2cb5091cfea37f2d",
+      "symbol": "LiquidV",
+      "name": "LiquidV",
+      "marketCapUsd": 743172.0057593222,
+      "volume24hUsd": 48428.2510927405,
+      "priceUsd": 0.0007472638648538947,
+      "change24hPct": -21.432943712727262,
+      "holders": 4675
+    },
+    {
+      "rank": 9,
+      "address": "0xbb5629257e6a28fe3dbd8f9eb032129fe238d7b6",
+      "symbol": "LONGCAT",
+      "name": "LONGCAT",
+      "marketCapUsd": 118202.78731777976,
+      "volume24hUsd": 72784.46983047499,
+      "priceUsd": 0.0001239321865859122,
+      "change24hPct": -20.810677844039187,
+      "holders": 3092
+    },
+    {
+      "rank": 10,
+      "address": "0x892723bf41f2e1af70adb1ff19036810888473a3",
+      "symbol": "PANTHEON",
+      "name": "Pantheon",
+      "marketCapUsd": 87356.27147336796,
+      "volume24hUsd": 31688.163701499998,
+      "priceUsd": 0.00009068264057278673,
+      "change24hPct": -7.430317498901184,
+      "holders": 1634
+    }
+  ]
+}

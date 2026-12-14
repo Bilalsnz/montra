@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "lastAttemptAt": "2026-12-14T01:53:20.597Z",
+  "lastAttemptAt": "2026-12-14T06:45:59.000Z",
   "lastSuccessAt": null,
   "status": "partial",
   "scanMode": "keyword-discovery",
-  "snapshotRetrievedAt": "2026-12-14T01:53:20.598Z",
-  "postCount": 44,
+  "snapshotRetrievedAt": "2026-12-14T06:45:59.001Z",
+  "postCount": 42,
   "channels": {
     "keyword": {
       "candidates": 16,
       "hydrated": 0,
       "hydrationFailures": 0,
-      "dead404": 0,
+      "dead404": 7,
       "storedPosts": 0,
       "newPosts": 0,
       "candidateDetails": [
@@ -162,7 +162,7 @@
       ]
     },
     "fallback": {
-      "posts": 44
+      "posts": 42
     }
   },
   "errors": [
@@ -170,7 +170,36 @@
     "elysium-ecosystem: exa: no indexed X status URLs",
     "montra-markets: exa: no indexed X status URLs",
     "elysium-launches: exa: no indexed X status URLs",
-    "montra-community: exa: no indexed X status URLs"
+    "montra-community: exa: no indexed X status URLs",
+    "@IzzyBlckWell timeline: api.fxtwitter.com returned HTTP 404: Not Found",
+    "@LinkerToad timeline: api.fxtwitter.com returned HTTP 404: Not Found",
+    "@NothingnessEye timeline: api.fxtwitter.com returned HTTP 404: Not Found",
+    "@KryptoSupe18335 timeline: api.fxtwitter.com returned HTTP 404: Not Found",
+    "@0xLarp6 timeline: api.fxtwitter.com returned HTTP 404: Not Found",
+    "@buquyoueryuan timeline: api.fxtwitter.com returned HTTP 404: Not Found",
+    "@kun090120 timeline: api.fxtwitter.com returned HTTP 404: Not Found"
   ],
-  "controlTest": []
+  "controlTest": [
+    {
+      "id": "2132289641038651746",
+      "url": "https://x.com/buquyoueryuan/status/2132289641038651746",
+      "outcome": "hydrated",
+      "normalizedId": "2132289641038651746",
+      "createdAt": "2026-12-14T01:40:41.000Z"
+    },
+    {
+      "id": "2132271701820113203",
+      "url": "https://x.com/kun090120/status/2132271701820113203",
+      "outcome": "hydrated",
+      "normalizedId": "2132271701820113203",
+      "createdAt": "2026-12-14T00:29:24.000Z"
+    },
+    {
+      "id": "2132246277920522593",
+      "url": "https://x.com/buquyoueryuan/status/2132246277920522593",
+      "outcome": "hydrated",
+      "normalizedId": "2132246277920522593",
+      "createdAt": "2026-12-13T22:48:22.000Z"
+    }
+  ]
 }

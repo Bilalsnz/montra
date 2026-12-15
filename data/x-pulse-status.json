@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "lastAttemptAt": "2026-12-15T13:53:55.002Z",
+  "lastAttemptAt": "2026-12-15T23:49:49.137Z",
   "lastSuccessAt": null,
   "status": "partial",
   "scanMode": "keyword-discovery",
-  "snapshotRetrievedAt": "2026-12-15T13:53:55.003Z",
-  "postCount": 54,
+  "snapshotRetrievedAt": "2026-12-15T23:49:49.138Z",
+  "postCount": 53,
   "channels": {
     "keyword": {
-      "candidates": 17,
+      "candidates": 16,
       "hydrated": 0,
       "hydrationFailures": 1,
       "dead404": 1,
@@ -55,7 +55,7 @@
           "query": "elysium-ecosystem",
           "originalUrl": "https://x.com/uthykinging/status/2131869298310132095",
           "parsedId": "2131869298310132095",
-          "outcome": "failed_query_term_match",
+          "outcome": "outside_72h_window",
           "normalizedId": "2131869298310132095",
           "createdAt": "2026-12-12T21:50:23.000Z",
           "kind": "community-post"
@@ -73,7 +73,7 @@
           "query": "elysium-ecosystem",
           "originalUrl": "https://x.com/yugteo/status/2131872163791516018",
           "parsedId": "2131872163791516018",
-          "outcome": "excluded_reply",
+          "outcome": "outside_72h_window",
           "normalizedId": "2131872163791516018",
           "createdAt": "2026-12-12T22:01:46.000Z",
           "kind": "community-reply"
@@ -82,7 +82,7 @@
           "query": "elysium-ecosystem",
           "originalUrl": "https://x.com/TYWO83/status/2131883636614140258",
           "parsedId": "2131883636614140258",
-          "outcome": "excluded_reply",
+          "outcome": "outside_72h_window",
           "normalizedId": "2131883636614140258",
           "createdAt": "2026-12-12T22:47:22.000Z",
           "kind": "community-reply"
@@ -125,21 +125,22 @@
         },
         {
           "query": "elysium-launches",
+          "originalUrl": "https://x.com/Elytypess/status/2119834009999905269",
+          "parsedId": "2119834009999905269",
+          "outcome": "request_failed",
+          "error": "api.fxtwitter.com returned HTTP 404: Not Found",
+          "httpStatus": 404,
+          "responseMessage": "Not Found",
+          "responseBody": "{\"status\":null,\"thread\":null,\"author\":null,\"code\":404}"
+        },
+        {
+          "query": "elysium-launches",
           "originalUrl": "https://x.com/arbitrum/status/2119802433857888572",
           "parsedId": "2119802433857888572",
           "outcome": "outside_72h_window",
           "normalizedId": "2119802433857888572",
           "createdAt": "2026-11-09T14:40:58.000Z",
           "kind": "community-reply"
-        },
-        {
-          "query": "elysium-launches",
-          "originalUrl": "https://x.com/arbitrum/status/2119802430485406145",
-          "parsedId": "2119802430485406145",
-          "outcome": "outside_72h_window",
-          "normalizedId": "2119802430485406145",
-          "createdAt": "2026-11-09T14:40:58.000Z",
-          "kind": "community-post"
         },
         {
           "query": "montra-community",
@@ -152,27 +153,17 @@
         },
         {
           "query": "montra-community",
-          "originalUrl": "https://x.com/ChillTRD/status/2125978389916098688",
-          "parsedId": "2125978389916098688",
+          "originalUrl": "https://x.com/MontraXYZ/status/2124582171637952520",
+          "parsedId": "2124582171637952520",
           "outcome": "outside_72h_window",
-          "normalizedId": "2125978389916098688",
-          "createdAt": "2026-11-26T15:42:01.000Z",
+          "normalizedId": "2124582171637952520",
+          "createdAt": "2026-11-22T19:13:57.000Z",
           "kind": "community-post"
-        },
-        {
-          "query": "montra-community",
-          "originalUrl": "https://x.com/montra_acc/status/2125980130178892105",
-          "parsedId": "2125980130178892105",
-          "outcome": "request_failed",
-          "error": "api.fxtwitter.com returned HTTP 404: Not Found",
-          "httpStatus": 404,
-          "responseMessage": "Not Found",
-          "responseBody": "{\"status\":null,\"thread\":null,\"author\":null,\"code\":404}"
         }
       ]
     },
     "fallback": {
-      "posts": 54
+      "posts": 53
     }
   },
   "errors": [
@@ -180,32 +171,31 @@
     "elysium-ecosystem: exa: no indexed X status URLs",
     "montra-markets: exa: no indexed X status URLs",
     "elysium-launches: exa: no indexed X status URLs",
+    "elysium-launches: 1 post hydration failures (first: api.fxtwitter.com returned HTTP 404: Not Found).",
     "montra-community: exa: no indexed X status URLs",
-    "montra-community: 1 post hydration failures (first: api.fxtwitter.com returned HTTP 404: Not Found)."
+    "api.fxtwitter.com returned HTTP 500: Internal Server Error"
   ],
   "controlTest": [
     {
-      "id": "2132342033494970866",
-      "url": "https://x.com/0xLarp6/status/2132342033494970866",
-      "outcome": "request_failed",
-      "error": "api.fxtwitter.com returned HTTP 404: Not Found",
-      "httpStatus": 404,
-      "responseMessage": "Not Found",
-      "responseBody": "{\"status\":null,\"thread\":null,\"author\":null,\"code\":404}"
+      "id": "2132832398513746121",
+      "url": "https://x.com/ModusMarket/status/2132832398513746121",
+      "outcome": "hydrated",
+      "normalizedId": "2132832398513746121",
+      "createdAt": "2026-12-15T13:37:24.000Z"
     },
     {
-      "id": "2132308822010331492",
-      "url": "https://x.com/0xLarp6/status/2132308822010331492",
+      "id": "2132766700059922533",
+      "url": "https://x.com/ModusMarket/status/2132766700059922533",
       "outcome": "hydrated",
-      "normalizedId": "2132308822010331492",
-      "createdAt": "2026-12-14T02:56:54.000Z"
+      "normalizedId": "2132766700059922533",
+      "createdAt": "2026-12-15T09:16:20.000Z"
     },
     {
-      "id": "2132289641038651746",
-      "url": "https://x.com/buquyoueryuan/status/2132289641038651746",
+      "id": "2132756738629828719",
+      "url": "https://x.com/Traxkrdotfun/status/2132756738629828719",
       "outcome": "hydrated",
-      "normalizedId": "2132289641038651746",
-      "createdAt": "2026-12-14T01:40:41.000Z"
+      "normalizedId": "2132756738629828719",
+      "createdAt": "2026-12-15T08:36:45.000Z"
     }
   ]
 }

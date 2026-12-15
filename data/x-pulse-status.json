@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
-  "lastAttemptAt": "2026-12-15T02:48:56.292Z",
+  "lastAttemptAt": "2026-12-15T13:53:55.002Z",
   "lastSuccessAt": null,
   "status": "partial",
   "scanMode": "keyword-discovery",
-  "snapshotRetrievedAt": "2026-12-15T02:48:56.293Z",
-  "postCount": 39,
+  "snapshotRetrievedAt": "2026-12-15T13:53:55.003Z",
+  "postCount": 54,
   "channels": {
     "keyword": {
-      "candidates": 20,
+      "candidates": 17,
       "hydrated": 0,
-      "hydrationFailures": 0,
+      "hydrationFailures": 1,
       "dead404": 1,
       "storedPosts": 0,
       "newPosts": 0,
@@ -152,53 +152,27 @@
         },
         {
           "query": "montra-community",
-          "originalUrl": "https://x.com/MontraXYZ/status/2110450949118480844",
-          "parsedId": "2110450949118480844",
+          "originalUrl": "https://x.com/ChillTRD/status/2125978389916098688",
+          "parsedId": "2125978389916098688",
           "outcome": "outside_72h_window",
-          "normalizedId": "2110450949118480844",
-          "createdAt": "2026-10-14T19:21:31.000Z",
+          "normalizedId": "2125978389916098688",
+          "createdAt": "2026-11-26T15:42:01.000Z",
           "kind": "community-post"
         },
         {
           "query": "montra-community",
-          "originalUrl": "https://x.com/Web3Erfann/status/2128186780130120057",
-          "parsedId": "2128186780130120057",
-          "outcome": "outside_72h_window",
-          "normalizedId": "2128186780130120057",
-          "createdAt": "2026-12-02T17:57:22.000Z",
-          "kind": "community-reply"
-        },
-        {
-          "query": "montra-community",
-          "originalUrl": "https://x.com/Web3Erfann/status/2128185774960984330",
-          "parsedId": "2128185774960984330",
-          "outcome": "outside_72h_window",
-          "normalizedId": "2128185774960984330",
-          "createdAt": "2026-12-02T17:53:23.000Z",
-          "kind": "community-post"
-        },
-        {
-          "query": "montra-community",
-          "originalUrl": "https://x.com/Web3Erfann/status/2128186032445096268",
-          "parsedId": "2128186032445096268",
-          "outcome": "outside_72h_window",
-          "normalizedId": "2128186032445096268",
-          "createdAt": "2026-12-02T17:54:24.000Z",
-          "kind": "community-reply"
-        },
-        {
-          "query": "montra-community",
-          "originalUrl": "https://x.com/Web3Erfann/status/2128186188884296054",
-          "parsedId": "2128186188884296054",
-          "outcome": "outside_72h_window",
-          "normalizedId": "2128186188884296054",
-          "createdAt": "2026-12-02T17:55:01.000Z",
-          "kind": "community-reply"
+          "originalUrl": "https://x.com/montra_acc/status/2125980130178892105",
+          "parsedId": "2125980130178892105",
+          "outcome": "request_failed",
+          "error": "api.fxtwitter.com returned HTTP 404: Not Found",
+          "httpStatus": 404,
+          "responseMessage": "Not Found",
+          "responseBody": "{\"status\":null,\"thread\":null,\"author\":null,\"code\":404}"
         }
       ]
     },
     "fallback": {
-      "posts": 39
+      "posts": 54
     }
   },
   "errors": [
@@ -207,15 +181,17 @@
     "montra-markets: exa: no indexed X status URLs",
     "elysium-launches: exa: no indexed X status URLs",
     "montra-community: exa: no indexed X status URLs",
-    "api.fxtwitter.com returned HTTP 404: Not Found"
+    "montra-community: 1 post hydration failures (first: api.fxtwitter.com returned HTTP 404: Not Found)."
   ],
   "controlTest": [
     {
       "id": "2132342033494970866",
       "url": "https://x.com/0xLarp6/status/2132342033494970866",
-      "outcome": "hydrated",
-      "normalizedId": "2132342033494970866",
-      "createdAt": "2026-12-14T05:08:52.000Z"
+      "outcome": "request_failed",
+      "error": "api.fxtwitter.com returned HTTP 404: Not Found",
+      "httpStatus": 404,
+      "responseMessage": "Not Found",
+      "responseBody": "{\"status\":null,\"thread\":null,\"author\":null,\"code\":404}"
     },
     {
       "id": "2132308822010331492",

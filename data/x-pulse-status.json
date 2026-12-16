@@ -1,37 +1,28 @@
 {
   "schemaVersion": 1,
-  "lastAttemptAt": "2026-12-16T11:56:00.623Z",
+  "lastAttemptAt": "2026-12-16T17:56:24.130Z",
   "lastSuccessAt": null,
   "status": "partial",
   "scanMode": "keyword-discovery",
-  "snapshotRetrievedAt": "2026-12-16T11:56:00.624Z",
-  "postCount": 50,
+  "snapshotRetrievedAt": "2026-12-16T17:56:24.131Z",
+  "postCount": 42,
   "channels": {
     "keyword": {
-      "candidates": 18,
-      "hydrated": 1,
+      "candidates": 19,
+      "hydrated": 0,
       "hydrationFailures": 1,
-      "dead404": 1,
-      "storedPosts": 1,
+      "dead404": 2,
+      "storedPosts": 0,
       "newPosts": 0,
       "candidateDetails": [
         {
           "query": "montra-core",
           "originalUrl": "https://x.com/MontraXYZ/status/2132165296551333980",
           "parsedId": "2132165296551333980",
-          "outcome": "stored",
+          "outcome": "outside_72h_window",
           "normalizedId": "2132165296551333980",
           "createdAt": "2026-12-13T17:26:35.000Z",
           "kind": "community-post"
-        },
-        {
-          "query": "montra-core",
-          "originalUrl": "https://x.com/MontraXYZ/status/2132170246198850028",
-          "parsedId": "2132170246198850028",
-          "outcome": "excluded_reply",
-          "normalizedId": "2132170246198850028",
-          "createdAt": "2026-12-13T17:46:15.000Z",
-          "kind": "community-reply"
         },
         {
           "query": "montra-core",
@@ -49,6 +40,15 @@
           "outcome": "outside_72h_window",
           "normalizedId": "2125050612865982507",
           "createdAt": "2026-11-24T02:15:22.000Z",
+          "kind": "community-post"
+        },
+        {
+          "query": "montra-core",
+          "originalUrl": "https://x.com/MontraXYZ/status/2124906512195993898",
+          "parsedId": "2124906512195993898",
+          "outcome": "outside_72h_window",
+          "normalizedId": "2124906512195993898",
+          "createdAt": "2026-11-23T16:42:46.000Z",
           "kind": "community-post"
         },
         {
@@ -85,15 +85,6 @@
           "outcome": "outside_72h_window",
           "normalizedId": "2128250868936155509",
           "createdAt": "2026-12-02T22:12:02.000Z",
-          "kind": "community-post"
-        },
-        {
-          "query": "montra-markets",
-          "originalUrl": "https://x.com/MontraXYZ/status/2124906512195993898",
-          "parsedId": "2124906512195993898",
-          "outcome": "outside_72h_window",
-          "normalizedId": "2124906512195993898",
-          "createdAt": "2026-11-23T16:42:46.000Z",
           "kind": "community-post"
         },
         {
@@ -162,6 +153,15 @@
         },
         {
           "query": "montra-community",
+          "originalUrl": "https://x.com/MontraXYZ/status/2132170246198850028",
+          "parsedId": "2132170246198850028",
+          "outcome": "outside_72h_window",
+          "normalizedId": "2132170246198850028",
+          "createdAt": "2026-12-13T17:46:15.000Z",
+          "kind": "community-reply"
+        },
+        {
+          "query": "montra-community",
           "originalUrl": "https://x.com/MontraXYZ/status/2110450949118480844",
           "parsedId": "2110450949118480844",
           "outcome": "outside_72h_window",
@@ -177,11 +177,20 @@
           "normalizedId": "2119840504795812285",
           "createdAt": "2026-11-09T17:12:15.000Z",
           "kind": "community-post"
+        },
+        {
+          "query": "montra-community",
+          "originalUrl": "https://x.com/i_am_vickyd/status/2127677329296195988",
+          "parsedId": "2127677329296195988",
+          "outcome": "outside_72h_window",
+          "normalizedId": "2127677329296195988",
+          "createdAt": "2026-12-01T08:13:00.000Z",
+          "kind": "community-post"
         }
       ]
     },
     "fallback": {
-      "posts": 49
+      "posts": 42
     }
   },
   "errors": [
@@ -191,7 +200,7 @@
     "elysium-launches: exa: no indexed X status URLs",
     "elysium-launches: 1 post hydration failures (first: api.fxtwitter.com returned HTTP 404: Not Found).",
     "montra-community: exa: no indexed X status URLs",
-    "api.fxtwitter.com returned HTTP 500: Internal Server Error"
+    "api.fxtwitter.com returned HTTP 404: Not Found"
   ],
   "controlTest": [
     {

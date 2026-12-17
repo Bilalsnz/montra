@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "source": "Parallel/Exa public web indexes + FxTwitter public syndication",
-  "retrievedAt": "2026-12-17T22:47:28.372Z",
+  "retrievedAt": "2026-12-17T23:55:09.604Z",
   "windowHours": 72,
   "status": "partial",
   "scanMode": "keyword-discovery",
@@ -23,9 +23,9 @@
     "elysium-launches: 2 post hydration failures (first: api.fxtwitter.com returned HTTP 404: Not Found).",
     "montra-community: exa: no indexed X status URLs",
     "montra-community: 1 post hydration failures (first: api.fxtwitter.com returned HTTP 404: Not Found).",
-    "api.fxtwitter.com returned HTTP 404: Not Found"
+    "api.fxtwitter.com returned HTTP 500: Internal Server Error"
   ],
-  "keywordHitCount": 20,
+  "keywordHitCount": 19,
   "keywordPostCount": 0,
   "keywordHydratedCount": 0,
   "hydrationFailures": 3,
@@ -202,15 +202,6 @@
       "outcome": "outside_72h_window",
       "normalizedId": "2119840504795812285",
       "createdAt": "2026-11-09T17:12:15.000Z",
-      "kind": "community-post"
-    },
-    {
-      "query": "montra-community",
-      "originalUrl": "https://x.com/ElysiumHubHB/status/2130165475183133074",
-      "parsedId": "2130165475183133074",
-      "outcome": "outside_72h_window",
-      "normalizedId": "2130165475183133074",
-      "createdAt": "2026-12-08T05:00:00.000Z",
       "kind": "community-post"
     }
   ],

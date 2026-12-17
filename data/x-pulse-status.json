@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "lastAttemptAt": "2026-12-17T22:47:28.372Z",
+  "lastAttemptAt": "2026-12-17T23:55:09.603Z",
   "lastSuccessAt": null,
   "status": "partial",
   "scanMode": "keyword-discovery",
-  "snapshotRetrievedAt": "2026-12-17T22:47:28.372Z",
+  "snapshotRetrievedAt": "2026-12-17T23:55:09.604Z",
   "postCount": 3,
   "channels": {
     "keyword": {
-      "candidates": 20,
+      "candidates": 19,
       "hydrated": 0,
       "hydrationFailures": 3,
-      "dead404": 3,
+      "dead404": 2,
       "storedPosts": 0,
       "newPosts": 0,
       "candidateDetails": [
@@ -188,15 +188,6 @@
           "normalizedId": "2119840504795812285",
           "createdAt": "2026-11-09T17:12:15.000Z",
           "kind": "community-post"
-        },
-        {
-          "query": "montra-community",
-          "originalUrl": "https://x.com/ElysiumHubHB/status/2130165475183133074",
-          "parsedId": "2130165475183133074",
-          "outcome": "outside_72h_window",
-          "normalizedId": "2130165475183133074",
-          "createdAt": "2026-12-08T05:00:00.000Z",
-          "kind": "community-post"
         }
       ]
     },
@@ -212,7 +203,7 @@
     "elysium-launches: 2 post hydration failures (first: api.fxtwitter.com returned HTTP 404: Not Found).",
     "montra-community: exa: no indexed X status URLs",
     "montra-community: 1 post hydration failures (first: api.fxtwitter.com returned HTTP 404: Not Found).",
-    "api.fxtwitter.com returned HTTP 404: Not Found"
+    "api.fxtwitter.com returned HTTP 500: Internal Server Error"
   ],
   "controlTest": [
     {

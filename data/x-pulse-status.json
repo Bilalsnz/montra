@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "lastAttemptAt": "2026-12-17T20:47:02.873Z",
+  "lastAttemptAt": "2026-12-17T22:47:28.372Z",
   "lastSuccessAt": null,
   "status": "partial",
   "scanMode": "keyword-discovery",
-  "snapshotRetrievedAt": "2026-12-17T20:47:02.874Z",
+  "snapshotRetrievedAt": "2026-12-17T22:47:28.372Z",
   "postCount": 3,
   "channels": {
     "keyword": {

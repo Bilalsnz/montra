@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "lastAttemptAt": "2026-12-17T12:56:48.558Z",
+  "lastAttemptAt": "2026-12-17T16:03:16.950Z",
   "lastSuccessAt": null,
-  "status": "partial",
+  "status": "failed",
   "scanMode": "keyword-discovery",
   "snapshotRetrievedAt": "2026-12-17T12:56:48.559Z",
   "postCount": 8,
@@ -206,37 +206,6 @@
     }
   },
   "errors": [
-    "montra-core: exa: no indexed X status URLs",
-    "elysium-ecosystem: exa: no indexed X status URLs",
-    "montra-markets: exa: no indexed X status URLs",
-    "montra-markets: 2 post hydration failures (first: api.fxtwitter.com returned HTTP 404: Not Found).",
-    "elysium-launches: exa: no indexed X status URLs",
-    "elysium-launches: 1 post hydration failures (first: api.fxtwitter.com returned HTTP 404: Not Found).",
-    "montra-community: exa: no indexed X status URLs",
-    "montra-community: 1 post hydration failures (first: api.fxtwitter.com returned HTTP 404: Not Found).",
-    "api.fxtwitter.com returned HTTP 500: Internal Server Error"
-  ],
-  "controlTest": [
-    {
-      "id": "2132832398513746121",
-      "url": "https://x.com/ModusMarket/status/2132832398513746121",
-      "outcome": "hydrated",
-      "normalizedId": "2132832398513746121",
-      "createdAt": "2026-12-15T13:37:24.000Z"
-    },
-    {
-      "id": "2132766700059922533",
-      "url": "https://x.com/ModusMarket/status/2132766700059922533",
-      "outcome": "hydrated",
-      "normalizedId": "2132766700059922533",
-      "createdAt": "2026-12-15T09:16:20.000Z"
-    },
-    {
-      "id": "2132756738629828719",
-      "url": "https://x.com/Traxkrdotfun/status/2132756738629828719",
-      "outcome": "hydrated",
-      "normalizedId": "2132756738629828719",
-      "createdAt": "2026-12-15T08:36:45.000Z"
-    }
+    "Error: Free keyword search and public-account fallback failed; previous snapshot remains untouched. montra-core: parallel: parallel search HTTP 429 | exa: no indexed X status URLs | elysium-ecosystem: parallel: parallel search HTTP 429 | exa: no indexed X status URLs | montra-markets: parallel: parallel search HTTP 429 | exa: no indexed X status URLs | elysium-launches: parallel: parallel search HTTP 429 | exa: no indexed X status URLs | montra-community: parallel: parallel search HTTP 429 | exa: no indexed X status URLs | api.fxtwitter.com returned HTTP 500: Internal Server Error\n    at buildSnapshot (file:///home/runner/work/montra/montra/scripts/scan-x-pulse.mjs:289:64)\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async main (file:///home/runner/work/montra/montra/scripts/scan-x-pulse.mjs:332:20)"
   ]
 }

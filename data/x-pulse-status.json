@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
-  "lastAttemptAt": "2026-12-17T01:55:12.898Z",
+  "lastAttemptAt": "2026-12-17T05:46:24.576Z",
   "lastSuccessAt": null,
   "status": "partial",
   "scanMode": "keyword-discovery",
-  "snapshotRetrievedAt": "2026-12-17T01:55:12.899Z",
-  "postCount": 17,
+  "snapshotRetrievedAt": "2026-12-17T05:46:24.576Z",
+  "postCount": 14,
   "channels": {
     "keyword": {
       "candidates": 20,
       "hydrated": 0,
-      "hydrationFailures": 4,
+      "hydrationFailures": 5,
       "dead404": 3,
       "storedPosts": 0,
       "newPosts": 0,
@@ -127,6 +127,16 @@
         },
         {
           "query": "elysium-launches",
+          "originalUrl": "https://x.com/ElymonPoke/status/2126981928519696507",
+          "parsedId": "2126981928519696507",
+          "outcome": "request_failed",
+          "error": "api.fxtwitter.com returned HTTP 404: Not Found",
+          "httpStatus": 404,
+          "responseMessage": "Not Found",
+          "responseBody": "{\"status\":{\"type\":\"tombstone\",\"provider\":\"twitter\",\"reason\":\"unavailable\",\"message\":\"This post is unavailable\",\"id\":\"2126981928519696507\",\"url\":\"https://x.com/i/status/2126981928519696507\"},\"thread\":null,\"author\":null,\"code\":404}"
+        },
+        {
+          "query": "elysium-launches",
           "originalUrl": "https://x.com/motiondotxyz/status/2129993566453633521",
           "parsedId": "2129993566453633521",
           "outcome": "outside_72h_window",
@@ -151,16 +161,6 @@
           "normalizedId": "2129999203900227669",
           "createdAt": "2026-12-07T17:59:18.000Z",
           "kind": "community-reply"
-        },
-        {
-          "query": "elysium-launches",
-          "originalUrl": "https://x.com/ElymonPoke/status/2126981928519696507",
-          "parsedId": "2126981928519696507",
-          "outcome": "request_failed",
-          "error": "api.fxtwitter.com returned HTTP 404: Not Found",
-          "httpStatus": 404,
-          "responseMessage": "Not Found",
-          "responseBody": "{\"status\":{\"type\":\"tombstone\",\"provider\":\"twitter\",\"reason\":\"unavailable\",\"message\":\"This post is unavailable\",\"id\":\"2126981928519696507\",\"url\":\"https://x.com/i/status/2126981928519696507\"},\"thread\":null,\"author\":null,\"code\":404}"
         },
         {
           "query": "montra-community",
@@ -194,15 +194,16 @@
           "query": "montra-community",
           "originalUrl": "https://x.com/Rsooker1/status/2126005266013684015",
           "parsedId": "2126005266013684015",
-          "outcome": "outside_72h_window",
-          "normalizedId": "2126005266013684015",
-          "createdAt": "2026-11-26T17:28:49.000Z",
-          "kind": "community-reply"
+          "outcome": "request_failed",
+          "error": "api.fxtwitter.com returned HTTP 404: Not Found",
+          "httpStatus": 404,
+          "responseMessage": "Not Found",
+          "responseBody": "{\"status\":null,\"thread\":null,\"author\":null,\"code\":404}"
         }
       ]
     },
     "fallback": {
-      "posts": 17
+      "posts": 14
     }
   },
   "errors": [
@@ -213,7 +214,8 @@
     "elysium-launches: exa: no indexed X status URLs",
     "elysium-launches: 1 post hydration failures (first: api.fxtwitter.com returned HTTP 404: Not Found).",
     "montra-community: exa: no indexed X status URLs",
-    "montra-community: 1 post hydration failures (first: api.fxtwitter.com returned HTTP 404: Not Found)."
+    "montra-community: 2 post hydration failures (first: api.fxtwitter.com returned HTTP 404: Not Found).",
+    "api.fxtwitter.com returned HTTP 500: Internal Server Error"
   ],
   "controlTest": [
     {

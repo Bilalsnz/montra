@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "source": "Parallel/Exa public web indexes + FxTwitter public syndication",
-  "retrievedAt": "2026-12-17T01:55:12.899Z",
+  "retrievedAt": "2026-12-17T05:46:24.576Z",
   "windowHours": 72,
   "status": "partial",
   "scanMode": "keyword-discovery",
@@ -23,12 +23,13 @@
     "elysium-launches: exa: no indexed X status URLs",
     "elysium-launches: 1 post hydration failures (first: api.fxtwitter.com returned HTTP 404: Not Found).",
     "montra-community: exa: no indexed X status URLs",
-    "montra-community: 1 post hydration failures (first: api.fxtwitter.com returned HTTP 404: Not Found)."
+    "montra-community: 2 post hydration failures (first: api.fxtwitter.com returned HTTP 404: Not Found).",
+    "api.fxtwitter.com returned HTTP 500: Internal Server Error"
   ],
   "keywordHitCount": 20,
   "keywordPostCount": 0,
   "keywordHydratedCount": 0,
-  "hydrationFailures": 4,
+  "hydrationFailures": 5,
   "candidateDiagnostics": [
     {
       "query": "montra-core",
@@ -142,6 +143,16 @@
     },
     {
       "query": "elysium-launches",
+      "originalUrl": "https://x.com/ElymonPoke/status/2126981928519696507",
+      "parsedId": "2126981928519696507",
+      "outcome": "request_failed",
+      "error": "api.fxtwitter.com returned HTTP 404: Not Found",
+      "httpStatus": 404,
+      "responseMessage": "Not Found",
+      "responseBody": "{\"status\":{\"type\":\"tombstone\",\"provider\":\"twitter\",\"reason\":\"unavailable\",\"message\":\"This post is unavailable\",\"id\":\"2126981928519696507\",\"url\":\"https://x.com/i/status/2126981928519696507\"},\"thread\":null,\"author\":null,\"code\":404}"
+    },
+    {
+      "query": "elysium-launches",
       "originalUrl": "https://x.com/motiondotxyz/status/2129993566453633521",
       "parsedId": "2129993566453633521",
       "outcome": "outside_72h_window",
@@ -166,16 +177,6 @@
       "normalizedId": "2129999203900227669",
       "createdAt": "2026-12-07T17:59:18.000Z",
       "kind": "community-reply"
-    },
-    {
-      "query": "elysium-launches",
-      "originalUrl": "https://x.com/ElymonPoke/status/2126981928519696507",
-      "parsedId": "2126981928519696507",
-      "outcome": "request_failed",
-      "error": "api.fxtwitter.com returned HTTP 404: Not Found",
-      "httpStatus": 404,
-      "responseMessage": "Not Found",
-      "responseBody": "{\"status\":{\"type\":\"tombstone\",\"provider\":\"twitter\",\"reason\":\"unavailable\",\"message\":\"This post is unavailable\",\"id\":\"2126981928519696507\",\"url\":\"https://x.com/i/status/2126981928519696507\"},\"thread\":null,\"author\":null,\"code\":404}"
     },
     {
       "query": "montra-community",
@@ -209,13 +210,14 @@
       "query": "montra-community",
       "originalUrl": "https://x.com/Rsooker1/status/2126005266013684015",
       "parsedId": "2126005266013684015",
-      "outcome": "outside_72h_window",
-      "normalizedId": "2126005266013684015",
-      "createdAt": "2026-11-26T17:28:49.000Z",
-      "kind": "community-reply"
+      "outcome": "request_failed",
+      "error": "api.fxtwitter.com returned HTTP 404: Not Found",
+      "httpStatus": 404,
+      "responseMessage": "Not Found",
+      "responseBody": "{\"status\":null,\"thread\":null,\"author\":null,\"code\":404}"
     }
   ],
-  "postCount": 17,
+  "postCount": 14,
   "posts": [
     {
       "id": "2132832398513746121",
@@ -489,65 +491,6 @@
       "kind": "community-reply",
       "conversationRoot": "47 new quote pair assets are now live on Montra.",
       "conversationRootUrl": "https://x.com/MontraXYZ/status/2132165296551333980",
-      "firstSeenAt": "2026-12-15T13:53:55.003Z"
-    },
-    {
-      "id": "2132342033494970866",
-      "url": "https://x.com/0xLarp6/status/2132342033494970866",
-      "text": "@MontraXYZ Wtf the price",
-      "author": "Zhōu Yú 周瑜",
-      "handle": "0xLarp6",
-      "avatar": "https://pbs.twimg.com/profile_images/2113650724748058625/Jno5yEgk_200x200.jpg",
-      "createdAt": "2026-12-14T05:08:52.000Z",
-      "likes": 0,
-      "reposts": 0,
-      "replies": 0,
-      "views": 5,
-      "query": "replies to @MontraXYZ",
-      "source": "FxTwitter / FxEmbed",
-      "retrievedAt": "2026-12-14T06:45:59.001Z",
-      "kind": "community-reply",
-      "conversationRoot": "47 new quote pair assets are now live on Montra.",
-      "conversationRootUrl": "https://x.com/MontraXYZ/status/2132165296551333980",
-      "firstSeenAt": "2026-12-14T06:45:59.001Z"
-    },
-    {
-      "id": "2132308822010331492",
-      "url": "https://x.com/0xLarp6/status/2132308822010331492",
-      "text": "@MontraXYZ why the price goes down?",
-      "author": "Zhōu Yú 周瑜",
-      "handle": "0xLarp6",
-      "avatar": "https://pbs.twimg.com/profile_images/2113650724748058625/Jno5yEgk_200x200.jpg",
-      "createdAt": "2026-12-14T02:56:54.000Z",
-      "likes": 0,
-      "reposts": 0,
-      "replies": 0,
-      "views": 39,
-      "query": "replies to @MontraXYZ",
-      "source": "FxTwitter / FxEmbed",
-      "retrievedAt": "2026-12-15T13:53:55.003Z",
-      "kind": "community-reply",
-      "conversationRoot": "47 new quote pair assets are now live on Montra.",
-      "conversationRootUrl": "https://x.com/MontraXYZ/status/2132165296551333980",
-      "firstSeenAt": "2026-12-14T06:45:59.001Z"
-    },
-    {
-      "id": "2132295212685041913",
-      "url": "https://x.com/kun090120/status/2132295212685041913",
-      "text": "Có một điều mà anh em chưa biết về Builder trên @MontraXYZ \nMontra không chỉ muốn dừng lại ở việc cung cấp các công cụ như Lauch, swap,composite hay Staking mà họ còn hướng tới với sự lâu dài từ nhưngx nhóm người dùng muốn tự xây dựng và triển khai các sản phẩm trong hệ sinh thái của họ . Đây thực sự một trong những điểm thú vị mà tôi đang quan tâm .\nNhững nhà phát triển có thể tích hợp sản phẩm của mình trên Montra như \n-Bot và Agent AI\n-Lauchpad riêng \n-Trading Terminal\n-Công cụ cho creator\nĐặc điểm hay ở đây là một sản phẩm của bạn được tạo bên ngoài cũng có thể kết nối với hệ thống lauch của Montra và mang lại người dùng mới vào hệ sinh thái của họ .\nPhần thưởng của bạn nhận được không phải là khối lượng giao dịch mà là 25% phần phí protocol mà Montra thu được từ các giao dịch đủ điều kiện của token lauch\n🪂 Dưới đây một số HD đơn giản bạn cần biết :\n👉Đăng ký ví nhận thưởng và ký điều khoản chương trình\n👉Tạo một Builder Code riêng cho sản phẩm\n👉Tích hợp mã này vào giao dịch launch mà sản phẩm gửi đến Montra.\n👉Team xem xét sản phẩm và phê duyệt.\n👉Theo dõi các token được ghi nhận, báo cáo thu nhập và khoản thanh toán trên Builder Desk\n\n#montra #Elysium",
-      "author": "Kun",
-      "handle": "kun090120",
-      "avatar": "https://pbs.twimg.com/profile_images/2125037674507689984/Wm1u0pII_200x200.jpg",
-      "createdAt": "2026-12-14T02:02:49.000Z",
-      "likes": 10,
-      "reposts": 0,
-      "replies": 4,
-      "views": 130,
-      "query": "community author @kun090120",
-      "source": "FxTwitter / FxEmbed",
-      "retrievedAt": "2026-12-15T13:53:55.003Z",
-      "kind": "community-post",
-      "discoverySource": "community-author-timeline",
       "firstSeenAt": "2026-12-15T13:53:55.003Z"
     }
   ],

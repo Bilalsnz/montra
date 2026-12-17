@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "source": "Parallel/Exa public web indexes + FxTwitter public syndication",
-  "retrievedAt": "2026-12-17T05:46:24.576Z",
+  "retrievedAt": "2026-12-17T08:52:34.491Z",
   "windowHours": 72,
   "status": "partial",
   "scanMode": "keyword-discovery",
@@ -23,13 +23,13 @@
     "elysium-launches: exa: no indexed X status URLs",
     "elysium-launches: 1 post hydration failures (first: api.fxtwitter.com returned HTTP 404: Not Found).",
     "montra-community: exa: no indexed X status URLs",
-    "montra-community: 2 post hydration failures (first: api.fxtwitter.com returned HTTP 404: Not Found).",
-    "api.fxtwitter.com returned HTTP 500: Internal Server Error"
+    "montra-community: 1 post hydration failures (first: api.fxtwitter.com returned HTTP 404: Not Found).",
+    "api.fxtwitter.com returned HTTP 404: Not Found"
   ],
   "keywordHitCount": 20,
   "keywordPostCount": 0,
   "keywordHydratedCount": 0,
-  "hydrationFailures": 5,
+  "hydrationFailures": 4,
   "candidateDiagnostics": [
     {
       "query": "montra-core",
@@ -210,14 +210,13 @@
       "query": "montra-community",
       "originalUrl": "https://x.com/Rsooker1/status/2126005266013684015",
       "parsedId": "2126005266013684015",
-      "outcome": "request_failed",
-      "error": "api.fxtwitter.com returned HTTP 404: Not Found",
-      "httpStatus": 404,
-      "responseMessage": "Not Found",
-      "responseBody": "{\"status\":null,\"thread\":null,\"author\":null,\"code\":404}"
+      "outcome": "outside_72h_window",
+      "normalizedId": "2126005266013684015",
+      "createdAt": "2026-11-26T17:28:49.000Z",
+      "kind": "community-reply"
     }
   ],
-  "postCount": 14,
+  "postCount": 12,
   "posts": [
     {
       "id": "2132832398513746121",
@@ -451,46 +450,6 @@
       "kind": "community-reply",
       "conversationRoot": "A quick heads-up for our builders: we’ve made a few changes to how you launch programmatically.\n\nhttps://montramarkets.xyz/docs/launch-with",
       "conversationRootUrl": "https://x.com/MontraXYZ/status/2132170246198850028",
-      "firstSeenAt": "2026-12-15T13:53:55.003Z"
-    },
-    {
-      "id": "2132382405810106700",
-      "url": "https://x.com/DECN999/status/2132382405810106700",
-      "text": "@MontraXYZ The chain is worst",
-      "author": "Yandot",
-      "handle": "DECN999",
-      "avatar": "https://pbs.twimg.com/profile_images/2132063466500603904/X44thjeN_200x200.jpg",
-      "createdAt": "2026-12-14T07:49:17.000Z",
-      "likes": 0,
-      "reposts": 0,
-      "replies": 0,
-      "views": 37,
-      "query": "replies to @MontraXYZ",
-      "source": "FxTwitter / FxEmbed",
-      "retrievedAt": "2026-12-15T13:53:55.003Z",
-      "kind": "community-reply",
-      "conversationRoot": "47 new quote pair assets are now live on Montra.",
-      "conversationRootUrl": "https://x.com/MontraXYZ/status/2132165296551333980",
-      "firstSeenAt": "2026-12-15T13:53:55.003Z"
-    },
-    {
-      "id": "2132366782648439177",
-      "url": "https://x.com/SBSecurity_/status/2132366782648439177",
-      "text": "@MontraXYZ Someone’s been cooking 🧑‍🍳",
-      "author": "SBSecurity",
-      "handle": "SBSecurity_",
-      "avatar": "https://pbs.twimg.com/profile_images/1848333824918224896/AKnxbBHk_200x200.png",
-      "createdAt": "2026-12-14T06:47:13.000Z",
-      "likes": 0,
-      "reposts": 0,
-      "replies": 0,
-      "views": 132,
-      "query": "replies to @MontraXYZ",
-      "source": "FxTwitter / FxEmbed",
-      "retrievedAt": "2026-12-15T13:53:55.003Z",
-      "kind": "community-reply",
-      "conversationRoot": "47 new quote pair assets are now live on Montra.",
-      "conversationRootUrl": "https://x.com/MontraXYZ/status/2132165296551333980",
       "firstSeenAt": "2026-12-15T13:53:55.003Z"
     }
   ],

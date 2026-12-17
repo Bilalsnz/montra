@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "lastAttemptAt": "2026-12-17T05:46:24.576Z",
+  "lastAttemptAt": "2026-12-17T08:52:34.490Z",
   "lastSuccessAt": null,
   "status": "partial",
   "scanMode": "keyword-discovery",
-  "snapshotRetrievedAt": "2026-12-17T05:46:24.576Z",
-  "postCount": 14,
+  "snapshotRetrievedAt": "2026-12-17T08:52:34.491Z",
+  "postCount": 12,
   "channels": {
     "keyword": {
       "candidates": 20,
       "hydrated": 0,
-      "hydrationFailures": 5,
-      "dead404": 3,
+      "hydrationFailures": 4,
+      "dead404": 4,
       "storedPosts": 0,
       "newPosts": 0,
       "candidateDetails": [
@@ -194,16 +194,15 @@
           "query": "montra-community",
           "originalUrl": "https://x.com/Rsooker1/status/2126005266013684015",
           "parsedId": "2126005266013684015",
-          "outcome": "request_failed",
-          "error": "api.fxtwitter.com returned HTTP 404: Not Found",
-          "httpStatus": 404,
-          "responseMessage": "Not Found",
-          "responseBody": "{\"status\":null,\"thread\":null,\"author\":null,\"code\":404}"
+          "outcome": "outside_72h_window",
+          "normalizedId": "2126005266013684015",
+          "createdAt": "2026-11-26T17:28:49.000Z",
+          "kind": "community-reply"
         }
       ]
     },
     "fallback": {
-      "posts": 14
+      "posts": 12
     }
   },
   "errors": [
@@ -214,8 +213,8 @@
     "elysium-launches: exa: no indexed X status URLs",
     "elysium-launches: 1 post hydration failures (first: api.fxtwitter.com returned HTTP 404: Not Found).",
     "montra-community: exa: no indexed X status URLs",
-    "montra-community: 2 post hydration failures (first: api.fxtwitter.com returned HTTP 404: Not Found).",
-    "api.fxtwitter.com returned HTTP 500: Internal Server Error"
+    "montra-community: 1 post hydration failures (first: api.fxtwitter.com returned HTTP 404: Not Found).",
+    "api.fxtwitter.com returned HTTP 404: Not Found"
   ],
   "controlTest": [
     {

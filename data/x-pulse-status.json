@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "lastAttemptAt": "2026-12-18T18:23:40.169Z",
+  "lastAttemptAt": "2026-12-18T20:29:58.748Z",
   "lastSuccessAt": null,
   "status": "partial",
   "scanMode": "keyword-discovery",
-  "snapshotRetrievedAt": "2026-12-18T18:23:40.170Z",
+  "snapshotRetrievedAt": "2026-12-18T20:29:58.749Z",
   "postCount": 1,
   "channels": {
     "keyword": {
@@ -136,6 +136,15 @@
         },
         {
           "query": "elysium-launches",
+          "originalUrl": "https://x.com/ElyOrbit/status/2118221057152758136",
+          "parsedId": "2118221057152758136",
+          "outcome": "outside_72h_window",
+          "normalizedId": "2118221057152758136",
+          "createdAt": "2026-11-05T05:57:09.000Z",
+          "kind": "community-post"
+        },
+        {
+          "query": "elysium-launches",
           "originalUrl": "https://x.com/Pairdfamily/status/2130396719611252776",
           "parsedId": "2130396719611252776",
           "outcome": "outside_72h_window",
@@ -150,15 +159,6 @@
           "outcome": "outside_72h_window",
           "normalizedId": "2129993566453633521",
           "createdAt": "2026-12-07T17:36:54.000Z",
-          "kind": "community-post"
-        },
-        {
-          "query": "elysium-launches",
-          "originalUrl": "https://x.com/ElyOrbit/status/2118221057152758136",
-          "parsedId": "2118221057152758136",
-          "outcome": "outside_72h_window",
-          "normalizedId": "2118221057152758136",
-          "createdAt": "2026-11-05T05:57:09.000Z",
           "kind": "community-post"
         },
         {

@@ -1,19 +1,19 @@
 {
   "schemaVersion": 1,
-  "lastAttemptAt": "2026-12-18T05:55:09.548Z",
+  "lastAttemptAt": "2026-12-18T08:21:51.335Z",
   "lastSuccessAt": null,
   "status": "partial",
   "scanMode": "keyword-discovery",
-  "snapshotRetrievedAt": "2026-12-18T05:55:09.549Z",
-  "postCount": 3,
+  "snapshotRetrievedAt": "2026-12-18T08:21:51.336Z",
+  "postCount": 4,
   "channels": {
     "keyword": {
       "candidates": 20,
-      "hydrated": 0,
+      "hydrated": 1,
       "hydrationFailures": 1,
-      "dead404": 2,
-      "storedPosts": 0,
-      "newPosts": 0,
+      "dead404": 1,
+      "storedPosts": 1,
+      "newPosts": 1,
       "candidateDetails": [
         {
           "query": "montra-core",
@@ -53,6 +53,24 @@
         },
         {
           "query": "elysium-ecosystem",
+          "originalUrl": "https://x.com/gkisokay/status/2130469534645776580",
+          "parsedId": "2130469534645776580",
+          "outcome": "outside_72h_window",
+          "normalizedId": "2130469534645776580",
+          "createdAt": "2026-12-09T01:08:13.000Z",
+          "kind": "community-post"
+        },
+        {
+          "query": "elysium-ecosystem",
+          "originalUrl": "https://x.com/ZockerAlt/status/2133073327136579722",
+          "parsedId": "2133073327136579722",
+          "outcome": "stored",
+          "normalizedId": "2133073327136579722",
+          "createdAt": "2026-12-16T05:34:46.000Z",
+          "kind": "community-post"
+        },
+        {
+          "query": "elysium-ecosystem",
           "originalUrl": "https://x.com/ChillTRD/status/2128263446252982697",
           "parsedId": "2128263446252982697",
           "outcome": "outside_72h_window",
@@ -62,29 +80,11 @@
         },
         {
           "query": "elysium-ecosystem",
-          "originalUrl": "https://x.com/that1618guy/status/2126451553770823731",
-          "parsedId": "2126451553770823731",
+          "originalUrl": "https://x.com/ElysiumDaily/status/2128655528087753206",
+          "parsedId": "2128655528087753206",
           "outcome": "outside_72h_window",
-          "normalizedId": "2126451553770823731",
-          "createdAt": "2026-11-27T23:02:12.000Z",
-          "kind": "community-post"
-        },
-        {
-          "query": "elysium-ecosystem",
-          "originalUrl": "https://x.com/ChillTRD/status/2128291118500749746",
-          "parsedId": "2128291118500749746",
-          "outcome": "outside_72h_window",
-          "normalizedId": "2128291118500749746",
-          "createdAt": "2026-12-03T00:51:59.000Z",
-          "kind": "community-reply"
-        },
-        {
-          "query": "elysium-ecosystem",
-          "originalUrl": "https://x.com/MCGlive/status/2128250868936155509",
-          "parsedId": "2128250868936155509",
-          "outcome": "outside_72h_window",
-          "normalizedId": "2128250868936155509",
-          "createdAt": "2026-12-02T22:12:02.000Z",
+          "normalizedId": "2128655528087753206",
+          "createdAt": "2026-12-04T01:00:01.000Z",
           "kind": "community-post"
         },
         {
@@ -204,12 +204,11 @@
   },
   "errors": [
     "montra-core: exa: no indexed X status URLs",
-    "elysium-ecosystem: exa: no indexed X status URLs",
     "montra-markets: exa: no indexed X status URLs",
     "elysium-launches: exa: no indexed X status URLs",
     "montra-community: exa: no indexed X status URLs",
     "montra-community: 1 post hydration failures (first: api.fxtwitter.com returned HTTP 404: Not Found).",
-    "api.fxtwitter.com returned HTTP 404: Not Found"
+    "api.fxtwitter.com returned HTTP 500: Internal Server Error"
   ],
   "controlTest": [
     {

@@ -1,12 +1,13 @@
 {
   "schemaVersion": 2,
   "source": "Parallel/Exa public web indexes + FxTwitter public syndication",
-  "retrievedAt": "2026-12-18T05:55:09.549Z",
+  "retrievedAt": "2026-12-18T08:21:51.336Z",
   "windowHours": 72,
   "status": "partial",
   "scanMode": "keyword-discovery",
   "providers": [
-    "parallel"
+    "parallel",
+    "parallel+exa"
   ],
   "queriesSucceeded": [
     "montra-core",
@@ -17,16 +18,15 @@
   ],
   "queryErrors": [
     "montra-core: exa: no indexed X status URLs",
-    "elysium-ecosystem: exa: no indexed X status URLs",
     "montra-markets: exa: no indexed X status URLs",
     "elysium-launches: exa: no indexed X status URLs",
     "montra-community: exa: no indexed X status URLs",
     "montra-community: 1 post hydration failures (first: api.fxtwitter.com returned HTTP 404: Not Found).",
-    "api.fxtwitter.com returned HTTP 404: Not Found"
+    "api.fxtwitter.com returned HTTP 500: Internal Server Error"
   ],
   "keywordHitCount": 20,
-  "keywordPostCount": 0,
-  "keywordHydratedCount": 0,
+  "keywordPostCount": 1,
+  "keywordHydratedCount": 1,
   "hydrationFailures": 1,
   "candidateDiagnostics": [
     {
@@ -67,6 +67,24 @@
     },
     {
       "query": "elysium-ecosystem",
+      "originalUrl": "https://x.com/gkisokay/status/2130469534645776580",
+      "parsedId": "2130469534645776580",
+      "outcome": "outside_72h_window",
+      "normalizedId": "2130469534645776580",
+      "createdAt": "2026-12-09T01:08:13.000Z",
+      "kind": "community-post"
+    },
+    {
+      "query": "elysium-ecosystem",
+      "originalUrl": "https://x.com/ZockerAlt/status/2133073327136579722",
+      "parsedId": "2133073327136579722",
+      "outcome": "stored",
+      "normalizedId": "2133073327136579722",
+      "createdAt": "2026-12-16T05:34:46.000Z",
+      "kind": "community-post"
+    },
+    {
+      "query": "elysium-ecosystem",
       "originalUrl": "https://x.com/ChillTRD/status/2128263446252982697",
       "parsedId": "2128263446252982697",
       "outcome": "outside_72h_window",
@@ -76,29 +94,11 @@
     },
     {
       "query": "elysium-ecosystem",
-      "originalUrl": "https://x.com/that1618guy/status/2126451553770823731",
-      "parsedId": "2126451553770823731",
+      "originalUrl": "https://x.com/ElysiumDaily/status/2128655528087753206",
+      "parsedId": "2128655528087753206",
       "outcome": "outside_72h_window",
-      "normalizedId": "2126451553770823731",
-      "createdAt": "2026-11-27T23:02:12.000Z",
-      "kind": "community-post"
-    },
-    {
-      "query": "elysium-ecosystem",
-      "originalUrl": "https://x.com/ChillTRD/status/2128291118500749746",
-      "parsedId": "2128291118500749746",
-      "outcome": "outside_72h_window",
-      "normalizedId": "2128291118500749746",
-      "createdAt": "2026-12-03T00:51:59.000Z",
-      "kind": "community-reply"
-    },
-    {
-      "query": "elysium-ecosystem",
-      "originalUrl": "https://x.com/MCGlive/status/2128250868936155509",
-      "parsedId": "2128250868936155509",
-      "outcome": "outside_72h_window",
-      "normalizedId": "2128250868936155509",
-      "createdAt": "2026-12-02T22:12:02.000Z",
+      "normalizedId": "2128655528087753206",
+      "createdAt": "2026-12-04T01:00:01.000Z",
       "kind": "community-post"
     },
     {
@@ -211,8 +211,26 @@
       "kind": "community-post"
     }
   ],
-  "postCount": 3,
+  "postCount": 4,
   "posts": [
+    {
+      "id": "2133073327136579722",
+      "url": "https://x.com/ZockerAlt/status/2133073327136579722",
+      "text": "Didn’t think we’d see a Hyperliquid L2 moving this much size this early, but here we are.\n\n@Enter_Elysium is the high-performance L2 built by @Kinetiq_xyz specifically to accelerate the Hyperliquid ecosystem.\n\nMainnet went live Nov 9, 2026. Gas is paid in HYPE, blocks are 100ms, and it has native HyperCore composability. \n\nIt already crossed $3B in cumulative DEX volume in about a month.\n\nThis is the fast lane for Hyperliquid activity beyond pure perps.\n\n[1] What Elysium actually is\n\n• Arbitrum Orbit L2 settling to HyperEVM (Chain ID 999)\n• 100ms blocks with 300 Mgas/s throughput\n• HYPE as native gas (1:1 from HyperEVM)\n• Native HyperCore composability via EL1Read/EL1Write precompiles\n\nIt keeps assets, settlement, and market structure inside the Hyperliquid ecosystem instead of fragmenting them.\n\n[2] Why the value accrual model matters\n\nSequencer revenue is structured for alignment:\n\n• 25% to builders (incentives, rebates, growth)\n• 50% buys & burns KNTQ (via the Assistance Fund)\n• 25% protocol operations\n\nEvery transaction settles in HYPE. Activity on Elysium drives more HyperCore volume and fees. \n\nSuccess on Elysium is designed to be additive to Hyperliquid (HYPE + KNTQ) rather ",
+      "author": "Zocker",
+      "handle": "ZockerAlt",
+      "avatar": "https://pbs.twimg.com/profile_images/1973122887641956352/ffxPz1Zs_200x200.jpg",
+      "createdAt": "2026-12-16T05:34:46.000Z",
+      "likes": 252,
+      "reposts": 45,
+      "replies": 70,
+      "views": 41639,
+      "query": "Elysium chain ecosystem site:x.com",
+      "source": "Parallel/Exa public web index + FxTwitter hydration",
+      "retrievedAt": "2026-12-18T08:21:51.336Z",
+      "kind": "community-post",
+      "firstSeenAt": "2026-12-18T08:21:51.336Z"
+    },
     {
       "id": "2132832398513746121",
       "url": "https://x.com/ModusMarket/status/2132832398513746121",

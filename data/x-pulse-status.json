@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "lastAttemptAt": "2026-12-19T17:54:30.824Z",
+  "lastAttemptAt": "2026-12-19T20:14:36.249Z",
   "lastSuccessAt": null,
   "status": "partial",
   "scanMode": "keyword-discovery",
-  "snapshotRetrievedAt": "2026-12-19T17:54:30.825Z",
+  "snapshotRetrievedAt": "2026-12-19T20:14:36.250Z",
   "postCount": 17,
   "channels": {
     "keyword": {
       "candidates": 20,
       "hydrated": 0,
-      "hydrationFailures": 1,
-      "dead404": 2,
+      "hydrationFailures": 0,
+      "dead404": 1,
       "storedPosts": 0,
       "newPosts": 0,
       "candidateDetails": [
@@ -89,30 +89,29 @@
         },
         {
           "query": "montra-markets",
-          "originalUrl": "https://x.com/NestExchange/status/2126032503844536542",
-          "parsedId": "2126032503844536542",
-          "outcome": "outside_72h_window",
-          "normalizedId": "2126032503844536542",
-          "createdAt": "2026-11-26T19:17:03.000Z",
-          "kind": "community-post"
-        },
-        {
-          "query": "montra-markets",
-          "originalUrl": "https://x.com/theryomac/status/2126036255632773201",
-          "parsedId": "2126036255632773201",
-          "outcome": "request_failed",
-          "error": "api.fxtwitter.com returned HTTP 404: Not Found",
-          "httpStatus": 404,
-          "responseMessage": "Not Found",
-          "responseBody": "{\"status\":null,\"thread\":null,\"author\":null,\"code\":404}"
-        },
-        {
-          "query": "montra-markets",
           "originalUrl": "https://x.com/MontraXYZ/status/2125050612865982507",
           "parsedId": "2125050612865982507",
           "outcome": "outside_72h_window",
           "normalizedId": "2125050612865982507",
           "createdAt": "2026-11-24T02:15:22.000Z",
+          "kind": "community-post"
+        },
+        {
+          "query": "montra-markets",
+          "originalUrl": "https://x.com/MontraXYZ/status/2122125037394334076",
+          "parsedId": "2122125037394334076",
+          "outcome": "outside_72h_window",
+          "normalizedId": "2122125037394334076",
+          "createdAt": "2026-11-16T00:30:10.000Z",
+          "kind": "community-post"
+        },
+        {
+          "query": "montra-markets",
+          "originalUrl": "https://x.com/MontraXYZ/status/2124582171637952520",
+          "parsedId": "2124582171637952520",
+          "outcome": "outside_72h_window",
+          "normalizedId": "2124582171637952520",
+          "createdAt": "2026-11-22T19:13:57.000Z",
           "kind": "community-post"
         },
         {
@@ -206,7 +205,6 @@
     "montra-core: exa: no indexed X status URLs",
     "elysium-ecosystem: exa: no indexed X status URLs",
     "montra-markets: exa: no indexed X status URLs",
-    "montra-markets: 1 post hydration failures (first: api.fxtwitter.com returned HTTP 404: Not Found).",
     "elysium-launches: exa: no indexed X status URLs",
     "montra-community: exa: no indexed X status URLs",
     "api.fxtwitter.com returned HTTP 404: Not Found"

@@ -1,18 +1,18 @@
 {
   "schemaVersion": 1,
-  "lastAttemptAt": "2026-12-19T01:41:43.734Z",
+  "lastAttemptAt": "2026-12-19T06:09:34.283Z",
   "lastSuccessAt": null,
   "status": "partial",
   "scanMode": "keyword-discovery",
-  "snapshotRetrievedAt": "2026-12-19T01:41:43.734Z",
-  "postCount": 18,
+  "snapshotRetrievedAt": "2026-12-19T06:09:34.284Z",
+  "postCount": 17,
   "channels": {
     "keyword": {
       "candidates": 20,
       "hydrated": 0,
-      "hydrationFailures": 1,
-      "dead404": 9,
-      "storedPosts": 1,
+      "hydrationFailures": 0,
+      "dead404": 1,
+      "storedPosts": 0,
       "newPosts": 0,
       "candidateDetails": [
         {
@@ -143,22 +143,21 @@
         },
         {
           "query": "elysium-launches",
-          "originalUrl": "https://x.com/Pairdfamily/status/2130396719611252776",
-          "parsedId": "2130396719611252776",
+          "originalUrl": "https://x.com/Enter_Elysium/status/2119777337952841977",
+          "parsedId": "2119777337952841977",
           "outcome": "outside_72h_window",
-          "normalizedId": "2130396719611252776",
-          "createdAt": "2026-12-08T20:18:53.000Z",
+          "normalizedId": "2119777337952841977",
+          "createdAt": "2026-11-09T13:01:15.000Z",
           "kind": "community-post"
         },
         {
           "query": "elysium-launches",
-          "originalUrl": "https://x.com/ElymonPoke/status/2126981928519696507",
-          "parsedId": "2126981928519696507",
-          "outcome": "request_failed",
-          "error": "api.fxtwitter.com returned HTTP 404: Not Found",
-          "httpStatus": 404,
-          "responseMessage": "Not Found",
-          "responseBody": "{\"status\":{\"type\":\"tombstone\",\"provider\":\"twitter\",\"reason\":\"unavailable\",\"message\":\"This post is unavailable\",\"id\":\"2126981928519696507\",\"url\":\"https://x.com/i/status/2126981928519696507\"},\"thread\":null,\"author\":null,\"code\":404}"
+          "originalUrl": "https://x.com/Enter_Elysium/status/2128930731909140859",
+          "parsedId": "2128930731909140859",
+          "outcome": "outside_72h_window",
+          "normalizedId": "2128930731909140859",
+          "createdAt": "2026-12-04T19:13:34.000Z",
+          "kind": "community-post"
         },
         {
           "query": "montra-community",
@@ -207,24 +206,30 @@
     "elysium-ecosystem: exa: no indexed X status URLs",
     "montra-markets: exa: no indexed X status URLs",
     "elysium-launches: exa: no indexed X status URLs",
-    "elysium-launches: 1 post hydration failures (first: api.fxtwitter.com returned HTTP 404: Not Found).",
     "montra-community: exa: no indexed X status URLs",
-    "@Rud_Prayogo timeline: api.fxtwitter.com returned HTTP 404: Not Found",
-    "@0xchlorinee timeline: api.fxtwitter.com returned HTTP 404: Not Found",
-    "@OWaves027 timeline: api.fxtwitter.com returned HTTP 404: Not Found",
-    "@SakalisMakis timeline: api.fxtwitter.com returned HTTP 404: Not Found",
-    "@pantheonperps timeline: api.fxtwitter.com returned HTTP 404: Not Found",
-    "@tradesgiving timeline: api.fxtwitter.com returned HTTP 404: Not Found",
-    "@ahmadirani2020 timeline: api.fxtwitter.com returned HTTP 404: Not Found",
-    "@Jadsltd timeline: api.fxtwitter.com returned HTTP 404: Not Found"
+    "api.fxtwitter.com returned HTTP 404: Not Found"
   ],
   "controlTest": [
     {
-      "id": "2133073327136579722",
-      "url": "https://x.com/ZockerAlt/status/2133073327136579722",
+      "id": "2134009751914815975",
+      "url": "https://x.com/tradesgiving/status/2134009751914815975",
       "outcome": "hydrated",
-      "normalizedId": "2133073327136579722",
-      "createdAt": "2026-12-16T05:34:46.000Z"
+      "normalizedId": "2134009751914815975",
+      "createdAt": "2026-12-18T19:35:47.000Z"
+    },
+    {
+      "id": "2133995264956305901",
+      "url": "https://x.com/ahmadirani2020/status/2133995264956305901",
+      "outcome": "hydrated",
+      "normalizedId": "2133995264956305901",
+      "createdAt": "2026-12-18T18:38:13.000Z"
+    },
+    {
+      "id": "2133915233718571261",
+      "url": "https://x.com/SakalisMakis/status/2133915233718571261",
+      "outcome": "hydrated",
+      "normalizedId": "2133915233718571261",
+      "createdAt": "2026-12-18T13:20:12.000Z"
     }
   ]
 }

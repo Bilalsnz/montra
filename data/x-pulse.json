@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "source": "Parallel/Exa public web indexes + FxTwitter public syndication",
-  "retrievedAt": "2026-12-20T14:29:35.436Z",
+  "retrievedAt": "2026-12-20T16:20:16.577Z",
   "windowHours": 72,
   "status": "partial",
   "scanMode": "keyword-discovery",
@@ -18,16 +18,15 @@
   ],
   "queryErrors": [
     "montra-core: exa: no indexed X status URLs",
-    "montra-core: 1 post hydration failures (first: api.fxtwitter.com returned HTTP 404: Not Found).",
     "montra-markets: exa: no indexed X status URLs",
     "elysium-launches: exa: no indexed X status URLs",
-    "elysium-launches: 1 post hydration failures (first: api.fxtwitter.com returned HTTP 404: Not Found).",
+    "elysium-launches: 2 post hydration failures (first: api.fxtwitter.com returned HTTP 404: Not Found).",
     "montra-community: exa: no indexed X status URLs",
-    "api.fxtwitter.com returned HTTP 404: Not Found"
+    "api.fxtwitter.com returned HTTP 500: Internal Server Error"
   ],
-  "keywordHitCount": 20,
-  "keywordPostCount": 1,
-  "keywordHydratedCount": 1,
+  "keywordHitCount": 19,
+  "keywordPostCount": 0,
+  "keywordHydratedCount": 0,
   "hydrationFailures": 2,
   "candidateDiagnostics": [
     {
@@ -41,31 +40,30 @@
     },
     {
       "query": "montra-core",
+      "originalUrl": "https://x.com/MontraXYZ/status/2128170833197854758",
+      "parsedId": "2128170833197854758",
+      "outcome": "outside_72h_window",
+      "normalizedId": "2128170833197854758",
+      "createdAt": "2026-12-02T16:54:00.000Z",
+      "kind": "community-post"
+    },
+    {
+      "query": "montra-core",
+      "originalUrl": "https://x.com/MontraXYZ/status/2132170246198850028",
+      "parsedId": "2132170246198850028",
+      "outcome": "outside_72h_window",
+      "normalizedId": "2132170246198850028",
+      "createdAt": "2026-12-13T17:46:15.000Z",
+      "kind": "community-reply"
+    },
+    {
+      "query": "montra-core",
       "originalUrl": "https://x.com/spinor_/status/2128389183870042421",
       "parsedId": "2128389183870042421",
       "outcome": "outside_72h_window",
       "normalizedId": "2128389183870042421",
       "createdAt": "2026-12-03T07:21:39.000Z",
       "kind": "community-post"
-    },
-    {
-      "query": "montra-core",
-      "originalUrl": "https://x.com/MontraXYZ/status/2128387530559303762",
-      "parsedId": "2128387530559303762",
-      "outcome": "outside_72h_window",
-      "normalizedId": "2128387530559303762",
-      "createdAt": "2026-12-03T07:15:05.000Z",
-      "kind": "community-post"
-    },
-    {
-      "query": "montra-core",
-      "originalUrl": "https://x.com/QntmDex/status/2128504278071607722",
-      "parsedId": "2128504278071607722",
-      "outcome": "request_failed",
-      "error": "api.fxtwitter.com returned HTTP 404: Not Found",
-      "httpStatus": 404,
-      "responseMessage": "Not Found",
-      "responseBody": "{\"status\":null,\"thread\":null,\"author\":null,\"code\":404}"
     },
     {
       "query": "elysium-ecosystem",
@@ -80,18 +78,18 @@
       "query": "elysium-ecosystem",
       "originalUrl": "https://x.com/Enter_Elysium/status/2133595694141501757",
       "parsedId": "2133595694141501757",
-      "outcome": "stored",
+      "outcome": "outside_72h_window",
       "normalizedId": "2133595694141501757",
       "createdAt": "2026-12-17T16:10:28.000Z",
       "kind": "community-post"
     },
     {
       "query": "elysium-ecosystem",
-      "originalUrl": "https://x.com/elysium_index/status/2126713261441552421",
-      "parsedId": "2126713261441552421",
+      "originalUrl": "https://x.com/ElysiumDaily/status/2128655528087753206",
+      "parsedId": "2128655528087753206",
       "outcome": "outside_72h_window",
-      "normalizedId": "2126713261441552421",
-      "createdAt": "2026-11-28T16:22:08.000Z",
+      "normalizedId": "2128655528087753206",
+      "createdAt": "2026-12-04T01:00:01.000Z",
       "kind": "community-post"
     },
     {
@@ -132,30 +130,32 @@
     },
     {
       "query": "elysium-launches",
-      "originalUrl": "https://x.com/topblast3/status/2130691252727476591",
-      "parsedId": "2130691252727476591",
+      "originalUrl": "https://x.com/motiondotxyz/status/2129993566453633521",
+      "parsedId": "2129993566453633521",
       "outcome": "outside_72h_window",
-      "normalizedId": "2130691252727476591",
-      "createdAt": "2026-12-09T15:49:15.000Z",
+      "normalizedId": "2129993566453633521",
+      "createdAt": "2026-12-07T17:36:54.000Z",
       "kind": "community-post"
     },
     {
       "query": "elysium-launches",
-      "originalUrl": "https://x.com/topblast3/status/2130879014180962575",
-      "parsedId": "2130879014180962575",
-      "outcome": "outside_72h_window",
-      "normalizedId": "2130879014180962575",
-      "createdAt": "2026-12-10T04:15:21.000Z",
-      "kind": "community-post"
+      "originalUrl": "https://x.com/elysanyfun/status/2128158157956346328",
+      "parsedId": "2128158157956346328",
+      "outcome": "request_failed",
+      "error": "api.fxtwitter.com returned HTTP 404: Not Found",
+      "httpStatus": 404,
+      "responseMessage": "Not Found",
+      "responseBody": "{\"status\":null,\"thread\":null,\"author\":null,\"code\":404}"
     },
     {
       "query": "elysium-launches",
-      "originalUrl": "https://x.com/topblast3/status/2125966711782605073",
-      "parsedId": "2125966711782605073",
-      "outcome": "outside_72h_window",
-      "normalizedId": "2125966711782605073",
-      "createdAt": "2026-11-26T14:55:37.000Z",
-      "kind": "community-post"
+      "originalUrl": "https://x.com/elysanyfun/status/2128155619702026671",
+      "parsedId": "2128155619702026671",
+      "outcome": "request_failed",
+      "error": "api.fxtwitter.com returned HTTP 404: Not Found",
+      "httpStatus": 404,
+      "responseMessage": "Not Found",
+      "responseBody": "{\"status\":null,\"thread\":null,\"author\":null,\"code\":404}"
     },
     {
       "query": "elysium-launches",
@@ -168,22 +168,12 @@
     },
     {
       "query": "elysium-launches",
-      "originalUrl": "https://x.com/ElysRocket/status/2117892276383068643",
-      "parsedId": "2117892276383068643",
-      "outcome": "request_failed",
-      "error": "api.fxtwitter.com returned HTTP 404: Not Found",
-      "httpStatus": 404,
-      "responseMessage": "Not Found",
-      "responseBody": "{\"status\":null,\"thread\":null,\"author\":null,\"code\":404}"
-    },
-    {
-      "query": "montra-community",
-      "originalUrl": "https://x.com/MontraXYZ/status/2132170246198850028",
-      "parsedId": "2132170246198850028",
+      "originalUrl": "https://x.com/ElyOrbit/status/2118221057152758136",
+      "parsedId": "2118221057152758136",
       "outcome": "outside_72h_window",
-      "normalizedId": "2132170246198850028",
-      "createdAt": "2026-12-13T17:46:15.000Z",
-      "kind": "community-reply"
+      "normalizedId": "2118221057152758136",
+      "createdAt": "2026-11-05T05:57:09.000Z",
+      "kind": "community-post"
     },
     {
       "query": "montra-community",
@@ -213,7 +203,7 @@
       "kind": "community-reply"
     }
   ],
-  "postCount": 22,
+  "postCount": 21,
   "posts": [
     {
       "id": "2134090775541473617",
@@ -627,24 +617,6 @@
       "kind": "community-post",
       "discoverySource": "community-author-timeline",
       "firstSeenAt": "2026-12-19T23:01:47.629Z"
-    },
-    {
-      "id": "2133595694141501757",
-      "url": "https://x.com/Enter_Elysium/status/2133595694141501757",
-      "text": "Elysium is pleased to introduce @novora_ as a Silver sponsor of the inaugural Elysium Precompiles Hackathon.\n\nNovora invests in crypto startups and works with founders to bring their performance to the next level.",
-      "author": "Elysium",
-      "handle": "Enter_Elysium",
-      "avatar": "https://pbs.twimg.com/profile_images/2098468037234130945/gzLFY_uf_200x200.jpg",
-      "createdAt": "2026-12-17T16:10:28.000Z",
-      "likes": 222,
-      "reposts": 25,
-      "replies": 22,
-      "views": 21415,
-      "query": "Elysium chain ecosystem site:x.com",
-      "source": "Parallel/Exa public web index + FxTwitter hydration",
-      "retrievedAt": "2026-12-20T14:29:35.436Z",
-      "kind": "community-post",
-      "firstSeenAt": "2026-12-20T00:00:19.079Z"
     }
   ],
   "controlTest": [

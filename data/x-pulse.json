@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "source": "Parallel/Exa public web indexes + FxTwitter public syndication",
-  "retrievedAt": "2026-12-21T15:05:56.459Z",
+  "retrievedAt": "2026-12-21T16:13:29.886Z",
   "windowHours": 72,
   "status": "partial",
   "scanMode": "keyword-discovery",
@@ -96,11 +96,11 @@
     },
     {
       "query": "elysium-ecosystem",
-      "originalUrl": "https://x.com/0xOmnia/status/2133671882771583193",
-      "parsedId": "2133671882771583193",
+      "originalUrl": "https://x.com/goldskyio/status/2122359147698045008",
+      "parsedId": "2122359147698045008",
       "outcome": "outside_72h_window",
-      "normalizedId": "2133671882771583193",
-      "createdAt": "2026-12-17T21:13:13.000Z",
+      "normalizedId": "2122359147698045008",
+      "createdAt": "2026-11-16T16:00:26.000Z",
       "kind": "community-post"
     },
     {
@@ -171,11 +171,11 @@
     },
     {
       "query": "elysium-launches",
-      "originalUrl": "https://x.com/ElyOrbit/status/2118221057152758136",
-      "parsedId": "2118221057152758136",
+      "originalUrl": "https://x.com/mintrisefun/status/2118540001055228154",
+      "parsedId": "2118540001055228154",
       "outcome": "outside_72h_window",
-      "normalizedId": "2118221057152758136",
-      "createdAt": "2026-11-05T05:57:09.000Z",
+      "normalizedId": "2118540001055228154",
+      "createdAt": "2026-11-06T03:04:31.000Z",
       "kind": "community-post"
     },
     {

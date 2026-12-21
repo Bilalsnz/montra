@@ -1,0 +1,119 @@
+{
+  "capturedAt": "2026-12-21T02:45:13.107Z",
+  "week": "2026-W52",
+  "source": "Montra Radar server-side proxy → Montra public market API",
+  "methodology": "Top 10 in the API's trending order at capture time. This is a dated point-in-time market snapshot, not a claim about the official Montra points leaderboard.",
+  "chainId": 99901,
+  "entries": [
+    {
+      "rank": 1,
+      "address": "0xbf9bbdcca34ff3edf640ced2d78cc1b02b2382a9",
+      "symbol": "EQTR",
+      "name": "Equator",
+      "marketCapUsd": 895190.9870128734,
+      "volume24hUsd": 267855.785679295,
+      "priceUsd": 0.0008971427686514327,
+      "change24hPct": -29.51336685675979,
+      "holders": 1125
+    },
+    {
+      "rank": 2,
+      "address": "0x286f7346b8ff82e8b0e67059b4f94d4ce22f8f9a",
+      "symbol": "HERON",
+      "name": "Heron",
+      "marketCapUsd": 68306.87564333064,
+      "volume24hUsd": 10033.722028891001,
+      "priceUsd": 0.00006830687564333065,
+      "change24hPct": -18.654548830398056,
+      "holders": 107
+    },
+    {
+      "rank": 3,
+      "address": "0x063f7cc5339f92a5fd7baf3d22233044fda1f327",
+      "symbol": "MONTRA",
+      "name": "Montra",
+      "marketCapUsd": 12385825.57775635,
+      "volume24hUsd": 149295.77988533597,
+      "priceUsd": 0.014330308258053938,
+      "change24hPct": -12.046931761862101,
+      "holders": 11659
+    },
+    {
+      "rank": 4,
+      "address": "0xd12609ddb1cd18280c7c14fb2cb5091cfea37f2d",
+      "symbol": "LiquidV",
+      "name": "LiquidV",
+      "marketCapUsd": 1316174.9932219465,
+      "volume24hUsd": 101139.294487481,
+      "priceUsd": 0.0013257860616631323,
+      "change24hPct": 16.429167993415778,
+      "holders": 4626
+    },
+    {
+      "rank": 5,
+      "address": "0x21436b58f67724025a53c396f796dcd50c6d4f44",
+      "symbol": "PORTED",
+      "name": "Ported",
+      "marketCapUsd": 76284.09100215296,
+      "volume24hUsd": 12752.499007192,
+      "priceUsd": 0.00007652916262082058,
+      "change24hPct": -25.060694669335692,
+      "holders": 1456
+    },
+    {
+      "rank": 6,
+      "address": "0x5ebd8efb0ff0387702365ec0baccda20621f54eb",
+      "symbol": "YTR",
+      "name": "Yutori",
+      "marketCapUsd": 335227.9176605909,
+      "volume24hUsd": 60055.37772916801,
+      "priceUsd": 0.0003375062480894917,
+      "change24hPct": 43.45541271528986,
+      "holders": 2872
+    },
+    {
+      "rank": 7,
+      "address": "0xa0d3c65d7de62931c1a0cf62fb9bbdac7af29215",
+      "symbol": "CORPUS",
+      "name": "Corpus",
+      "marketCapUsd": 149983.08712276156,
+      "volume24hUsd": 27901.524419027002,
+      "priceUsd": 0.00015332249389107057,
+      "change24hPct": -9.670450649208233,
+      "holders": 1742
+    },
+    {
+      "rank": 8,
+      "address": "0x6d1523348ad84210ee51d08676618ff5dd2b2819",
+      "symbol": "UNSEEN",
+      "name": "unseen",
+      "marketCapUsd": 991286.9743590589,
+      "volume24hUsd": 103034.75944616001,
+      "priceUsd": 0.000998863049797163,
+      "change24hPct": -1.0202406644145214,
+      "holders": 3939
+    },
+    {
+      "rank": 9,
+      "address": "0x180a40bb471a7d238c83c829694988d40ebb212f",
+      "symbol": "BASIS",
+      "name": "Basis",
+      "marketCapUsd": 10398.714727621778,
+      "volume24hUsd": 2906.762784587,
+      "priceUsd": 0.000010398714727621779,
+      "change24hPct": -14.642278734830244,
+      "holders": 164
+    },
+    {
+      "rank": 10,
+      "address": "0xb96ece0cfa2c9dfed18e26a2f16d60a1be480755",
+      "symbol": "ELYSIAN",
+      "name": "Elysian",
+      "marketCapUsd": 12832.39251440855,
+      "volume24hUsd": 1116.4642422850002,
+      "priceUsd": 0.00001283239251440855,
+      "change24hPct": -26.246134832512112,
+      "holders": 275
+    }
+  ]
+}

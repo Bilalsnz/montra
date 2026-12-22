@@ -1,20 +1,29 @@
 {
   "schemaVersion": 1,
-  "lastAttemptAt": "2026-12-22T12:05:53.194Z",
+  "lastAttemptAt": "2026-12-22T19:15:54.348Z",
   "lastSuccessAt": null,
   "status": "partial",
   "scanMode": "keyword-discovery",
-  "snapshotRetrievedAt": "2026-12-22T12:05:53.195Z",
-  "postCount": 38,
+  "snapshotRetrievedAt": "2026-12-22T19:15:54.349Z",
+  "postCount": 39,
   "channels": {
     "keyword": {
       "candidates": 19,
       "hydrated": 0,
       "hydrationFailures": 1,
-      "dead404": 2,
+      "dead404": 1,
       "storedPosts": 0,
       "newPosts": 0,
       "candidateDetails": [
+        {
+          "query": "montra-core",
+          "originalUrl": "https://x.com/MontraXYZ/status/2128170833197854758",
+          "parsedId": "2128170833197854758",
+          "outcome": "outside_72h_window",
+          "normalizedId": "2128170833197854758",
+          "createdAt": "2026-12-02T16:54:00.000Z",
+          "kind": "community-post"
+        },
         {
           "query": "montra-core",
           "originalUrl": "https://x.com/spinor_/status/2128389183870042421",
@@ -42,15 +51,6 @@
           "httpStatus": 404,
           "responseMessage": "Not Found",
           "responseBody": "{\"status\":null,\"thread\":null,\"author\":null,\"code\":404}"
-        },
-        {
-          "query": "montra-core",
-          "originalUrl": "https://x.com/QntmDex/status/2128501245396803945",
-          "parsedId": "2128501245396803945",
-          "outcome": "outside_72h_window",
-          "normalizedId": "2128501245396803945",
-          "createdAt": "2026-12-03T14:46:57.000Z",
-          "kind": "community-post"
         },
         {
           "query": "elysium-ecosystem",
@@ -108,15 +108,6 @@
         },
         {
           "query": "montra-markets",
-          "originalUrl": "https://x.com/cfm_sol/status/2126660873729257732",
-          "parsedId": "2126660873729257732",
-          "outcome": "outside_72h_window",
-          "normalizedId": "2126660873729257732",
-          "createdAt": "2026-11-28T12:53:58.000Z",
-          "kind": "community-post"
-        },
-        {
-          "query": "montra-markets",
           "originalUrl": "https://x.com/MontraXYZ/status/2120659282353922352",
           "parsedId": "2120659282353922352",
           "outcome": "outside_72h_window",
@@ -161,6 +152,15 @@
           "kind": "community-post"
         },
         {
+          "query": "elysium-launches",
+          "originalUrl": "https://x.com/topblast3/status/2130879014180962575",
+          "parsedId": "2130879014180962575",
+          "outcome": "outside_72h_window",
+          "normalizedId": "2130879014180962575",
+          "createdAt": "2026-12-10T04:15:21.000Z",
+          "kind": "community-post"
+        },
+        {
           "query": "montra-community",
           "originalUrl": "https://x.com/MontraXYZ/status/2132170246198850028",
           "parsedId": "2132170246198850028",
@@ -190,17 +190,16 @@
       ]
     },
     "fallback": {
-      "posts": 38
+      "posts": 39
     }
   },
   "errors": [
     "montra-core: exa: no indexed X status URLs",
     "montra-core: 1 post hydration failures (first: api.fxtwitter.com returned HTTP 404: Not Found).",
     "elysium-ecosystem: exa: no indexed X status URLs",
-    "montra-markets: exa: exa returned an invalid or error MCP response: You've hit Exa's free MCP rate limit. Create a free Exa account to get your own usage allowance and rate limits. No payment method required.\n\nFix: Create API key at https://dashboard.exa.ai/api-keys , and then update Exa MCP URL to this https://mcp.exa.ai/mcp?exaApiKey=YOUR_EXA_API_KEY",
+    "montra-markets: exa: no indexed X status URLs",
     "elysium-launches: exa: no indexed X status URLs",
-    "montra-community: exa: no indexed X status URLs",
-    "api.fxtwitter.com returned HTTP 404: Not Found"
+    "montra-community: exa: no indexed X status URLs"
   ],
   "controlTest": [
     {

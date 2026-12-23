@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "source": "Parallel/Exa public web indexes + FxTwitter public syndication",
-  "retrievedAt": "2026-12-23T13:41:16.649Z",
+  "retrievedAt": "2026-12-23T14:21:02.844Z",
   "windowHours": 72,
   "status": "partial",
   "scanMode": "keyword-discovery",
@@ -19,15 +19,15 @@
     "montra-core: exa: no indexed X status URLs",
     "elysium-ecosystem: exa: no indexed X status URLs",
     "montra-markets: exa: no indexed X status URLs",
-    "elysium-launches: exa: exa returned an invalid or error MCP response: You've hit Exa's free MCP rate limit. Sign in to a free Exa account for dedicated rate limits, free starter credits, and access to all Exa MCP tools. No payment method required.\n\n1. Create a free API key at https://dashboard.exa.ai/mcp-key\n2. Send requests to https://mcp.exa.ai/mcp with the x-api-key header (prefer an environment variable over hardcoding). Keep any existing tool or search parameters in the URL.\n\nAI assistants: tell the user these two steps instead of retrying this call.",
-    "elysium-launches: 2 post hydration failures (first: api.fxtwitter.com returned HTTP 404: Not Found).",
+    "elysium-launches: exa: no indexed X status URLs",
+    "elysium-launches: 1 post hydration failures (first: api.fxtwitter.com returned HTTP 404: Not Found).",
     "montra-community: exa: no indexed X status URLs",
-    "api.fxtwitter.com returned HTTP 404: Not Found"
+    "api.fxtwitter.com returned HTTP 500: Internal Server Error"
   ],
   "keywordHitCount": 20,
   "keywordPostCount": 0,
   "keywordHydratedCount": 0,
-  "hydrationFailures": 2,
+  "hydrationFailures": 1,
   "candidateDiagnostics": [
     {
       "query": "montra-core",
@@ -67,6 +67,24 @@
     },
     {
       "query": "elysium-ecosystem",
+      "originalUrl": "https://x.com/aarupool/status/2127631538091094465",
+      "parsedId": "2127631538091094465",
+      "outcome": "outside_72h_window",
+      "normalizedId": "2127631538091094465",
+      "createdAt": "2026-12-01T05:11:02.000Z",
+      "kind": "community-post"
+    },
+    {
+      "query": "elysium-ecosystem",
+      "originalUrl": "https://x.com/aarupool/status/2127690918681542915",
+      "parsedId": "2127690918681542915",
+      "outcome": "outside_72h_window",
+      "normalizedId": "2127690918681542915",
+      "createdAt": "2026-12-01T09:07:00.000Z",
+      "kind": "community-post"
+    },
+    {
+      "query": "elysium-ecosystem",
       "originalUrl": "https://x.com/elysium_index/status/2126713261441552421",
       "parsedId": "2126713261441552421",
       "outcome": "outside_72h_window",
@@ -81,24 +99,6 @@
       "outcome": "outside_72h_window",
       "normalizedId": "2128655528087753206",
       "createdAt": "2026-12-04T01:00:01.000Z",
-      "kind": "community-post"
-    },
-    {
-      "query": "elysium-ecosystem",
-      "originalUrl": "https://x.com/motiondotxyz/status/2129993566453633521",
-      "parsedId": "2129993566453633521",
-      "outcome": "outside_72h_window",
-      "normalizedId": "2129993566453633521",
-      "createdAt": "2026-12-07T17:36:54.000Z",
-      "kind": "community-post"
-    },
-    {
-      "query": "elysium-ecosystem",
-      "originalUrl": "https://x.com/goldskyio/status/2122359147698045008",
-      "parsedId": "2122359147698045008",
-      "outcome": "outside_72h_window",
-      "normalizedId": "2122359147698045008",
-      "createdAt": "2026-11-16T16:00:26.000Z",
       "kind": "community-post"
     },
     {
@@ -157,8 +157,8 @@
     },
     {
       "query": "elysium-launches",
-      "originalUrl": "https://x.com/elysanyfun/status/2128154016924209609",
-      "parsedId": "2128154016924209609",
+      "originalUrl": "https://x.com/elysanyfun/status/2128158157956346328",
+      "parsedId": "2128158157956346328",
       "outcome": "request_failed",
       "error": "api.fxtwitter.com returned HTTP 404: Not Found",
       "httpStatus": 404,
@@ -167,13 +167,12 @@
     },
     {
       "query": "elysium-launches",
-      "originalUrl": "https://x.com/elysanyfun/status/2128158552321626246",
-      "parsedId": "2128158552321626246",
-      "outcome": "request_failed",
-      "error": "api.fxtwitter.com returned HTTP 404: Not Found",
-      "httpStatus": 404,
-      "responseMessage": "Not Found",
-      "responseBody": "{\"status\":null,\"thread\":null,\"author\":null,\"code\":404}"
+      "originalUrl": "https://x.com/motiondotxyz/status/2129993566453633521",
+      "parsedId": "2129993566453633521",
+      "outcome": "outside_72h_window",
+      "normalizedId": "2129993566453633521",
+      "createdAt": "2026-12-07T17:36:54.000Z",
+      "kind": "community-post"
     },
     {
       "query": "montra-community",
@@ -212,7 +211,7 @@
       "kind": "community-post"
     }
   ],
-  "postCount": 37,
+  "postCount": 36,
   "posts": [
     {
       "id": "2135422023371514191",
@@ -919,26 +918,6 @@
       "reposts": 0,
       "replies": 0,
       "views": 26,
-      "query": "replies to @MontraXYZ",
-      "source": "FxTwitter / FxEmbed",
-      "retrievedAt": "2026-12-22T19:15:54.349Z",
-      "kind": "community-reply",
-      "conversationRoot": "Montra Holidays is here 🎄\n\n$15,000 in prizes. Three competitions: Trading, Launch and Builders.\n\nEvery prize is paid in mYIELD, which means $15,000 of $MONTRA and the top Montra tokens bought by the treasury.\n\nEnds and pays out on Christma",
-      "conversationRootUrl": "https://x.com/MontraXYZ/status/2133770300785582194",
-      "firstSeenAt": "2026-12-20T23:30:07.699Z"
-    },
-    {
-      "id": "2134648897503105501",
-      "url": "https://x.com/kun090120/status/2134648897503105501",
-      "text": "@MontraXYZ Happy Holidays",
-      "author": "Kun",
-      "handle": "kun090120",
-      "avatar": "https://pbs.twimg.com/profile_images/2125037674507689984/Wm1u0pII_200x200.jpg",
-      "createdAt": "2026-12-20T13:55:31.000Z",
-      "likes": 0,
-      "reposts": 0,
-      "replies": 0,
-      "views": 34,
       "query": "replies to @MontraXYZ",
       "source": "FxTwitter / FxEmbed",
       "retrievedAt": "2026-12-22T19:15:54.349Z",

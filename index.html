@@ -11,8 +11,10 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/radar-theme.css">
+  <link rel="stylesheet" href="/snowfall.css">
 </head>
 <body>
+  <canvas class="homepage-snowfall" id="homepageSnowfall" aria-hidden="true"></canvas>
   <div class="aurora-background" aria-hidden="true">
     <div class="aurora-glow aurora-glow-one"></div>
     <div class="aurora-glow aurora-glow-two"></div>
@@ -134,6 +136,7 @@
     <footer class="footer"><a class="brand footer-brand" href="/index.html#overview"><span class="brand-mark">M<span>✳</span></span><span class="brand-name">MONTRA<span>RADAR</span></span></a><a href="https://montramarkets.xyz/" target="_blank" rel="noreferrer">MONTRA MARKETS ↗</a><div class="footer-credit"><span>INDEPENDENTLY BUILT BY</span><a href="https://x.com/0x_primee" target="_blank" rel="noopener noreferrer">@0x_primee ↗</a></div></footer>
   </main>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/snowfall.js" defer></script>
   <script src="/reliability.js" defer></script>
   <script src="/app.js" defer></script>
 </body>

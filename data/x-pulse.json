@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "source": "Parallel/Exa public web indexes + FxTwitter public syndication",
-  "retrievedAt": "2026-12-24T15:40:40.956Z",
+  "retrievedAt": "2026-12-24T15:55:14.402Z",
   "windowHours": 72,
   "status": "partial",
   "scanMode": "keyword-discovery",
@@ -17,53 +17,56 @@
   ],
   "queryErrors": [
     "montra-core: exa: no indexed X status URLs",
+    "montra-core: 1 post hydration failures (first: api.fxtwitter.com returned HTTP 404: Not Found).",
     "elysium-ecosystem: exa: no indexed X status URLs",
     "elysium-ecosystem: 2 post hydration failures (first: api.fxtwitter.com returned HTTP 404: Not Found).",
     "montra-markets: exa: no indexed X status URLs",
+    "montra-markets: 1 post hydration failures (first: api.fxtwitter.com returned HTTP 404: Not Found).",
     "elysium-launches: exa: no indexed X status URLs",
     "montra-community: exa: no indexed X status URLs",
     "api.fxtwitter.com returned HTTP 404: Not Found"
   ],
-  "keywordHitCount": 17,
+  "keywordHitCount": 20,
   "keywordPostCount": 0,
   "keywordHydratedCount": 0,
-  "hydrationFailures": 2,
+  "hydrationFailures": 4,
   "candidateDiagnostics": [
     {
       "query": "montra-core",
-      "originalUrl": "https://x.com/Web3Erfann/status/2128186780130120057",
-      "parsedId": "2128186780130120057",
+      "originalUrl": "https://x.com/MontraXYZ/status/2128170833197854758",
+      "parsedId": "2128170833197854758",
       "outcome": "outside_72h_window",
-      "normalizedId": "2128186780130120057",
-      "createdAt": "2026-12-02T17:57:22.000Z",
-      "kind": "community-reply"
-    },
-    {
-      "query": "montra-core",
-      "originalUrl": "https://x.com/Web3Erfann/status/2128185774960984330",
-      "parsedId": "2128185774960984330",
-      "outcome": "outside_72h_window",
-      "normalizedId": "2128185774960984330",
-      "createdAt": "2026-12-02T17:53:23.000Z",
+      "normalizedId": "2128170833197854758",
+      "createdAt": "2026-12-02T16:54:00.000Z",
       "kind": "community-post"
     },
     {
       "query": "montra-core",
-      "originalUrl": "https://x.com/Web3Erfann/status/2128186032445096268",
-      "parsedId": "2128186032445096268",
+      "originalUrl": "https://x.com/spinor_/status/2128389183870042421",
+      "parsedId": "2128389183870042421",
       "outcome": "outside_72h_window",
-      "normalizedId": "2128186032445096268",
-      "createdAt": "2026-12-02T17:54:24.000Z",
-      "kind": "community-reply"
+      "normalizedId": "2128389183870042421",
+      "createdAt": "2026-12-03T07:21:39.000Z",
+      "kind": "community-post"
     },
     {
       "query": "montra-core",
-      "originalUrl": "https://x.com/Web3Erfann/status/2128186188884296054",
-      "parsedId": "2128186188884296054",
+      "originalUrl": "https://x.com/MontraXYZ/status/2128387530559303762",
+      "parsedId": "2128387530559303762",
       "outcome": "outside_72h_window",
-      "normalizedId": "2128186188884296054",
-      "createdAt": "2026-12-02T17:55:01.000Z",
-      "kind": "community-reply"
+      "normalizedId": "2128387530559303762",
+      "createdAt": "2026-12-03T07:15:05.000Z",
+      "kind": "community-post"
+    },
+    {
+      "query": "montra-core",
+      "originalUrl": "https://x.com/QntmDex/status/2128504278071607722",
+      "parsedId": "2128504278071607722",
+      "outcome": "request_failed",
+      "error": "api.fxtwitter.com returned HTTP 404: Not Found",
+      "httpStatus": 404,
+      "responseMessage": "Not Found",
+      "responseBody": "{\"status\":null,\"thread\":null,\"author\":null,\"code\":404}"
     },
     {
       "query": "elysium-ecosystem",
@@ -123,12 +126,13 @@
     },
     {
       "query": "montra-markets",
-      "originalUrl": "https://x.com/MontraXYZ/status/2128170833197854758",
-      "parsedId": "2128170833197854758",
-      "outcome": "outside_72h_window",
-      "normalizedId": "2128170833197854758",
-      "createdAt": "2026-12-02T16:54:00.000Z",
-      "kind": "community-post"
+      "originalUrl": "https://x.com/GutisBTC/status/2128199307702464756",
+      "parsedId": "2128199307702464756",
+      "outcome": "request_failed",
+      "error": "api.fxtwitter.com returned HTTP 404: Not Found",
+      "httpStatus": 404,
+      "responseMessage": "Not Found",
+      "responseBody": "{\"status\":{\"type\":\"tombstone\",\"provider\":\"twitter\",\"reason\":\"suspended\",\"message\":\"This post is from a suspended account\",\"id\":\"2128199307702464756\",\"url\":\"https://x.com/i/status/2128199307702464756\"},\"thread\":null,\"author\":null,\"code\":404}"
     },
     {
       "query": "montra-markets",
@@ -138,6 +142,33 @@
       "normalizedId": "2126660873729257732",
       "createdAt": "2026-11-28T12:53:58.000Z",
       "kind": "community-post"
+    },
+    {
+      "query": "elysium-launches",
+      "originalUrl": "https://x.com/Web3Erfann/status/2128186780130120057",
+      "parsedId": "2128186780130120057",
+      "outcome": "outside_72h_window",
+      "normalizedId": "2128186780130120057",
+      "createdAt": "2026-12-02T17:57:22.000Z",
+      "kind": "community-reply"
+    },
+    {
+      "query": "elysium-launches",
+      "originalUrl": "https://x.com/Web3Erfann/status/2128185774960984330",
+      "parsedId": "2128185774960984330",
+      "outcome": "outside_72h_window",
+      "normalizedId": "2128185774960984330",
+      "createdAt": "2026-12-02T17:53:23.000Z",
+      "kind": "community-post"
+    },
+    {
+      "query": "elysium-launches",
+      "originalUrl": "https://x.com/Web3Erfann/status/2128186032445096268",
+      "parsedId": "2128186032445096268",
+      "outcome": "outside_72h_window",
+      "normalizedId": "2128186032445096268",
+      "createdAt": "2026-12-02T17:54:24.000Z",
+      "kind": "community-reply"
     },
     {
       "query": "elysium-launches",
@@ -185,7 +216,7 @@
       "kind": "community-post"
     }
   ],
-  "postCount": 47,
+  "postCount": 46,
   "posts": [
     {
       "id": "2135876039117099080",
@@ -1092,26 +1123,6 @@
       "reposts": 1,
       "replies": 0,
       "views": 153,
-      "query": "replies to @MontraXYZ",
-      "source": "FxTwitter / FxEmbed",
-      "retrievedAt": "2026-12-24T00:17:23.268Z",
-      "kind": "community-reply",
-      "conversationRoot": "Staking and burn update.\n\n111.7M $MONTRA is staked accounting for 27% of circulating supply. A 2x since our last update.\n\n135.7M $MONTRA has been burned since launch accounting for 13.6% of the total supply. A 1.5x since our last update.\n\nT",
-      "conversationRootUrl": "https://x.com/MontraXYZ/status/2135005715022450721",
-      "firstSeenAt": "2026-12-21T23:15:19.844Z"
-    },
-    {
-      "id": "2135039578461675563",
-      "url": "https://x.com/everett_dca/status/2135039578461675563",
-      "text": "@MontraXYZ @L33xCrypto Blob is ready",
-      "author": "Everett was here",
-      "handle": "everett_dca",
-      "avatar": "https://pbs.twimg.com/profile_images/2130814749546024960/bAsM5mzV_200x200.jpg",
-      "createdAt": "2026-12-21T15:47:57.000Z",
-      "likes": 3,
-      "reposts": 0,
-      "replies": 0,
-      "views": 60,
       "query": "replies to @MontraXYZ",
       "source": "FxTwitter / FxEmbed",
       "retrievedAt": "2026-12-24T00:17:23.268Z",

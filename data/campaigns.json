@@ -1,7 +1,31 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-08",
+  "updatedAt": "2026-12-24",
   "campaigns": [
+    {
+      "id": "montra-holidays-2026",
+      "ecosystem": "Montra",
+      "status": "live",
+      "type": "HOLIDAY ECOSYSTEM COMPETITION",
+      "title": "Montra Holidays · $15,000 Prize Pool",
+      "description": "Announced by Montra on 18 December 2026. Three competition tracks: Trading, Launch and Builders. Prizes are paid in mYIELD, representing $15,000 of MONTRA and top Montra tokens bought by the treasury. The programme is scheduled to end and pay out on 25 December. Check the official page for category rules and eligibility; no entry cost or trading requirement is assumed here.",
+      "requirement": "Choose Trading, Launch or Builders · verify category rules",
+      "endDate": "2026-12-25",
+      "url": "https://montramarkets.xyz/holidays",
+      "cta": "View holiday programme",
+      "tags": [
+        "$15K prize pool",
+        "3 competition tracks",
+        "Payout · Dec 25",
+        "Paid in mYIELD"
+      ],
+      "sourceCheck": {
+        "status": "announcement",
+        "sourceUrl": "https://x.com/MontraXYZ",
+        "fetchedAt": "2026-12-18",
+        "note": "Official Montra announcement dated 18 Dec 2026; detailed category rules should be checked on the programme page."
+      }
+    },
     {
       "id": "montra-season-2",
       "ecosystem": "Montra",

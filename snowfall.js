@@ -10,29 +10,28 @@
   let height = 0;
   let frame = 0;
   let lastTime = 0;
-
   const random = (min, max) => min + Math.random() * (max - min);
 
   function resize() {
     const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
     width = window.innerWidth;
-    height = Math.min(560, Math.max(420, window.innerHeight * 0.72));
+    height = Math.min(520, Math.max(420, window.innerHeight * 0.72));
     canvas.width = Math.round(width * ratio);
     canvas.height = Math.round(height * ratio);
     canvas.style.height = height + 'px';
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
 
-    const count = width < 700 ? 30 : Math.min(66, Math.round(width / 19));
+    const count = width < 700 ? 52 : Math.min(105, Math.round(width / 12));
     flakes.length = 0;
     for (let i = 0; i < count; i++) {
       flakes.push({
         x: random(0, width),
         y: random(0, height),
-        radius: random(0.7, 2.1),
-        speed: random(15, 38),
-        drift: random(-8, 8),
+        radius: random(1.05, 2.9),
+        speed: random(18, 46),
+        drift: random(-10, 10),
         phase: random(0, Math.PI * 2),
-        alpha: random(0.24, 0.72)
+        alpha: random(0.58, 0.98)
       });
     }
     draw();
@@ -41,23 +40,16 @@
   function draw() {
     ctx.clearRect(0, 0, width, height);
     for (const flake of flakes) {
+      ctx.save();
       ctx.globalAlpha = flake.alpha;
-      ctx.fillStyle = '#f5f8ff';
+      ctx.shadowColor = 'rgba(224, 240, 255, .9)';
+      ctx.shadowBlur = flake.radius > 2 ? 9 : 5;
+      ctx.fillStyle = '#ffffff';
       ctx.beginPath();
       ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
       ctx.fill();
-      if (flake.radius > 1.55) {
-        ctx.strokeStyle = 'rgba(245,248,255,.55)';
-        ctx.lineWidth = 0.55;
-        ctx.beginPath();
-        ctx.moveTo(flake.x - 2.2, flake.y);
-        ctx.lineTo(flake.x + 2.2, flake.y);
-        ctx.moveTo(flake.x, flake.y - 2.2);
-        ctx.lineTo(flake.x, flake.y + 2.2);
-        ctx.stroke();
-      }
+      ctx.restore();
     }
-    ctx.globalAlpha = 1;
   }
 
   function animate(time) {
@@ -65,16 +57,15 @@
     if (!lastTime) lastTime = time;
     const delta = Math.min((time - lastTime) / 1000, 0.04);
     lastTime = time;
-
     for (const flake of flakes) {
       flake.y += flake.speed * delta;
       flake.x += (flake.drift + Math.sin(time / 1300 + flake.phase) * 5) * delta;
-      if (flake.y > height + 5) {
-        flake.y = -5;
+      if (flake.y > height + 6) {
+        flake.y = -6;
         flake.x = random(0, width);
       }
-      if (flake.x < -5) flake.x = width + 5;
-      if (flake.x > width + 5) flake.x = -5;
+      if (flake.x < -6) flake.x = width + 6;
+      if (flake.x > width + 6) flake.x = -6;
     }
     draw();
     frame = window.requestAnimationFrame(animate);

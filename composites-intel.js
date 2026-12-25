@@ -406,6 +406,7 @@ function init() {
     if(!("Notification" in root)){ $("alertStatus").textContent="Browser notifications are not supported.";return; }
     const permission=await Notification.requestPermission();
     $("alertStatus").textContent=permission==="granted"?"Browser alerts enabled while this page is open.":"Notification permission was not granted.";
+    if(permission==="granted") notifyWatchedOpportunities();
   });
   load();
 }

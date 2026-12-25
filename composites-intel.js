@@ -164,16 +164,18 @@ async function fetchJson(path, signal) {
   return response.json();
 }
 async function fetchAll(path, keys, signal, maxPages) {
-  const results=[]; let cursor=null; const seen=new Set();
+  const results=[]; let cursor=null; const seen=new Set(); let totals=null;
   for(let page=0;page<(maxPages||12);page++){
     const separator=path.includes("?")?"&":"?";
     const url=path+(cursor ? separator+"cursor="+encodeURIComponent(cursor) : "");
     const payload=await fetchJson(url,signal);
+    if(page===0) totals=payload && payload.totals ? payload.totals : null;
     results.push.apply(results,extractPayloadList(payload,keys));
     const next=nextCursor(payload);
     if(!next || seen.has(String(next))) break;
     seen.add(String(next)); cursor=String(next);
   }
+  results.totals=totals;
   return results;
 }
 function readSnapshot() { try { const raw=localStorage.getItem(SNAPSHOT_KEY); return raw?JSON.parse(raw):null; } catch (_) { return null; } }
@@ -290,7 +292,7 @@ function renderActivity() {
   $("activityIntel").innerHTML=cards.map(c=>'<div class="intel-card"><p>Filtered activity</p><strong>'+c[1]+'</strong><h3>'+c[0]+'</h3></div>').join("");
   $("activity").innerHTML=all.length?all.slice(0,50).map(a=>{
     const amount=(a.amounts||[]).map(z=>esc(z.symbol||short(z.address))+": "+formatUnits(z.amount,z.decimals)).join(" · ");
-    const hype=a.hypeAmount!=null?formatUnits(a.hypeAmount,18)+" HYPE":a.hype!=null?String(a.hype)+" HYPE":"";
+    const hype=a.hypeAmount!=null?formatUnits(a.hypeAmount,18)+" HYPE":a.hype!=null?((typeof a.hype==="string"&&/^\d+$/.test(a.hype))||Number(a.hype)>1e12?formatUnits(a.hype,18):String(a.hype))+" HYPE":"";
     const title={mint:"MINTED",redeem:"REDEEMED",buy:"POOL BUY",sell:"POOL SELL",create:"CREATED",add:"LIQUIDITY ADD",remove:"LIQUIDITY REMOVE",harvest:"HARVEST"}[a.kind]||a.kind.toUpperCase();
     const time=a.t?new Date(eventSeconds(a)*1000).toLocaleString():"time unavailable";
     return '<article class="activity"><div class="kind">'+esc(title)+'</div><div><p><b>'+esc(a.symbol||short(a.composite))+'</b> · '+(a.shares==null?"":formatUnits(a.shares,18)+" shares")+'</p><small>'+esc(short(a.account))+' → '+esc(short(a.to))+' · '+esc(amount||hype||"event")+' · '+esc(time)+' · block '+esc(a.block)+'</small></div><a href="https://explorer.elysium.kinetiq.xyz/tx/'+encodeURIComponent(a.txHash||"")+'" target="_blank" rel="noreferrer">TX ↗</a></article>';
@@ -334,7 +336,7 @@ async function load() {
     stateConfig=cfg||{};
     rows=dataRows.map(normalizeComposite).filter(x=>x.address);
     activity=events.map(normalizeEvent).filter(a=>a.kind);
-    const data={totals:cfg.totals||{},composites:rows,activity:activity};
+    const data={totals:dataRows.totals||cfg.totals||{},composites:rows,activity:activity};
     writeSnapshot(data);
     isStale=false;lastSuccessAt=Date.now();
     updateStats(data,cfg);render();

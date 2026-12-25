@@ -10,11 +10,15 @@ function getUpstreams() {
 const ADDRESS = /^0x[a-fA-F0-9]{40}$/;
 const ALLOWED = [
   /^\/api\/tokens$/,
+  /^\/api\/tokens\/0x[a-fA-F0-9]{40}$/,
+  /^\/api\/tokens\/0x[a-fA-F0-9]{40}\/(holders|liquidity)$/,
+  /^\/api\/directory\/deepest$/,
+  /^\/api\/directory\/tokens\/0x[a-fA-F0-9]{40}$/,
   /^\/api\/stats$/,
   /^\/api\/tokens\/0x[a-fA-F0-9]{40}\/trades$/,
   /^\/api\/wallets\/0x[a-fA-F0-9]{40}\/(holdings|trades|launches)$/
 ];
-const QUERY_KEYS = new Set(["sort", "limit", "page", "search", "stage", "quote", "creator", "route", "before"]);
+const QUERY_KEYS = new Set(["sort", "limit", "page", "search", "stage", "quote", "creator", "route", "before", "from", "to"]);
 const SORT_VALUES = new Set(["trending", "volume", "mcap", "marketCap", "gainers", "new", "old", "holders", "progress", "graduated"]);
 const ROUTE_VALUES = new Set(["holders", "creator", "splitter", "wallet"]);
 const STAGE_VALUES = new Set(["new", "graduating", "graduated"]);
@@ -48,9 +52,9 @@ module.exports = async function handler(req, res) {
   for (const key of QUERY_KEYS) {
     const value = req.query[key];
     if (typeof value !== "string" || value.length > 120) continue;
-    if (key === "limit" || key === "page" || key === "before") {
+    if (key === "limit" || key === "page" || key === "before" || key === "from" || key === "to") {
       if (!/^\d{1,16}$/.test(value) || Number(value) < 1) continue;
-      const cap = key === "limit" ? (rawPath === "/api/tokens" ? 100 : 200) : Number.MAX_SAFE_INTEGER;
+      const cap = key === "limit" ? (rawPath === "/api/tokens" ? 100 : rawPath === "/api/directory/deepest" ? 50 : 200) : Number.MAX_SAFE_INTEGER;
       query.set(key, String(Math.min(Number(value), cap)));
     } else if (key === "sort") {
       if (SORT_VALUES.has(value)) query.set(key, value);

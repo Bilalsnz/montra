@@ -392,7 +392,8 @@ function init() {
   $("show").addEventListener("change",load);
   $("refresh").addEventListener("click",load);
   $("activityKind").addEventListener("change",renderActivity);
-  $("activityWindow").addEventListener("change",renderActivity);\n  $("alertThreshold").addEventListener("change",()=>{updateWatchCount();notifyWatchedOpportunities();});
+  $("activityWindow").addEventListener("change",renderActivity);
+  $("alertThreshold").addEventListener("change",()=>{updateWatchCount();notifyWatchedOpportunities();});
   $("grid").addEventListener("click",e=>{
     const detail=e.target.closest("[data-detail]"), watch=e.target.closest("[data-watch]");
     if(detail){const item=rows.find(x=>addressKey(x.address)===addressKey(detail.dataset.detail));if(item)openDetail(item);}

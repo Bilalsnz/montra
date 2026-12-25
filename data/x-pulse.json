@@ -1,12 +1,13 @@
 {
   "schemaVersion": 2,
   "source": "Parallel/Exa public web indexes + FxTwitter public syndication",
-  "retrievedAt": "2026-12-25T01:48:34.798Z",
+  "retrievedAt": "2026-12-25T08:58:00.344Z",
   "windowHours": 72,
   "status": "partial",
   "scanMode": "keyword-discovery",
   "providers": [
-    "parallel"
+    "parallel",
+    "parallel+exa"
   ],
   "queriesSucceeded": [
     "montra-core",
@@ -19,16 +20,15 @@
     "montra-core: exa: no indexed X status URLs",
     "elysium-ecosystem: exa: no indexed X status URLs",
     "elysium-ecosystem: 1 post hydration failures (first: api.fxtwitter.com returned HTTP 404: Not Found).",
-    "montra-markets: exa: no indexed X status URLs",
     "elysium-launches: exa: no indexed X status URLs",
-    "elysium-launches: 2 post hydration failures (first: api.fxtwitter.com returned HTTP 404: Not Found).",
+    "elysium-launches: 1 post hydration failures (first: api.fxtwitter.com returned HTTP 404: Not Found).",
     "montra-community: exa: no indexed X status URLs",
     "api.fxtwitter.com returned HTTP 404: Not Found"
   ],
   "keywordHitCount": 20,
   "keywordPostCount": 0,
   "keywordHydratedCount": 0,
-  "hydrationFailures": 3,
+  "hydrationFailures": 2,
   "candidateDiagnostics": [
     {
       "query": "montra-core",
@@ -68,15 +68,6 @@
     },
     {
       "query": "elysium-ecosystem",
-      "originalUrl": "https://x.com/elysium_index/status/2126713261441552421",
-      "parsedId": "2126713261441552421",
-      "outcome": "outside_72h_window",
-      "normalizedId": "2126713261441552421",
-      "createdAt": "2026-11-28T16:22:08.000Z",
-      "kind": "community-post"
-    },
-    {
-      "query": "elysium-ecosystem",
       "originalUrl": "https://x.com/aarupool/status/2127631538091094465",
       "parsedId": "2127631538091094465",
       "outcome": "outside_72h_window",
@@ -95,6 +86,15 @@
     },
     {
       "query": "elysium-ecosystem",
+      "originalUrl": "https://x.com/elysium_index/status/2126713261441552421",
+      "parsedId": "2126713261441552421",
+      "outcome": "outside_72h_window",
+      "normalizedId": "2126713261441552421",
+      "createdAt": "2026-11-28T16:22:08.000Z",
+      "kind": "community-post"
+    },
+    {
+      "query": "elysium-ecosystem",
       "originalUrl": "https://x.com/elysanyfun/status/2128154016924209609",
       "parsedId": "2128154016924209609",
       "outcome": "request_failed",
@@ -102,6 +102,15 @@
       "httpStatus": 404,
       "responseMessage": "Not Found",
       "responseBody": "{\"status\":null,\"thread\":null,\"author\":null,\"code\":404}"
+    },
+    {
+      "query": "montra-markets",
+      "originalUrl": "https://x.com/clairaworld/status/2136313477103063430",
+      "parsedId": "2136313477103063430",
+      "outcome": "failed_query_term_match",
+      "normalizedId": "2136313477103063430",
+      "createdAt": "2026-12-25T04:09:58.000Z",
+      "kind": "community-post"
     },
     {
       "query": "montra-markets",
@@ -114,20 +123,11 @@
     },
     {
       "query": "montra-markets",
-      "originalUrl": "https://x.com/MontraXYZ/status/2124906512195993898",
-      "parsedId": "2124906512195993898",
-      "outcome": "outside_72h_window",
-      "normalizedId": "2124906512195993898",
-      "createdAt": "2026-11-23T16:42:46.000Z",
-      "kind": "community-post"
-    },
-    {
-      "query": "montra-markets",
-      "originalUrl": "https://x.com/MontraXYZ/status/2122125037394334076",
-      "parsedId": "2122125037394334076",
-      "outcome": "outside_72h_window",
-      "normalizedId": "2122125037394334076",
-      "createdAt": "2026-11-16T00:30:10.000Z",
+      "originalUrl": "https://x.com/yutori_trade/status/2136158789724508475",
+      "parsedId": "2136158789724508475",
+      "outcome": "failed_query_term_match",
+      "normalizedId": "2136158789724508475",
+      "createdAt": "2026-12-24T17:55:18.000Z",
       "kind": "community-post"
     },
     {
@@ -169,13 +169,12 @@
     },
     {
       "query": "elysium-launches",
-      "originalUrl": "https://x.com/elysanyfun/status/2128158157956346328",
-      "parsedId": "2128158157956346328",
-      "outcome": "request_failed",
-      "error": "api.fxtwitter.com returned HTTP 404: Not Found",
-      "httpStatus": 404,
-      "responseMessage": "Not Found",
-      "responseBody": "{\"status\":null,\"thread\":null,\"author\":null,\"code\":404}"
+      "originalUrl": "https://x.com/mintrisefun/status/2118540001055228154",
+      "parsedId": "2118540001055228154",
+      "outcome": "outside_72h_window",
+      "normalizedId": "2118540001055228154",
+      "createdAt": "2026-11-06T03:04:31.000Z",
+      "kind": "community-post"
     },
     {
       "query": "montra-community",
@@ -214,7 +213,7 @@
       "kind": "community-post"
     }
   ],
-  "postCount": 48,
+  "postCount": 47,
   "posts": [
     {
       "id": "2136067243909775784",
@@ -1148,26 +1147,6 @@
       "conversationRoot": "Staking and burn update.\n\n111.7M $MONTRA is staked accounting for 27% of circulating supply. A 2x since our last update.\n\n135.7M $MONTRA has been burned since launch accounting for 13.6% of the total supply. A 1.5x since our last update.\n\nT",
       "conversationRootUrl": "https://x.com/MontraXYZ/status/2135005715022450721",
       "firstSeenAt": "2026-12-22T19:15:54.349Z"
-    },
-    {
-      "id": "2135245176146891005",
-      "url": "https://x.com/nameisrob24/status/2135245176146891005",
-      "text": "@MontraXYZ It died with LONGCAT",
-      "author": "Robbbb",
-      "handle": "nameisrob24",
-      "avatar": "https://abs.twimg.com/sticky/default_profile_images/default_profile_200x200.png",
-      "createdAt": "2026-12-22T05:24:55.000Z",
-      "likes": 0,
-      "reposts": 0,
-      "replies": 0,
-      "views": 25,
-      "query": "replies to @MontraXYZ",
-      "source": "FxTwitter / FxEmbed",
-      "retrievedAt": "2026-12-24T21:31:58.330Z",
-      "kind": "community-reply",
-      "conversationRoot": "Staking and burn update.\n\n111.7M $MONTRA is staked accounting for 27% of circulating supply. A 2x since our last update.\n\n135.7M $MONTRA has been burned since launch accounting for 13.6% of the total supply. A 1.5x since our last update.\n\nT",
-      "conversationRootUrl": "https://x.com/MontraXYZ/status/2135005715022450721",
-      "firstSeenAt": "2026-12-22T11:30:26.917Z"
     }
   ],
   "controlTest": [

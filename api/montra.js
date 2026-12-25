@@ -52,7 +52,7 @@ module.exports = async function handler(req, res) {
   for (const key of QUERY_KEYS) {
     const value = req.query[key];
     if (typeof value !== "string" || value.length > 120) continue;
-    if (key === "limit" || key === "page" || key === "before") {
+    if (key === "limit" || key === "page" || key === "before" || key === "from" || key === "to") {
       if (!/^\d{1,16}$/.test(value) || Number(value) < 1) continue;
       const cap = key === "limit" ? (rawPath === "/api/tokens" ? 100 : rawPath === "/api/directory/deepest" ? 50 : 200) : Number.MAX_SAFE_INTEGER;
       query.set(key, String(Math.min(Number(value), cap)));

@@ -1,12 +1,7 @@
 (() => {
   "use strict";
-  const BASKET = [
-    {symbol:"UNSEEN",name:"Unseen",address:"0x6d1523348ad84210ee51d08676618ff5dd2b2819",weight:25},
-    {symbol:"LiquidV",name:"LiquidV",address:"0xd12609ddb1cd18280c7c14fb2cb5091cfea37f2d",weight:25},
-    {symbol:"YTR",name:"Yutori",address:"0x5ebd8efb0ff0387702365ec0baccda20621f54eb",weight:25},
-    {symbol:"CORPUS",name:"Corpus",address:"0xa0d3c65d7de62931c1a0cf62fb9bbdac7af29215",weight:25}
-  ];
-  const GATES={ageDays:21,depthUsd:15000,volume24hUsd:10000,holders:100,top10Pct:35,traders1h:2};
+  let BASKET = [];
+  let GATES={ageDays:21,depthUsd:15000,volume24hUsd:10000,holders:100,top10Pct:35,traders1h:2};
   const $=id=>document.getElementById(id);
   const number=v=>{if(v===null||v===undefined||v==="")return null;const n=Number(v);return Number.isFinite(n)?n:null;};
   const fmtUsd=v=>number(v)===null?"—":new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:2}).format(Number(v));
@@ -127,7 +122,29 @@
       $("elixAssets").innerHTML='<div class="elix-error">Live Montra data is temporarily unavailable: '+esc(error.message)+'. Refresh to retry.</div>';
     }
   }
+  async function init(){
+    try{
+      const response=await fetch("/data/elix-basket.json",{cache:"no-store"});
+      if(!response.ok)throw new Error("Basket config HTTP "+response.status);
+      const config=await response.json();
+      BASKET=(config.assets||[]).map(({symbol,name,address,weight})=>({symbol,name,address,weight}));
+      const gates=config.screening?.gates||{};
+      GATES={
+        ageDays:gates.minimumAgeDays??21,
+        depthUsd:gates.minimumDepthUsd??15000,
+        volume24hUsd:gates.minimumVolume24hUsd??10000,
+        holders:gates.minimumHolders??100,
+        top10Pct:gates.maximumTop10Pct??35,
+        traders1h:gates.minimumTraders1h??2
+      };
+      if(!BASKET.length)throw new Error("ELIX basket config contains no assets");
+      await refresh();
+    }catch(error){
+      $("elixSourceState").textContent="Basket config unavailable";
+      $("elixAssets").innerHTML='<div class="elix-error">ELIX configuration could not be loaded: '+esc(error.message)+'</div>';
+    }
+  }
   $("elixRefresh").addEventListener("click",refresh);
-  refresh();
-  setInterval(refresh,60000);
+  init();
+  setInterval(()=>{if(BASKET.length)refresh();},60000);
 })();

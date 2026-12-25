@@ -40,3 +40,7 @@ test("activity timestamps accept ISO and millisecond Unix time", () => {
 test("HYPE wei amounts render as decimal token amounts", () => {
   assert.equal(intel.formatUnits("1250000000000000000",18),"1.25");
 });
+
+test("millisecond indexer timestamps are displayed as readable dates", () => {
+  assert.match(intel.formatTimestamp(1798206857957), /2026/);
+});

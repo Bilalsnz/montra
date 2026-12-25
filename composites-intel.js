@@ -90,6 +90,13 @@ function normalizeEvent(event) {
     amounts: amountList
   });
 }
+function formatTimestamp(raw) {
+  if (raw === null || raw === undefined || raw === "") return "timestamp unavailable";
+  const seconds=eventSeconds({t:raw});
+  if (seconds===null) return String(raw);
+  const date=new Date(seconds*1000);
+  return Number.isNaN(date.getTime()) ? String(raw) : date.toLocaleString();
+}
 function eventSeconds(event) {
   const raw=event && (event.t || event.timestamp);
   if (raw === null || raw === undefined || raw === "") return null;
@@ -226,12 +233,12 @@ async function openDetail(item) {
   const chart=miniChart(results[1]||results[3]);
   const depth=depthHype(Object.assign({},item,{pool}));
   const gap=gapPct(Object.assign({},item,{pool}));
-  const integrity=classifyOpportunity(item,{},Date.now());
+  const integrity=classifyOpportunity(item,stateConfig,Date.now());
   const topLegs=(detail.legs||item.legs||[]).slice().sort((a,b)=>(finite(b.weightBps)||0)-(finite(a.weightBps)||0));
   $("detailBody").innerHTML=
     '<div class="detail-grid">'+
       '<div class="detail-box"><small>Data reliability</small><strong>'+(value.trusted===true?"Trusted": "Needs verification")+'</strong><p>'+(integrity.flags.length?esc(integrity.flags.join(" · ")):"Timestamp and trust checks passed")+'</p></div>'+
-      '<div class="detail-box"><small>Market liquidity</small><strong>'+(depth===null?"Unavailable":depth.toFixed(4)+" HYPE")+'</strong><p>Pool gap '+pct(gap)+' · minimum depth '+(finite(item.minPoolDepthHype)===null?"not supplied":item.minPoolDepthHype+" HYPE")+'</p></div>'+
+      '<div class="detail-box"><small>Market liquidity</small><strong>'+(depth===null?"Unavailable":depth.toFixed(4)+" HYPE")+'</strong><p>Pool gap '+pct(gap)+' · minimum depth '+(finite(stateConfig.minPoolDepthHype)===null?"not published":stateConfig.minPoolDepthHype+" HYPE")+'</p></div>'+
       '<div class="detail-box"><small>Basket composition</small><strong>'+topLegs.length+' assets</strong><p>'+(item.inKindOnly?"In-kind redemption only":"Check mint / redeem conditions")+'</p></div>'+
       '<div class="detail-box"><small>Holder coverage</small><strong>'+((holders.length)||finite(detail.holders)||finite(item.holders)||"—")+'</strong><p>'+(holders.length?"Holder records returned by indexer":"Holder endpoint returned no records")+'</p></div>'+
     '</div>'+
@@ -248,7 +255,7 @@ function renderCard(item) {
   const key=addressKey(item.address), isWatched=watched().includes(key);
   return '<article class="card"><div class="row"><div><div class="name">'+esc(item.name)+'</div><div class="symbol">'+esc(item.symbol)+' · '+esc(short(item.address))+'</div></div><span class="pill">'+Number(item.holders||0).toLocaleString()+' holders</span></div>'+
     '<div class="value">'+usd(v.usd)+' <span class="muted" style="font-size:12px">/ share</span></div>'+
-    '<div class="muted" style="font-size:11px">Basket value · '+(v.trusted===true?"trusted":"untrusted / indicative")+' · '+esc(v.at||"timestamp unavailable")+'</div>'+
+    '<div class="muted" style="font-size:11px">Basket value · '+(v.trusted===true?"trusted":"untrusted / indicative")+' · '+esc(formatTimestamp(v.at||v.timestamp||item.updatedAt))+'</div>'+
     '<div class="metrics"><div class="metric"><small>24H VALUE CHANGE</small><b class="'+((finite(v.change24hPct)||0)>=0?"good":"bad")+'">'+pct(v.change24hPct)+'</b></div><div class="metric"><small>POOL PREMIUM / DISCOUNT</small><b class="'+(gap===null?"":gap>0?"good":"bad")+'">'+pct(gap)+'</b></div><div class="metric"><small>POOL PRICE (HYPE)</small><b>'+(finite(p.price)===null?"No pool":Number(p.price).toFixed(5))+'</b></div><div class="metric"><small>TOTAL VALUE HELD</small><b>'+usd(item.heldUsd)+'</b></div></div>'+
     '<div class="signal '+(gap===null?"neutral":gap>0?"premium":"discount")+'">'+esc(direction)+(gap===null?"":" · "+Math.abs(gap).toFixed(2)+"% gap")+' · depth '+(depth===null?"—":depth.toFixed(4)+" HYPE")+'</div>'+
     '<div class="legs"><div class="row"><b>Underlying basket</b><span class="muted">'+legs.length+' assets</span></div>'+
@@ -290,7 +297,8 @@ function renderOpportunities() {
   const order={"qualifying":0,"near":1,"verify":2,"insufficient-depth":3,"no-pool":4,"no-gap":5};
   classified.sort((a,b)=>(order[a.signal.status]??9)-(order[b.signal.status]??9)||Math.abs(b.signal.gap||0)-Math.abs(a.signal.gap||0));
   const visible=classified.filter(x=>["qualifying","near","verify","insufficient-depth","no-pool"].includes(x.signal.status)).slice(0,12);
-  $("opportunities").innerHTML=visible.length?visible.map(({item,signal})=>'<article class="opportunity"><div class="score">'+esc(signal.label)+'</div><h3>'+esc(item.name)+'</h3><strong class="'+(signal.gap>0?"good":signal.gap<0?"bad":"")+'">'+pct(signal.gap)+'</strong><p>Pool gap vs basket value per share. Basket '+usd(item.value&&item.value.usd)+'.</p><div class="signal-list">'+signal.flags.concat([signal.depth===null?"Depth unavailable":"Depth "+signal.depth.toFixed(4)+" HYPE"]).map(f=>'<span class="tag">'+esc(f)+'</span>').join("")+'</div><p>'+(signal.gap>0?"Premium research: compare basket acquisition and mint costs with the share pool.":signal.gap<0?"Discount research: verify redemption eligibility and realizable value of received assets.":"No reliable pool comparison is available.")+' Execution costs, slippage and restrictions can erase any apparent gap.</p></article>').join(""):'<div class="empty">No composites are currently eligible for opportunity classification.</div>';
+  const minDepth=finite(stateConfig.minPoolDepthHype);
+  $("opportunities").innerHTML=visible.length?visible.map(({item,signal})=>'<article class="opportunity"><div class="score">'+esc(signal.label)+'</div><h3>'+esc(item.name)+'</h3><strong class="'+(signal.gap>0?"good":signal.gap<0?"bad":"")+'">'+pct(signal.gap)+'</strong><p>Pool gap vs basket value per share. Basket '+usd(item.value&&item.value.usd)+'.</p><div class="signal-list">'+signal.flags.concat([signal.depth===null?"Depth unavailable":"Depth "+signal.depth.toFixed(4)+" HYPE",minDepth===null?"Minimum depth not published":"Minimum "+minDepth+" HYPE"]).map(f=>'<span class="tag">'+esc(f)+'</span>').join("")+'</div><p>'+(signal.gap>0?"Premium research: compare basket acquisition and mint costs with the share pool.":signal.gap<0?"Discount research: verify redemption eligibility and realizable value of received assets.":"No reliable pool comparison is available.")+' Execution costs, slippage and restrictions can erase any apparent gap.</p></article>').join(""):'<div class="empty">No composites are currently eligible for opportunity classification.</div>';
 }
 function renderBasketIntel() {
   const intel=aggregateBaskets(rows), top=intel.assets.slice(0,10);
@@ -298,7 +306,7 @@ function renderBasketIntel() {
   $("basketIntel").innerHTML=
     '<div class="intel-card"><p>Unique underlying contracts</p><strong>'+intel.assets.length+'</strong><h3>Address-level coverage</h3><p>Assets are grouped by contract address, not ticker symbol.</p></div>'+
     '<div class="intel-card"><p>Composite baskets inspected</p><strong>'+rows.length+'</strong><h3>Basket coverage</h3><p>Each basket is evaluated independently for concentration.</p></div>'+
-    top.map(a=>'<div class="intel-card"><p>Most represented asset · '+a.count+' baskets</p><h3>'+esc(a.symbol)+'</h3><strong>'+a.count+' / '+rows.length+'</strong><p>Average allocation '+(a.averageWeight*100).toFixed(2)+'% · summed weight '+(a.totalWeight*100).toFixed(2)+'%.</p></div>').join("")+
+    top.map(a=>'<div class="intel-card"><p>Most represented asset · '+a.count+' baskets</p><h3>'+esc(a.symbol)+'</h3><strong>'+a.count+' / '+rows.length+'</strong><p>Average allocation '+(a.averageWeight*100).toFixed(2)+'% · summed weight across all baskets '+(a.totalWeight*100).toFixed(2)+'%; not a single-basket allocation.</p></div>').join("")+
     (summaries.length?'<div class="intel-card"><p>Highest single-asset concentration</p><strong>'+(summaries[0].topWeight*100).toFixed(1)+'%</strong><h3>'+esc(summaries[0].name)+'</h3><p>'+esc(summaries[0].concentration)+' · '+summaries[0].legCount+' underlying assets.</p></div>':"");
 }
 function filteredActivity() {
@@ -313,16 +321,20 @@ function filteredActivity() {
 function renderActivity() {
   const all=filteredActivity(), counts={};
   all.forEach(a=>{counts[a.kind]=(counts[a.kind]||0)+1;});
-  const cards=[["Mints",counts.mint||0],["Redeems",counts.redeem||0],["Pool buys",counts.buy||0],["Pool sells",counts.sell||0],["Liquidity adds",counts.add||0],["Liquidity removals",counts.remove||0],["Harvests",counts.harvest||0]];
+  const known=["mint","redeem","buy","sell","add","remove","harvest"];
+  const otherCount=all.filter(a=>!known.includes(a.kind)).length;
+  const cards=[["Mints",counts.mint||0],["Redeems",counts.redeem||0],["Pool buys",counts.buy||0],["Pool sells",counts.sell||0],["Liquidity adds",counts.add||0],["Liquidity removals",counts.remove||0],["Harvests",counts.harvest||0],["Other indexed events",otherCount]];
   $("activityIntel").innerHTML=cards.map(c=>'<div class="intel-card"><p>Filtered activity</p><strong>'+c[1]+'</strong><h3>'+c[0]+'</h3></div>').join("");
   $("activity").innerHTML=all.length?all.slice(0,50).map(a=>{
     const amount=(a.amounts||[]).map(z=>esc(z.symbol||short(z.address))+": "+formatUnits(z.amount,z.decimals)).join(" · ");
     const hype=a.hypeAmount!=null?formatUnits(a.hypeAmount,18)+" HYPE":a.hype!=null?((typeof a.hype==="string"&&/^\d+$/.test(a.hype))||Number(a.hype)>1e12?formatUnits(a.hype,18):String(a.hype))+" HYPE":"";
     const title={mint:"MINTED",redeem:"REDEEMED",buy:"POOL BUY",sell:"POOL SELL",create:"CREATED",add:"LIQUIDITY ADD",remove:"LIQUIDITY REMOVE",harvest:"HARVEST"}[a.kind]||a.kind.toUpperCase();
-    const time=a.t?new Date(eventSeconds(a)*1000).toLocaleString():"time unavailable";
+    const time=formatTimestamp(a.t);
     return '<article class="activity"><div class="kind">'+esc(title)+'</div><div><p><b>'+esc(a.symbol||short(a.composite))+'</b> · '+(a.shares==null?"":formatUnits(a.shares,18)+" shares")+'</p><small>'+esc(short(a.account))+' → '+esc(short(a.to))+' · '+esc(amount||hype||"event")+' · '+esc(time)+' · block '+esc(a.block)+'</small></div><a href="https://explorer.elysium.kinetiq.xyz/tx/'+encodeURIComponent(a.txHash||"")+'" target="_blank" rel="noreferrer">TX ↗</a></article>';
   }).join(""):'<div class="empty">No activity matches the selected kind and time window.</div>';
   $("activityStatus").textContent=all.length+" matching events · summaries reflect the selected filters · "+new Date().toLocaleTimeString();
+  const note=document.getElementById("activityNote");
+  if(note) note.textContent="A single transaction can emit multiple indexed events (for example, a redeem and its associated pool trade). Counts represent event records, not unique transactions.";
 }
 function render() {
   const query=$("search").value.toLowerCase().trim();
@@ -411,7 +423,7 @@ function init() {
   });
   load();
 }
-const api={formatUnits,parseNative,normalizeComposite,normalizeEvent,eventSeconds,gapPct,depthHype,classifyOpportunity,aggregateBaskets,nextCursor};
+const api={formatUnits,parseNative,normalizeComposite,normalizeEvent,eventSeconds,formatTimestamp,gapPct,depthHype,classifyOpportunity,aggregateBaskets,nextCursor};
 if(typeof module!=="undefined"&&module.exports) module.exports=api;
 if(root&&root.document) { if(root.document.readyState==="loading") root.document.addEventListener("DOMContentLoaded",init); else init(); }
 })(typeof window!=="undefined"?window:globalThis);

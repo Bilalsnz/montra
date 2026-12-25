@@ -9,7 +9,11 @@ function getUpstreams() {
 }
 const ADDRESS = /^0x[a-fA-F0-9]{40}$/;
 const ALLOWED = [
-  /^\/api\/tokens$/,\n  /^\/api\/tokens\/0x[a-fA-F0-9]{40}$/,\n  /^\/api\/tokens\/0x[a-fA-F0-9]{40}\/(holders|liquidity)$/,\n  /^\/api\/directory\/deepest$/,\n  /^\/api\/directory\/tokens\/0x[a-fA-F0-9]{40}$/,
+  /^\/api\/tokens$/,
+  /^\/api\/tokens\/0x[a-fA-F0-9]{40}$/,
+  /^\/api\/tokens\/0x[a-fA-F0-9]{40}\/(holders|liquidity)$/,
+  /^\/api\/directory\/deepest$/,
+  /^\/api\/directory\/tokens\/0x[a-fA-F0-9]{40}$/,
   /^\/api\/stats$/,
   /^\/api\/tokens\/0x[a-fA-F0-9]{40}\/trades$/,
   /^\/api\/wallets\/0x[a-fA-F0-9]{40}\/(holdings|trades|launches)$/

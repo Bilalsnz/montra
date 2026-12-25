@@ -260,6 +260,31 @@ function renderCard(item) {
     '<div class="signal-list">'+state.flags.map(f=>'<span class="tag">'+esc(f)+'</span>').join("")+'</div></article>';
 }
 let rows=[],activity=[],stateConfig={},loadSequence=0,refreshTimer=null,lastAlertAt={};
+function updateWatchCount() {
+  const count=watched().length;
+  const el=$("watchCount");
+  if(el) el.textContent=count+" composites watched";
+}
+function notifyWatchedOpportunities() {
+  updateWatchCount();
+  if (!("Notification" in root) || Notification.permission !== "granted") return;
+  const threshold=finite($("alertThreshold") && $("alertThreshold").value) || 5;
+  const watchSet=new Set(watched());
+  const now=Date.now();
+  for (const item of rows) {
+    const key=addressKey(item.address), gap=gapPct(item);
+    if (!watchSet.has(key) || gap===null || Math.abs(gap)<threshold) continue;
+    const signal=classifyOpportunity(item,stateConfig,now);
+    if (signal.status!=="qualifying") continue;
+    if (lastAlertAt[key] && now-lastAlertAt[key]<60*60*1000) continue;
+    try {
+      new Notification("Montra Radar · "+(item.symbol||item.name), {
+        body:Math.abs(gap).toFixed(2)+"% "+(gap>0?"premium":"discount")+" · "+(signal.depth===null?"depth unavailable":signal.depth.toFixed(3)+" HYPE depth")+". Verify execution costs before acting."
+      });
+      lastAlertAt[key]=now;
+    } catch (_) {}
+  }
+}
 function renderOpportunities() {
   const classified=rows.map(item=>({item,signal:classifyOpportunity(item,stateConfig,Date.now())}));
   const order={"qualifying":0,"near":1,"verify":2,"insufficient-depth":3,"no-pool":4,"no-gap":5};
@@ -367,11 +392,11 @@ function init() {
   $("show").addEventListener("change",load);
   $("refresh").addEventListener("click",load);
   $("activityKind").addEventListener("change",renderActivity);
-  $("activityWindow").addEventListener("change",renderActivity);
+  $("activityWindow").addEventListener("change",renderActivity);\n  $("alertThreshold").addEventListener("change",()=>{updateWatchCount();notifyWatchedOpportunities();});
   $("grid").addEventListener("click",e=>{
     const detail=e.target.closest("[data-detail]"), watch=e.target.closest("[data-watch]");
     if(detail){const item=rows.find(x=>addressKey(x.address)===addressKey(detail.dataset.detail));if(item)openDetail(item);}
-    if(watch){const key=addressKey(watch.dataset.watch),current=watched();saveWatched(current.includes(key)?current.filter(x=>x!==key):current.concat(key));render();}
+    if(watch){const key=addressKey(watch.dataset.watch),current=watched();saveWatched(current.includes(key)?current.filter(x=>x!==key):current.concat(key));render();updateWatchCount();}
   });
   $("opportunities").addEventListener("click",e=>{
     const button=e.target.closest("[data-detail]");

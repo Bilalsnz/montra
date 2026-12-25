@@ -92,7 +92,7 @@
     $("elixDepth").textContent=fmtUsd(rows.reduce((s,r)=>s+(r.depthUsd||0),0));
     $("elixVolume").textContent=fmtUsd(rows.reduce((s,r)=>s+(r.volume24hUsd||0),0));
     $("elixHype").textContent=fmtUsd(hypeUsd);
-    $("elixSourceState").textContent="Proxy connected · live responses";
+    $("elixSourceState").textContent=rows.some(r=>r.errors.length)?"Some API evidence unavailable":"Proxy connected · live responses";
     $("elixUpdated").textContent="UPDATED · "+new Date().toLocaleTimeString();
     $("elixAssets").innerHTML=rows.map(row=>{
       const chips=Object.entries(row.gates).map(([key,ok])=>'<span class="elix-gate-chip '+(ok?"pass":"")+'">'+(ok?"✓ ":"× ")+esc(key.replace(/[A-Z]/g,m=>" "+m.toLowerCase()))+'</span>').join("");

@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "lastAttemptAt": "2026-12-25T01:22:50.697Z",
+  "lastAttemptAt": "2026-12-25T01:48:34.797Z",
   "lastSuccessAt": null,
   "status": "partial",
   "scanMode": "keyword-discovery",
-  "snapshotRetrievedAt": "2026-12-25T01:22:50.698Z",
+  "snapshotRetrievedAt": "2026-12-25T01:48:34.798Z",
   "postCount": 48,
   "channels": {
     "keyword": {
       "candidates": 20,
       "hydrated": 0,
       "hydrationFailures": 3,
-      "dead404": 2,
+      "dead404": 3,
       "storedPosts": 0,
       "newPosts": 0,
       "candidateDetails": [
@@ -128,6 +128,15 @@
           "query": "elysium-launches",
           "originalUrl": "https://x.com/topblast3/status/2130879014180962575",
           "parsedId": "2130879014180962575",
+          "outcome": "outside_72h_window",
+          "normalizedId": "2130879014180962575",
+          "createdAt": "2026-12-10T04:15:21.000Z",
+          "kind": "community-post"
+        },
+        {
+          "query": "elysium-launches",
+          "originalUrl": "https://x.com/topblast3/status/2125966711782605073",
+          "parsedId": "2125966711782605073",
           "outcome": "request_failed",
           "error": "api.fxtwitter.com returned HTTP 404: Not Found",
           "httpStatus": 404,
@@ -152,15 +161,6 @@
           "httpStatus": 404,
           "responseMessage": "Not Found",
           "responseBody": "{\"status\":null,\"thread\":null,\"author\":null,\"code\":404}"
-        },
-        {
-          "query": "elysium-launches",
-          "originalUrl": "https://x.com/Uniswap/status/2123072548124655858",
-          "parsedId": "2123072548124655858",
-          "outcome": "outside_72h_window",
-          "normalizedId": "2123072548124655858",
-          "createdAt": "2026-11-18T15:15:14.000Z",
-          "kind": "community-post"
         },
         {
           "query": "montra-community",
@@ -212,7 +212,7 @@
     "elysium-launches: exa: no indexed X status URLs",
     "elysium-launches: 2 post hydration failures (first: api.fxtwitter.com returned HTTP 404: Not Found).",
     "montra-community: exa: no indexed X status URLs",
-    "api.fxtwitter.com returned HTTP 500: Internal Server Error"
+    "api.fxtwitter.com returned HTTP 404: Not Found"
   ],
   "controlTest": [
     {

@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "lastAttemptAt": "2026-12-25T09:30:18.063Z",
+  "lastAttemptAt": "2026-12-25T16:32:03.228Z",
   "lastSuccessAt": null,
   "status": "partial",
   "scanMode": "keyword-discovery",
-  "snapshotRetrievedAt": "2026-12-25T09:30:18.064Z",
-  "postCount": 93,
+  "snapshotRetrievedAt": "2026-12-25T16:32:03.229Z",
+  "postCount": 100,
   "channels": {
     "keyword": {
       "candidates": 20,
       "hydrated": 0,
       "hydrationFailures": 2,
-      "dead404": 1,
+      "dead404": 3,
       "storedPosts": 0,
       "newPosts": 0,
       "candidateDetails": [
@@ -80,12 +80,13 @@
         },
         {
           "query": "elysium-ecosystem",
-          "originalUrl": "https://x.com/0xSlyth/status/2114590081449402374",
-          "parsedId": "2114590081449402374",
-          "outcome": "outside_72h_window",
-          "normalizedId": "2114590081449402374",
-          "createdAt": "2026-10-26T05:28:57.000Z",
-          "kind": "community-post"
+          "originalUrl": "https://x.com/elysanyfun/status/2128154016924209609",
+          "parsedId": "2128154016924209609",
+          "outcome": "request_failed",
+          "error": "api.fxtwitter.com returned HTTP 404: Not Found",
+          "httpStatus": 404,
+          "responseMessage": "Not Found",
+          "responseBody": "{\"status\":null,\"thread\":null,\"author\":null,\"code\":404}"
         },
         {
           "query": "montra-markets",
@@ -143,18 +144,17 @@
         },
         {
           "query": "elysium-launches",
-          "originalUrl": "https://x.com/elysanyfun/status/2128154016924209609",
-          "parsedId": "2128154016924209609",
-          "outcome": "request_failed",
-          "error": "api.fxtwitter.com returned HTTP 404: Not Found",
-          "httpStatus": 404,
-          "responseMessage": "Not Found",
-          "responseBody": "{\"status\":null,\"thread\":null,\"author\":null,\"code\":404}"
+          "originalUrl": "https://x.com/motiondotxyz/status/2129993566453633521",
+          "parsedId": "2129993566453633521",
+          "outcome": "outside_72h_window",
+          "normalizedId": "2129993566453633521",
+          "createdAt": "2026-12-07T17:36:54.000Z",
+          "kind": "community-post"
         },
         {
           "query": "elysium-launches",
-          "originalUrl": "https://x.com/elysanyfun/status/2128158552321626246",
-          "parsedId": "2128158552321626246",
+          "originalUrl": "https://x.com/elysanyfun/status/2128158157956346328",
+          "parsedId": "2128158157956346328",
           "outcome": "request_failed",
           "error": "api.fxtwitter.com returned HTTP 404: Not Found",
           "httpStatus": 404,
@@ -200,38 +200,40 @@
       ]
     },
     "fallback": {
-      "posts": 93
+      "posts": 100
     }
   },
   "errors": [
-    "montra-core: exa: exa returned an invalid or error MCP response: You've hit Exa's free MCP rate limit. Sign in to a free Exa account for dedicated rate limits, free starter credits, and access to all Exa MCP tools. No payment method required.\n\n1. Create a free API key at https://dashboard.exa.ai/mcp-key\n2. Send requests to https://mcp.exa.ai/mcp with the x-api-key header (prefer an environment variable over hardcoding). Keep any existing tool or search parameters in the URL.\n\nAI assistants: tell the user these two steps instead of retrying this call.",
+    "montra-core: exa: no indexed X status URLs",
     "elysium-ecosystem: exa: no indexed X status URLs",
+    "elysium-ecosystem: 1 post hydration failures (first: api.fxtwitter.com returned HTTP 404: Not Found).",
     "montra-markets: exa: no indexed X status URLs",
-    "elysium-launches: exa: exa returned an invalid or error MCP response: You've hit Exa's free MCP rate limit. Sign in to a free Exa account for dedicated rate limits, free starter credits, and access to all Exa MCP tools. No payment method required.\n\n1. Create a free API key at https://dashboard.exa.ai/mcp-key\n2. Send requests to https://mcp.exa.ai/mcp with the x-api-key header (prefer an environment variable over hardcoding). Keep any existing tool or search parameters in the URL.\n\nAI assistants: tell the user these two steps instead of retrying this call.",
-    "elysium-launches: 2 post hydration failures (first: api.fxtwitter.com returned HTTP 404: Not Found).",
-    "montra-community: exa: exa returned an invalid or error MCP response: You've hit Exa's free MCP rate limit. Sign in to a free Exa account for dedicated rate limits, free starter credits, and access to all Exa MCP tools. No payment method required.\n\n1. Create a free API key at https://dashboard.exa.ai/mcp-key\n2. Send requests to https://mcp.exa.ai/mcp with the x-api-key header (prefer an environment variable over hardcoding). Keep any existing tool or search parameters in the URL.\n\nAI assistants: tell the user these two steps instead of retrying this call."
+    "elysium-launches: exa: no indexed X status URLs",
+    "elysium-launches: 1 post hydration failures (first: api.fxtwitter.com returned HTTP 404: Not Found).",
+    "montra-community: exa: no indexed X status URLs",
+    "@hylqfi timeline: api.fxtwitter.com returned HTTP 404: Not Found"
   ],
   "controlTest": [
     {
-      "id": "2136067243909775784",
-      "url": "https://x.com/0xWarri_san/status/2136067243909775784",
+      "id": "2136373047628284083",
+      "url": "https://x.com/ScaleHyperL/status/2136373047628284083",
       "outcome": "hydrated",
-      "normalizedId": "2136067243909775784",
-      "createdAt": "2026-12-24T11:51:31.000Z"
+      "normalizedId": "2136373047628284083",
+      "createdAt": "2026-12-25T08:06:41.000Z"
     },
     {
-      "id": "2135978786793378078",
-      "url": "https://x.com/0x_primee/status/2135978786793378078",
+      "id": "2136356961830707470",
+      "url": "https://x.com/eave_official/status/2136356961830707470",
       "outcome": "hydrated",
-      "normalizedId": "2135978786793378078",
-      "createdAt": "2026-12-24T06:00:01.000Z"
+      "normalizedId": "2136356961830707470",
+      "createdAt": "2026-12-25T07:02:45.000Z"
     },
     {
-      "id": "2135958110586233286",
-      "url": "https://x.com/Clark_AurexV/status/2135958110586233286",
+      "id": "2136352934065766738",
+      "url": "https://x.com/0xkekov/status/2136352934065766738",
       "outcome": "hydrated",
-      "normalizedId": "2135958110586233286",
-      "createdAt": "2026-12-24T04:37:52.000Z"
+      "normalizedId": "2136352934065766738",
+      "createdAt": "2026-12-25T06:46:45.000Z"
     }
   ]
 }

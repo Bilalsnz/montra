@@ -1,4 +1,4 @@
-const API_ORIGINS = ["https://api.montramarkets.xyz", "https://api.montraxyz.com"];
+const API_ORIGINS = ["https://api.montraxyz.com", "https://api.montramarkets.xyz"];
 function getUpstreams() {
   let configured = null;
   try {

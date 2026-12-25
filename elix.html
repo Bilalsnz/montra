@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f6f3ee">
+  <meta name="description" content="ELIX — a transparent, evidence-based Elysium liquidity index proposal.">
+  <title>ELIX Index · Montra Radar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/radar-theme.css">
+  <link rel="stylesheet" href="/elix.css">
+  <script src="/elix.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/index.html#overview" aria-label="Montra Radar home"><span class="brand-mark">M<span>✳</span></span><span class="brand-name">MONTRA<span>RADAR</span></span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a class="nav-link" href="/">Overview</a>
+      <a class="nav-link" href="/composites.html">Composite Radar</a>
+      <a class="nav-link active" href="/elix.html">ELIX Index</a>
+      <a class="nav-link" href="/learn.html">Learn</a>
+    </nav>
+    <div class="top-actions"><span class="network-pill"><i></i> ELYSIUM · 99901</span><a class="button button-ghost elix-nav-bot" href="https://t.me/MontraLiquidityRadarBot" target="_blank" rel="noreferrer">Telegram ↗</a></div>
+  </header>
+
+  <main class="shell elix-shell">
+    <section class="hero elix-hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span> ELYSIUM LIQUIDITY INDEX <span class="live-tag"><i></i> LIVE MARKET DATA</span></div>
+        <h1><span class="hero-stay">ELIX</span><br><span class="hero-ahead">Liquidity, with evidence.</span></h1>
+        <p class="hero-sub">A proposed fixed-basket index built from Elysium assets screened for market depth, trading activity and holder distribution. Every gate and source is visible.</p>
+        <div class="hero-cta">
+          <a class="button button-primary" href="#basket">Explore proposed basket <span>↓</span></a>
+          <a class="button button-ghost" href="https://composites.montramarkets.xyz/" target="_blank" rel="noreferrer">Official Composites ↗</a>
+        </div>
+      </div>
+      <div class="elix-status-card">
+        <span class="elix-status-label">COMPOSITE STATUS</span>
+        <strong class="elix-status">PROPOSED</strong>
+        <span class="elix-status-note">Not deployed on-chain</span>
+        <div class="elix-status-line"></div>
+        <span class="elix-status-foot">4 constituents · 25% proposed each</span>
+      </div>
+    </section>
+
+    <div class="elix-notice"><b>Important:</b> This is a proposed basket preview, not an issued Composite token. No contract, share supply, NAV or automatic rebalancing is claimed. Final creation requires token-transfer compatibility checks and a wallet transaction.</div>
+
+    <section class="metric-grid elix-metrics" aria-label="ELIX live metrics">
+      <article class="metric-card metric-violet"><div class="metric-top"><span>GATES PASSING</span><span class="metric-icon">✓</span></div><strong id="elixPass">—</strong><div class="metric-foot"><span class="metric-dot"></span> Current proposed assets</div></article>
+      <article class="metric-card metric-cyan"><div class="metric-top"><span>COMBINED POOL DEPTH</span><span class="metric-icon">◈</span></div><strong id="elixDepth">—</strong><div class="metric-foot"><span class="metric-dot"></span> HYPE depth converted to USD</div></article>
+      <article class="metric-card metric-pink"><div class="metric-top"><span>24H VOLUME</span><span class="metric-icon">↗</span></div><strong id="elixVolume">—</strong><div class="metric-foot"><span class="metric-dot"></span> Combined constituent volume</div></article>
+      <article class="metric-card metric-lime"><div class="metric-top"><span>HYPE / USD</span><span class="metric-icon">◎</span></div><strong id="elixHype">—</strong><div class="metric-foot"><span class="metric-dot"></span> Same-snapshot quote</div></article>
+    </section>
+
+    <section class="section-block" id="basket">
+      <div class="section-heading elix-section-heading">
+        <div><div class="section-kicker">PROPOSED CONSTITUENTS · EQUAL INITIAL CONTRIBUTIONS</div><h2>ELIX Core 4<span class="heading-period">.</span></h2><p class="elix-subtitle">25% indicative first-share contribution per asset. Live metrics refresh from Montra's public indexer.</p></div>
+        <div class="elix-refresh"><span id="elixUpdated">Waiting for first data fetch…</span><button id="elixRefresh" type="button">↻ Refresh</button></div>
+      </div>
+      <div class="elix-grid" id="elixAssets"><div class="empty-state"><b>Loading ELIX market evidence…</b><br>Fetching token detail, directory depth, liquidity and holder data.</div></div>
+    </section>
+
+    <section class="section-block">
+      <div class="panel elix-method-panel">
+        <div class="section-kicker">TRANSPARENT SCREENING RULES</div>
+        <h2>What qualifies?</h2>
+        <p class="elix-subtitle">These are ELIX research gates, not Montra rules or guarantees of safety.</p>
+        <div class="elix-gates">
+          <div><b>21 days</b><span>Minimum token age</span></div>
+          <div><b>$15,000</b><span>Minimum HYPE-denominated pool depth, converted to USD</span></div>
+          <div><b>$10,000</b><span>Minimum 24-hour USD volume</span></div>
+          <div><b>100+</b><span>Minimum holders</span></div>
+          <div><b>≤35%</b><span>Maximum top-10 holder concentration</span></div>
+          <div><b>2+</b><span>Distinct traders in the preceding hour</span></div>
+          <div><b>Graduated</b><span>Pool graduation required</span></div>
+          <div><b>Active LP</b><span>Active liquidity and at least one active position</span></div>
+        </div>
+        <div class="elix-score-note"><b>Ranking:</b> 40% directory HYPE depth, 30% activity (60% 24h volume + 40% one-hour traders), 30% holder quality (50% holder count + 50% inverse top-10 concentration). Scores are relative to the screened sample, not safety ratings.</div>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <div class="panel elix-recipe-panel">
+        <div><div class="section-kicker">COMPOSITE MECHANICS</div><h2>Fixed recipe. No hidden rebalance.</h2><p>Montra Composites hold fixed token amounts. The 25% weights above are the proposed initial contribution split; market prices will make the actual weights drift over time. The contract does not automatically rebalance.</p></div>
+        <div class="elix-recipe-links"><a href="https://composites.montramarkets.xyz/docs" target="_blank" rel="noreferrer">Composite mechanics ↗</a><a href="https://composites.montramarkets.xyz/docs/api" target="_blank" rel="noreferrer">Public API docs ↗</a><a href="https://t.me/MontraLiquidityRadarBot" target="_blank" rel="noreferrer">Open ELIX Telegram bot ↗</a></div>
+      </div>
+    </section>
+
+    <footer class="elix-footer">Data: Montra public API via the Montra Radar proxy · Elysium chain 99901 · <span id="elixSourceState">Checking source…</span><br>Market data can change quickly. Verify every token and contract before creating or funding a Composite.</footer>
+  </main>
+</body>
+</html>

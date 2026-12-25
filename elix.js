@@ -98,7 +98,7 @@
       const chips=Object.entries(row.gates).map(([key,ok])=>'<span class="elix-gate-chip '+(ok?"pass":"")+'">'+(ok?"✓ ":"× ")+esc(key.replace(/[A-Z]/g,m=>" "+m.toLowerCase()))+'</span>').join("");
       const amount=row.priceUsd&&row.priceUsd>0?fmtNum(25/row.priceUsd,2)+" "+esc(row.symbol):"—";
       return '<article class="elix-asset"><div class="elix-asset-top"><div><div class="elix-asset-name">'+esc(row.name)+'</div><div class="elix-asset-symbol">$'+esc(row.symbol)+'</div></div><span class="elix-weight">25% PROPOSED</span></div>'+
-        '<div class="elix-price">'+fmtPrice(row.priceUsd)+'</div><div class="elix-change '+(row.change24hPct>=0?"positive":"negative")+'">'+(row.change24hPct>0?"+":"")+fmtNum(row.change24hPct,2)+'% · 24h</div>'+
+        '<div class="elix-price">'+fmtPrice(row.priceUsd)+'</div><div class="elix-change '+(row.change24hPct>=0?"positive":"negative")+'">'+(row.change24hPct===null?"":(row.change24hPct>0?"+":"")+fmtNum(row.change24hPct,2)+"% · 24h")+"</div>"+
         '<div class="elix-asset-metrics">'+
           '<div class="elix-metric"><small>POOL DEPTH</small><b>'+fmtUsd(row.depthUsd)+'</b></div>'+
           '<div class="elix-metric"><small>24H VOLUME</small><b>'+fmtUsd(row.volume24hUsd)+'</b></div>'+

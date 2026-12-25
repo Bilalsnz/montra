@@ -21,6 +21,7 @@ jobs:
       - name: Syntax checks
         run: |
           node --check app.js
+          node --check composites-intel.js
           node --check reliability.js
           node --check api/montra.js
           node --check api/daily-signal.js

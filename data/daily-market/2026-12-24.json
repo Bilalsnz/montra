@@ -1,0 +1,902 @@
+{
+  "periodDate": "2026-12-24",
+  "capturedAt": "2026-12-25T05:50:10.856Z",
+  "captureWindow": "Shortly after 00:00 UTC, following the period date",
+  "source": "Montra Radar proxy → Montra public API",
+  "methodology": "Top 50 in the public API trending order at capture time. This is a daily point-in-time snapshot; 24h fields remain rolling-window API values, not exact UTC-day totals.",
+  "chainId": 99901,
+  "stats": {
+    "tokensLaunched": 241555,
+    "launched24h": 650,
+    "holders": 1478356,
+    "volumeUsd": 398281417.7468176,
+    "volume24hUsd": 1079696.5047429537,
+    "feesUsd": 7250872.915323645,
+    "fees24hUsd": 16476.376727097922,
+    "swaps": 5048450,
+    "swaps24h": 15998,
+    "byQuote": [
+      {
+        "quote": "0x529f5b123d6782f0a09f59587bc87d86adc65652",
+        "symbol": "EQANT",
+        "volume": "60897583137",
+        "fees": "1767873435",
+        "protocolFees": "247204858",
+        "swaps": 1129,
+        "volume24h": "0",
+        "usd": 157.41,
+        "volumeUsd": 95858.88555770999,
+        "feesUsd": 2782.8095189399996,
+        "protocolFeesUsd": 389.12507568,
+        "launches": 71,
+        "passThroughVolume": "0"
+      },
+      {
+        "quote": "0x11265018bf2d5a99fb71efae73ad670203c1df44",
+        "symbol": "wNVDAx",
+        "volume": "2597513529012404345628",
+        "fees": "58321538032281719955",
+        "protocolFees": "10509373516378027812",
+        "swaps": 6520,
+        "volume24h": "98088134229030573",
+        "usd": 141.115,
+        "volumeUsd": 366548.121644835,
+        "feesUsd": 8230.04383487,
+        "protocolFeesUsd": 1483.030170895,
+        "launches": 207,
+        "passThroughVolume": "0"
+      },
+      {
+        "quote": "0x6b248cc3b33f9ca98bfe64fa2f46e18379c0caa4",
+        "symbol": "ELON",
+        "volume": "131832964355864946522",
+        "fees": "1325023530820043637",
+        "protocolFees": "529999437745876622",
+        "swaps": 33,
+        "volume24h": "208456951032932936",
+        "usd": 10.488226100233616,
+        "volumeUsd": 1382.6939338959587,
+        "feesUsd": 13.897140812009848,
+        "protocolFeesUsd": 5.558749344897716,
+        "launches": 4,
+        "passThroughVolume": "0"
+      },
+      {
+        "quote": "0xc03449cd7633b2fbe33c3b9ab49e7420f32b0b83",
+        "symbol": "xyz:ANT3L",
+        "volume": "8993714162449668023426",
+        "fees": "165814468383591038119",
+        "protocolFees": "36411875023556643125",
+        "swaps": 146,
+        "volume24h": "0",
+        "usd": 2.6473125957705204,
+        "volumeUsd": 23809.172783822312,
+        "feesUsd": 438.9627296973879,
+        "protocolFeesUsd": 96.39361532312172,
+        "launches": 47,
+        "passThroughVolume": "0"
+      },
+      {
+        "quote": "0x0000000000000000000000000000000000000000",
+        "symbol": "HYPE",
+        "volume": "4484158595837604921480875",
+        "fees": "85872580177998581747298",
+        "protocolFees": "18114711033796500909358",
+        "swaps": 4229981,
+        "volume24h": "11627698962595411086036",
+        "usd": 70.6505,
+        "volumeUsd": 316808046.8751819,
+        "feesUsd": 6066940.725795138,
+        "protocolFeesUsd": 1279813.3918369664,
+        "launches": 232088,
+        "passThroughVolume": "1469976543872607946"
+      },
+      {
+        "quote": "0xb47c4c8f73f009cc0c0d3f92b388d13e293f0b65",
+        "symbol": "USDC",
+        "volume": "62576145174",
+        "fees": "836227839",
+        "protocolFees": "252203212",
+        "swaps": 912,
+        "volume24h": "0",
+        "usd": 1,
+        "volumeUsd": 62576.145174,
+        "feesUsd": 836.227839,
+        "protocolFeesUsd": 252.203212,
+        "launches": 146,
+        "passThroughVolume": "0"
+      },
+      {
+        "quote": "0x437c847644ff22cbcf0ea56896aa25504aad93b4",
+        "symbol": "wSPYx",
+        "volume": "44138645638107899552",
+        "fees": "573596600923570230",
+        "protocolFees": "177710564972119159",
+        "swaps": 769,
+        "volume24h": "0",
+        "usd": 746.785,
+        "volumeUsd": 32962.078006325,
+        "feesUsd": 428.35288885999995,
+        "protocolFeesUsd": 132.71116235,
+        "launches": 73,
+        "passThroughVolume": "0"
+      },
+      {
+        "quote": "0x78688be7f30a2c57614ea3ac62ad48bcc8c69806",
+        "symbol": "BEDROCK",
+        "volume": "136565153607733506107",
+        "fees": "1372548766057523618",
+        "protocolFees": "549019506423009446",
+        "swaps": 5,
+        "volume24h": "0",
+        "usd": null,
+        "volumeUsd": null,
+        "feesUsd": null,
+        "protocolFeesUsd": null,
+        "launches": 1,
+        "passThroughVolume": "0"
+      },
+      {
+        "quote": "0x063f7cc5339f92a5fd7baf3d22233044fda1f327",
+        "symbol": "MONTRA",
+        "volume": "395256197150123075914564488",
+        "fees": "12021369351781663086857805",
+        "protocolFees": "1606077146391078440373555",
+        "swaps": 126767,
+        "volume24h": "178121762822765343698552",
+        "usd": 0.017914861798125268,
+        "volumeUsd": 8640988.729139116,
+        "feesUsd": 273182.02178295626,
+        "protocolFeesUsd": 35132.90856828913,
+        "launches": 4350,
+        "passThroughVolume": "0"
+      },
+      {
+        "quote": "0x7559191f12413d122493fe43de6d0b4544c6579f",
+        "symbol": "EQTSLA",
+        "volume": "3476234796",
+        "fees": "36189449",
+        "protocolFees": "13977613",
+        "swaps": 228,
+        "volume24h": "0",
+        "usd": 392.095,
+        "volumeUsd": 13630.142446965001,
+        "feesUsd": 141.89682793,
+        "protocolFeesUsd": 54.80547072000001,
+        "launches": 55,
+        "passThroughVolume": "0"
+      },
+      {
+        "quote": "0xc4be5f25dfaa81ed188db01fee37e2ed4163c8d5",
+        "symbol": "xyz:NVDA3L",
+        "volume": "1254889047048305643363480",
+        "fees": "22492545608534689461352",
+        "protocolFees": "5065497221617444045585",
+        "swaps": 17202,
+        "volume24h": "0",
+        "usd": 0.2801308240865704,
+        "volumeUsd": 351533.10288676724,
+        "feesUsd": 6300.85533697381,
+        "protocolFeesUsd": 1419.0019109269622,
+        "launches": 83,
+        "passThroughVolume": "0"
+      },
+      {
+        "quote": "0x9039ebd84ee2a0e198eb265e692390762995872c",
+        "symbol": "wQQQx",
+        "volume": "1777158716021156062023",
+        "fees": "34878407909096723390",
+        "protocolFees": "7179146268474141028",
+        "swaps": 23483,
+        "volume24h": "349178958144929831",
+        "usd": 682.54,
+        "volumeUsd": 1212981.9100186399,
+        "feesUsd": 23805.90791378,
+        "protocolFeesUsd": 4900.05431084,
+        "launches": 86,
+        "passThroughVolume": "0"
+      },
+      {
+        "quote": "0x8264c91cedfe6cc078116083d5a3e198c16b1898",
+        "symbol": "EQSPCX",
+        "volume": "140157820545",
+        "fees": "2137480039",
+        "protocolFees": "564966118",
+        "swaps": 3762,
+        "volume24h": "9900",
+        "usd": 154.81,
+        "volumeUsd": 216978.32191605002,
+        "feesUsd": 3309.032788,
+        "protocolFeesUsd": 874.6240194100001,
+        "launches": 95,
+        "passThroughVolume": "0"
+      },
+      {
+        "quote": "0xe45a355d9e9cad2ad85f2d03e3ee3102a036acf0",
+        "symbol": "KNTQ",
+        "volume": "294479668908833306147058116",
+        "fees": "3171146497652548193852067",
+        "protocolFees": "1187037897970105249609399",
+        "swaps": 637492,
+        "volume24h": "1267373255212509292142551",
+        "usd": 0.201005,
+        "volumeUsd": 70454086.54049927,
+        "feesUsd": 864448.454301623,
+        "protocolFeesUsd": 284399.0113322241,
+        "launches": 4139,
+        "passThroughVolume": "244210689314893843151763"
+      },
+      {
+        "quote": "0x78dcc3cd151357faf207bdc126bef46ef5d01df1",
+        "symbol": "COMPUTE",
+        "volume": "25023309460002",
+        "fees": "510679784897",
+        "protocolFees": "102135956979",
+        "swaps": 2,
+        "volume24h": "0",
+        "usd": 52.12418932873119,
+        "volumeUsd": 0.0013031047332182797,
+        "feesUsd": 0,
+        "protocolFeesUsd": 0,
+        "launches": 4,
+        "passThroughVolume": "0"
+      },
+      {
+        "quote": "0x248888d396a546a69a188f3deb476964e581e9d0",
+        "symbol": "kHYPE",
+        "volume": "316950839329020603",
+        "fees": "186061954768570066",
+        "protocolFees": "1996565842261985",
+        "swaps": 14,
+        "volume24h": "0",
+        "usd": 72.706,
+        "volumeUsd": 23.0441667,
+        "feesUsd": 13.527751066,
+        "protocolFeesUsd": 0.145121176,
+        "launches": 61,
+        "passThroughVolume": "0"
+      },
+      {
+        "quote": "0xe9c29585eae4b9a55b02a9605aea892b40d972e8",
+        "symbol": "UBTC",
+        "volume": "24125",
+        "fees": "487",
+        "protocolFees": "97",
+        "swaps": 5,
+        "volume24h": "0",
+        "usd": 49718.5,
+        "volumeUsd": 11.9821585,
+        "feesUsd": 0.198874,
+        "protocolFeesUsd": 0,
+        "launches": 16,
+        "passThroughVolume": "0"
+      }
+    ],
+    "quotes": [
+      {
+        "symbol": "UBTC",
+        "usd": 49718.5
+      },
+      {
+        "symbol": "COMPUTE",
+        "usd": 52.12418932873119
+      },
+      {
+        "symbol": "EQANT",
+        "usd": 157.41
+      },
+      {
+        "symbol": "ELON",
+        "usd": 10.488226100233616
+      },
+      {
+        "symbol": "xyz:NVDA3L",
+        "usd": 0.2801308240865704
+      },
+      {
+        "symbol": "BEDROCK",
+        "usd": null
+      },
+      {
+        "symbol": "xyz:ANT3L",
+        "usd": 2.6473125957705204
+      },
+      {
+        "symbol": "HYPE",
+        "usd": 70.6505
+      },
+      {
+        "symbol": "kHYPE",
+        "usd": 72.706
+      },
+      {
+        "symbol": "wNVDAx",
+        "usd": 141.115
+      },
+      {
+        "symbol": "KNTQ",
+        "usd": 0.201005
+      },
+      {
+        "symbol": "USDC",
+        "usd": 1
+      },
+      {
+        "symbol": "EQSPCX",
+        "usd": 154.81
+      },
+      {
+        "symbol": "EQTSLA",
+        "usd": 392.095
+      },
+      {
+        "symbol": "wSPYx",
+        "usd": 746.785
+      },
+      {
+        "symbol": "MONTRA",
+        "usd": 0.017914861798125268
+      },
+      {
+        "symbol": "wQQQx",
+        "usd": 682.54
+      },
+      {
+        "symbol": "MEGACAP",
+        "usd": 10.076303804821219
+      }
+    ]
+  },
+  "tokens": [
+    {
+      "address": "0x5946e6c5c981b5f73fc15c2ea470c028725e6c4b",
+      "symbol": "TIDE",
+      "name": "Riptide",
+      "priceUsd": 0.0003649304703304536,
+      "marketCapUsd": 364930.4703304536,
+      "volume24hUsd": 151520.48015923848,
+      "change24hPct": 19.565670277769293,
+      "holders": 447,
+      "rank": 1
+    },
+    {
+      "address": "0x5ebd8efb0ff0387702365ec0baccda20621f54eb",
+      "symbol": "YTR",
+      "name": "Yutori",
+      "priceUsd": 0.0002508586855262622,
+      "marketCapUsd": 249023.16956859015,
+      "volume24hUsd": 28600.762327840497,
+      "change24hPct": 2.2545389240602387,
+      "holders": 2812,
+      "rank": 2
+    },
+    {
+      "address": "0xbf9bbdcca34ff3edf640ced2d78cc1b02b2382a9",
+      "symbol": "EQTR",
+      "name": "Equator",
+      "priceUsd": 0.0004731398389623285,
+      "marketCapUsd": 472110.49816794664,
+      "volume24hUsd": 174099.929421,
+      "change24hPct": -16.80310280569039,
+      "holders": 1085,
+      "rank": 3
+    },
+    {
+      "address": "0x892723bf41f2e1af70adb1ff19036810888473a3",
+      "symbol": "PANTHEON",
+      "name": "Pantheon",
+      "priceUsd": 0.00010154946957536915,
+      "marketCapUsd": 96622.88030928269,
+      "volume24hUsd": 12438.786800323,
+      "change24hPct": 23.244837512950696,
+      "holders": 1870,
+      "rank": 4
+    },
+    {
+      "address": "0x6d1523348ad84210ee51d08676618ff5dd2b2819",
+      "symbol": "UNSEEN",
+      "name": "unseen",
+      "priceUsd": 0.0016820114016706175,
+      "marketCapUsd": 1574910.4829932074,
+      "volume24hUsd": 113985.75658409348,
+      "change24hPct": 32.16139007163286,
+      "holders": 3940,
+      "rank": 5
+    },
+    {
+      "address": "0x0d442948a8748f0296af853c85ec054d875c010f",
+      "symbol": "LEASH",
+      "name": "Leash",
+      "priceUsd": 0.00035354189475351354,
+      "marketCapUsd": 350914.8973166718,
+      "volume24hUsd": 30416.448526416498,
+      "change24hPct": 0.9936021590578381,
+      "holders": 1416,
+      "rank": 6
+    },
+    {
+      "address": "0x547a2a9c5af6e4372ead794e80eaf3f42dbbaaac",
+      "symbol": "BLOB",
+      "name": "Blob",
+      "priceUsd": 0.0009649574374071891,
+      "marketCapUsd": 960695.8809204163,
+      "volume24hUsd": 46865.00879654653,
+      "change24hPct": 25.673451798429483,
+      "holders": 4293,
+      "rank": 7
+    },
+    {
+      "address": "0x594267928a0e4aa76e34ac441b116e01ff231df5",
+      "symbol": "HYDE",
+      "name": "HYDE",
+      "priceUsd": 0.00011930590260883386,
+      "marketCapUsd": 116759.7752952521,
+      "volume24hUsd": 2799.9473514315,
+      "change24hPct": 24.178985467575938,
+      "holders": 1498,
+      "rank": 8
+    },
+    {
+      "address": "0x74f811f35134d73221e5491135e4c8f963316953",
+      "symbol": "AGI",
+      "name": "Agorian",
+      "priceUsd": 0.000025088348595392516,
+      "marketCapUsd": 24550.790933013985,
+      "volume24hUsd": 5578.066383081999,
+      "change24hPct": -7.130137918054155,
+      "holders": 981,
+      "rank": 9
+    },
+    {
+      "address": "0xa0d3c65d7de62931c1a0cf62fb9bbdac7af29215",
+      "symbol": "CORPUS",
+      "name": "Corpus",
+      "priceUsd": 0.000166504386492601,
+      "marketCapUsd": 162187.28567492127,
+      "volume24hUsd": 29865.866353896497,
+      "change24hPct": 10.443136872912222,
+      "holders": 1718,
+      "rank": 10
+    },
+    {
+      "address": "0xc6333959d096f151dee397ac56c9259a1127b870",
+      "symbol": "TAIL",
+      "name": "TAIL",
+      "priceUsd": 0.00004569163384007277,
+      "marketCapUsd": 45021.28721220302,
+      "volume24hUsd": 4661.756386572999,
+      "change24hPct": -31.903720830461722,
+      "holders": 2252,
+      "rank": 11
+    },
+    {
+      "address": "0xd12609ddb1cd18280c7c14fb2cb5091cfea37f2d",
+      "symbol": "LiquidV",
+      "name": "LiquidV",
+      "priceUsd": 0.0011608574023243643,
+      "marketCapUsd": 1152441.9571278743,
+      "volume24hUsd": 90638.65141791149,
+      "change24hPct": 3.03800334324369,
+      "holders": 4573,
+      "rank": 12
+    },
+    {
+      "address": "0x3afe5444a57aa0f660b2bb8d03945216c3ff6144",
+      "symbol": "RIVALY",
+      "name": "Rivaly",
+      "priceUsd": 0.000008493420811720601,
+      "marketCapUsd": 8178.502337022961,
+      "volume24hUsd": 1854.015225234,
+      "change24hPct": -24.727688045054062,
+      "holders": 60,
+      "rank": 13
+    },
+    {
+      "address": "0x9ba7c38eb0db10ca9eace3a055118d946dfc9bd8",
+      "symbol": "PALANTIS",
+      "name": "Palantis",
+      "priceUsd": 0.00005020612429932702,
+      "marketCapUsd": 50206.12429932702,
+      "volume24hUsd": 9586.653527717,
+      "change24hPct": 12.551972553031925,
+      "holders": 171,
+      "rank": 14
+    },
+    {
+      "address": "0xe2b8bcb648a842127efe2a5a773b2628c11f0a2b",
+      "symbol": "TOKOS",
+      "name": "Tokos Rates",
+      "priceUsd": 0.000024204637896213537,
+      "marketCapUsd": 23701.711637920263,
+      "volume24hUsd": 2802.0071667589996,
+      "change24hPct": -7.229223851122427,
+      "holders": 1682,
+      "rank": 15
+    },
+    {
+      "address": "0x21436b58f67724025a53c396f796dcd50c6d4f44",
+      "symbol": "PORTED",
+      "name": "Ported",
+      "priceUsd": 0.00006390220402224819,
+      "marketCapUsd": 63685.379415046315,
+      "volume24hUsd": 7849.489001346,
+      "change24hPct": -7.689158821663448,
+      "holders": 1419,
+      "rank": 16
+    },
+    {
+      "address": "0xbb5629257e6a28fe3dbd8f9eb032129fe238d7b6",
+      "symbol": "LONGCAT",
+      "name": "LONGCAT",
+      "priceUsd": 0.00008471435697894985,
+      "marketCapUsd": 78930.85311649855,
+      "volume24hUsd": 7464.098789954499,
+      "change24hPct": 24.167905292879354,
+      "holders": 2882,
+      "rank": 17
+    },
+    {
+      "address": "0xe761f85b95189dc0662db9f2a7f26bfccda3cef7",
+      "symbol": "VANTA",
+      "name": "VANTA",
+      "priceUsd": 0.00001644739887803593,
+      "marketCapUsd": 16282.92488925557,
+      "volume24hUsd": 3626.817135514,
+      "change24hPct": -12.423553906154664,
+      "holders": 69,
+      "rank": 18
+    },
+    {
+      "address": "0xb56c064e833f3b24a85a3e7322b6096d19510a41",
+      "symbol": "BALLAST",
+      "name": "Ballast",
+      "priceUsd": 0.00003660729780239884,
+      "marketCapUsd": 36607.29780239884,
+      "volume24hUsd": 7861.673386576,
+      "change24hPct": -1.6953086102937633,
+      "holders": 501,
+      "rank": 19
+    },
+    {
+      "address": "0x063f7cc5339f92a5fd7baf3d22233044fda1f327",
+      "symbol": "MONTRA",
+      "name": "Montra",
+      "priceUsd": 0.0179148813848516,
+      "marketCapUsd": 15468232.861680128,
+      "volume24hUsd": 197482.6769948633,
+      "change24hPct": 11.530006835700533,
+      "holders": 11554,
+      "rank": 20
+    },
+    {
+      "address": "0x5a614150bdb6ee403b3f002cbcd3621a7240adc4",
+      "symbol": "burn",
+      "name": "burncoin",
+      "priceUsd": 0.00005987871312284875,
+      "marketCapUsd": 19449.988617332525,
+      "volume24hUsd": 2005.9425549875,
+      "change24hPct": -6.045403715162105,
+      "holders": 259,
+      "rank": 21
+    },
+    {
+      "address": "0x9bcd106d998b12a1741f7db75c559841d6acd9bc",
+      "symbol": "STRAY",
+      "name": "Stray",
+      "priceUsd": 0.00001921679676914153,
+      "marketCapUsd": 14129.312292317958,
+      "volume24hUsd": 1511.8829019824998,
+      "change24hPct": 5.828041632845247,
+      "holders": 147,
+      "rank": 22
+    },
+    {
+      "address": "0x6e50368e79439d13decc03206736feb89f4436c9",
+      "symbol": "OMBR",
+      "name": "Ombriq",
+      "priceUsd": 0.000007253259620709718,
+      "marketCapUsd": 7253.259620709718,
+      "volume24hUsd": 411.0800049005,
+      "change24hPct": 9.517298044961253,
+      "holders": 156,
+      "rank": 23
+    },
+    {
+      "address": "0x48e3620e58300cfa34db5fa7132e875aa26549f9",
+      "symbol": "pole",
+      "name": "pole",
+      "priceUsd": 0.00001053956314454495,
+      "marketCapUsd": 10539.563144544949,
+      "volume24hUsd": 2271.2070635885,
+      "change24hPct": -6.705149488717691,
+      "holders": 404,
+      "rank": 24
+    },
+    {
+      "address": "0x257db14cb416846629284864baec61f8d8000000",
+      "symbol": "HOLDERS",
+      "name": "World Record Most Holders",
+      "priceUsd": 0.000017558831386222145,
+      "marketCapUsd": 17558.831386222144,
+      "volume24hUsd": 4156.741384436,
+      "change24hPct": -39.22302461442846,
+      "holders": 1382471,
+      "rank": 25
+    },
+    {
+      "address": "0xde8f7aa28c459fd8812748013c164eb4d5a8ceeb",
+      "symbol": "KMEOW",
+      "name": "KMEOW",
+      "priceUsd": 0.00001366505803432233,
+      "marketCapUsd": 13665.058034322328,
+      "volume24hUsd": 1183.1682748175149,
+      "change24hPct": 3.4510504147431362,
+      "holders": 189,
+      "rank": 26
+    },
+    {
+      "address": "0x50f91891ac513793c38c36d928f0d47845d151c2",
+      "symbol": "HYPEC",
+      "name": "Hype Casino",
+      "priceUsd": 0.00012582199025219998,
+      "marketCapUsd": 125821.99025219998,
+      "volume24hUsd": 10066.194714923498,
+      "change24hPct": -8.724882604796907,
+      "holders": 251,
+      "rank": 27
+    },
+    {
+      "address": "0xb97b1a77c2039addc78b594300c4f69ebbcba3e2",
+      "symbol": "M10",
+      "name": "Montra Index",
+      "priceUsd": 0.000015068999494494861,
+      "marketCapUsd": 14643.682878015221,
+      "volume24hUsd": 506.79793815499994,
+      "change24hPct": 15.558748610823553,
+      "holders": 508,
+      "rank": 28
+    },
+    {
+      "address": "0xba4e64d0065d6e8803bdfc573c3602dd07ff66f7",
+      "symbol": "INTALIO",
+      "name": "Intalio",
+      "priceUsd": 0.00003445478202951994,
+      "marketCapUsd": 34265.915273775114,
+      "volume24hUsd": 4285.6324121595,
+      "change24hPct": 12.153050162437578,
+      "holders": 187,
+      "rank": 29
+    },
+    {
+      "address": "0xc44eba64ddbf0c9d8f61d33968c18f78e869f39f",
+      "symbol": "MQC",
+      "name": "Montra Quantum Cat",
+      "priceUsd": 0.00000419581537256813,
+      "marketCapUsd": 4195.81537256813,
+      "volume24hUsd": 20.7711763495,
+      "change24hPct": null,
+      "holders": 0,
+      "rank": 30
+    },
+    {
+      "address": "0xd662d66ec991a3eae4ecbda34327264c53d4cf38",
+      "symbol": "CHAMELEON",
+      "name": "CHAMELEON",
+      "priceUsd": 0.00013474055024889322,
+      "marketCapUsd": 133978.88830744926,
+      "volume24hUsd": 8041.694039848499,
+      "change24hPct": 9.814404603063716,
+      "holders": 3441,
+      "rank": 31
+    },
+    {
+      "address": "0x236feecd909ff562e775318c77781f4946c33b3b",
+      "symbol": "TESTICLES",
+      "name": "TESTICLES",
+      "priceUsd": 3.5296899870432986e-8,
+      "marketCapUsd": 34886.32444600578,
+      "volume24hUsd": 758.2952783744998,
+      "change24hPct": 4.359363682483086,
+      "holders": 1531,
+      "rank": 32
+    },
+    {
+      "address": "0x7e7384e8c7e622e0bbf5813c399ffa4adb22dc44",
+      "symbol": "KORILA",
+      "name": "KORILA",
+      "priceUsd": 0.00001290483090524392,
+      "marketCapUsd": 12904.83090524392,
+      "volume24hUsd": 1865.7728814439997,
+      "change24hPct": 12.48229899421761,
+      "holders": 538,
+      "rank": 33
+    },
+    {
+      "address": "0xdcf07e937fc04ac32ca58d5c580753497451e4c0",
+      "symbol": "PCTLS",
+      "name": "PACTOLUS",
+      "priceUsd": 0.00003608074572242714,
+      "marketCapUsd": 36080.74572242714,
+      "volume24hUsd": 2626.4988196205,
+      "change24hPct": 39.377103673122924,
+      "holders": 84,
+      "rank": 34
+    },
+    {
+      "address": "0x0755e4de42c3302d29b92929439017972f41a4f5",
+      "symbol": "ABLION",
+      "name": "Ablion",
+      "priceUsd": 0.00003791199840854688,
+      "marketCapUsd": 37911.99840854688,
+      "volume24hUsd": 4957.9843246049995,
+      "change24hPct": 6.069209581628669,
+      "holders": 193,
+      "rank": 35
+    },
+    {
+      "address": "0xc208d027cb4bdbe9360954f16286eac4acb62cd0",
+      "symbol": "USEONCRA",
+      "name": "Oncra",
+      "priceUsd": 0.00000419581537256813,
+      "marketCapUsd": 4195.81537256813,
+      "volume24hUsd": 13.847427349499998,
+      "change24hPct": null,
+      "holders": 0,
+      "rank": 36
+    },
+    {
+      "address": "0xa95bd60e112c33187d8d0995620373c58e5b82d9",
+      "symbol": "BERROR",
+      "name": "BERROR",
+      "priceUsd": 0.00000302445648623813,
+      "marketCapUsd": 3024.45648623813,
+      "volume24hUsd": 5.473152933999999,
+      "change24hPct": -0.36323004012694443,
+      "holders": 10,
+      "rank": 37
+    },
+    {
+      "address": "0x87919e12238fbbc429d55126133c77c6c07fdf91",
+      "symbol": "TAPE",
+      "name": "TapeStocks",
+      "priceUsd": 0.000003921275041057005,
+      "marketCapUsd": 3921.2750410570047,
+      "volume24hUsd": 0.9892483009999999,
+      "change24hPct": -0.05779150360916808,
+      "holders": 234,
+      "rank": 38
+    },
+    {
+      "address": "0x21e9f400803f645819ca8549a5090e6c4395f90e",
+      "symbol": "LEAR",
+      "name": "Lear",
+      "priceUsd": 0.000004195827663492719,
+      "marketCapUsd": 4195.827663492719,
+      "volume24hUsd": 47.101557942,
+      "change24hPct": -0.9710383805690873,
+      "holders": 3,
+      "rank": 39
+    },
+    {
+      "address": "0x4d4ff2d5323fc4e8f3a549b2b0ae4efafa712e78",
+      "symbol": "SPHINCS",
+      "name": "SPHINCS+",
+      "priceUsd": 0.0000055390454835866175,
+      "marketCapUsd": 5539.045483586617,
+      "volume24hUsd": 1062.3200642855,
+      "change24hPct": -7.388229189080328,
+      "holders": 17,
+      "rank": 40
+    },
+    {
+      "address": "0x50406a751c7daf490b38e4ca118243c2e3b6fafc",
+      "symbol": "IMG",
+      "name": "Infinite Montra Glitch",
+      "priceUsd": 0.00010984334636284452,
+      "marketCapUsd": 107269.2571999597,
+      "volume24hUsd": 2200.531175033144,
+      "change24hPct": -8.192233757813474,
+      "holders": 651,
+      "rank": 41
+    },
+    {
+      "address": "0x5dcfb191f0cdb853bac3a6a4385e160e779e377f",
+      "symbol": "HYPEPE",
+      "name": "Hypepe",
+      "priceUsd": 0.000036931384082371325,
+      "marketCapUsd": 36528.458244254914,
+      "volume24hUsd": 1217.033143254,
+      "change24hPct": 4.884475228563544,
+      "holders": 837,
+      "rank": 42
+    },
+    {
+      "address": "0x0ee5fde8f56bbb44cff24c79db7a7d671ba1d80c",
+      "symbol": "QUANTUMPEPE",
+      "name": "Quantum Pepe",
+      "priceUsd": 0.000002986538895925285,
+      "marketCapUsd": 2986.5388959252855,
+      "volume24hUsd": 0.6432728025,
+      "change24hPct": -0.04306483878442359,
+      "holders": 4,
+      "rank": 43
+    },
+    {
+      "address": "0x4888cd903c91da581c82147ff3c80addbc7c2ec8",
+      "symbol": "CLU",
+      "name": "Clu",
+      "priceUsd": 0.000002516933415043481,
+      "marketCapUsd": 2516.933415043481,
+      "volume24hUsd": 2.448066226655,
+      "change24hPct": -0.2012922088746289,
+      "holders": 78232,
+      "rank": 44
+    },
+    {
+      "address": "0xf51b175e2cb3ad6f0a46f2164159721b5244e9e6",
+      "symbol": "Elysian",
+      "name": "Citizen of elysium",
+      "priceUsd": 0.000003041965482919613,
+      "marketCapUsd": 3041.965482919613,
+      "volume24hUsd": 0.05821601199999999,
+      "change24hPct": -0.0038656168947092256,
+      "holders": 69522,
+      "rank": 45
+    },
+    {
+      "address": "0xb96ece0cfa2c9dfed18e26a2f16d60a1be480755",
+      "symbol": "ELYSIAN",
+      "name": "Elysian",
+      "priceUsd": 0.000012019053353298667,
+      "marketCapUsd": 12019.053353298666,
+      "volume24hUsd": 865.4507504234999,
+      "change24hPct": 12.12444002267449,
+      "holders": 262,
+      "rank": 46
+    },
+    {
+      "address": "0xd6baa9089d772922ee8e63e8c0e9ae3321370fdc",
+      "symbol": "EXPONENTI",
+      "name": "Exponential Curve",
+      "priceUsd": 0.00000419581537256813,
+      "marketCapUsd": 4195.81537256813,
+      "volume24hUsd": 0,
+      "change24hPct": null,
+      "holders": 0,
+      "rank": 47
+    },
+    {
+      "address": "0xd9e0a3b66febef88a15e6251289d94f44921f94c",
+      "symbol": "ZKCLASSIC",
+      "name": "Zkclassic",
+      "priceUsd": 0.00000419581537256813,
+      "marketCapUsd": 4195.81537256813,
+      "volume24hUsd": 0,
+      "change24hPct": null,
+      "holders": 0,
+      "rank": 48
+    },
+    {
+      "address": "0x46c93cee83bc9683fa63b36486c1d338aef26f47",
+      "symbol": "JELLY",
+      "name": "Jelly",
+      "priceUsd": 0.00000419581537256813,
+      "marketCapUsd": 4195.81537256813,
+      "volume24hUsd": 0,
+      "change24hPct": null,
+      "holders": 0,
+      "rank": 49
+    },
+    {
+      "address": "0xe9c952cd198ff412113a465d34ff2c233f6f4ca1",
+      "symbol": "NUM",
+      "name": "Numpay",
+      "priceUsd": 0.00016850039543350604,
+      "marketCapUsd": 167756.59644247816,
+      "volume24hUsd": 2026.976268595,
+      "change24hPct": -8.050343372654233,
+      "holders": 3282,
+      "rank": 50
+    }
+  ]
+}

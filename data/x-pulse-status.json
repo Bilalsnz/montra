@@ -1,19 +1,19 @@
 {
   "schemaVersion": 1,
-  "lastAttemptAt": "2026-12-26T02:18:58.810Z",
+  "lastAttemptAt": "2026-12-26T02:38:17.849Z",
   "lastSuccessAt": null,
   "status": "partial",
   "scanMode": "keyword-discovery",
-  "snapshotRetrievedAt": "2026-12-26T02:18:58.811Z",
-  "postCount": 99,
+  "snapshotRetrievedAt": "2026-12-26T02:38:17.850Z",
+  "postCount": 100,
   "channels": {
     "keyword": {
       "candidates": 20,
-      "hydrated": 0,
-      "hydrationFailures": 2,
-      "dead404": 5,
-      "storedPosts": 0,
-      "newPosts": 0,
+      "hydrated": 1,
+      "hydrationFailures": 1,
+      "dead404": 1,
+      "storedPosts": 1,
+      "newPosts": 1,
       "candidateDetails": [
         {
           "query": "montra-core",
@@ -53,6 +53,15 @@
         },
         {
           "query": "elysium-ecosystem",
+          "originalUrl": "https://x.com/Enter_Elysium/status/2135763862632960045",
+          "parsedId": "2135763862632960045",
+          "outcome": "stored",
+          "normalizedId": "2135763862632960045",
+          "createdAt": "2026-12-23T15:46:00.000Z",
+          "kind": "community-post"
+        },
+        {
+          "query": "elysium-ecosystem",
           "originalUrl": "https://x.com/aarupool/status/2127631538091094465",
           "parsedId": "2127631538091094465",
           "outcome": "outside_72h_window",
@@ -71,22 +80,12 @@
         },
         {
           "query": "elysium-ecosystem",
-          "originalUrl": "https://x.com/elysium_index/status/2126713261441552421",
-          "parsedId": "2126713261441552421",
+          "originalUrl": "https://x.com/aarupool/status/2127675819187130627",
+          "parsedId": "2127675819187130627",
           "outcome": "outside_72h_window",
-          "normalizedId": "2126713261441552421",
-          "createdAt": "2026-11-28T16:22:08.000Z",
+          "normalizedId": "2127675819187130627",
+          "createdAt": "2026-12-01T08:07:00.000Z",
           "kind": "community-post"
-        },
-        {
-          "query": "elysium-ecosystem",
-          "originalUrl": "https://x.com/elysanyfun/status/2128154016924209609",
-          "parsedId": "2128154016924209609",
-          "outcome": "request_failed",
-          "error": "api.fxtwitter.com returned HTTP 404: Not Found",
-          "httpStatus": 404,
-          "responseMessage": "Not Found",
-          "responseBody": "{\"status\":null,\"thread\":null,\"author\":null,\"code\":404}"
         },
         {
           "query": "montra-markets",
@@ -135,6 +134,15 @@
         },
         {
           "query": "elysium-launches",
+          "originalUrl": "https://x.com/mintrisefun/status/2118540001055228154",
+          "parsedId": "2118540001055228154",
+          "outcome": "outside_72h_window",
+          "normalizedId": "2118540001055228154",
+          "createdAt": "2026-11-06T03:04:31.000Z",
+          "kind": "community-post"
+        },
+        {
+          "query": "elysium-launches",
           "originalUrl": "https://x.com/elysanyfun/status/2128158157956346328",
           "parsedId": "2128158157956346328",
           "outcome": "request_failed",
@@ -144,22 +152,13 @@
           "responseBody": "{\"status\":null,\"thread\":null,\"author\":null,\"code\":404}"
         },
         {
-          "query": "elysium-launches",
-          "originalUrl": "https://x.com/0xgoryu/status/2128852484009628007",
-          "parsedId": "2128852484009628007",
+          "query": "montra-community",
+          "originalUrl": "https://x.com/MontraXYZ/status/2132170246198850028",
+          "parsedId": "2132170246198850028",
           "outcome": "outside_72h_window",
-          "normalizedId": "2128852484009628007",
-          "createdAt": "2026-12-04T14:02:39.000Z",
-          "kind": "community-post"
-        },
-        {
-          "query": "elysium-launches",
-          "originalUrl": "https://x.com/mintrisefun/status/2118540001055228154",
-          "parsedId": "2118540001055228154",
-          "outcome": "outside_72h_window",
-          "normalizedId": "2118540001055228154",
-          "createdAt": "2026-11-06T03:04:31.000Z",
-          "kind": "community-post"
+          "normalizedId": "2132170246198850028",
+          "createdAt": "2026-12-13T17:46:15.000Z",
+          "kind": "community-reply"
         },
         {
           "query": "montra-community",
@@ -169,15 +168,6 @@
           "normalizedId": "2110450949118480844",
           "createdAt": "2026-10-14T19:21:31.000Z",
           "kind": "community-post"
-        },
-        {
-          "query": "montra-community",
-          "originalUrl": "https://x.com/MontraXYZ/status/2132170246198850028",
-          "parsedId": "2132170246198850028",
-          "outcome": "outside_72h_window",
-          "normalizedId": "2132170246198850028",
-          "createdAt": "2026-12-13T17:46:15.000Z",
-          "kind": "community-reply"
         },
         {
           "query": "montra-community",
@@ -196,6 +186,15 @@
           "normalizedId": "2127677329296195988",
           "createdAt": "2026-12-01T08:13:00.000Z",
           "kind": "community-post"
+        },
+        {
+          "query": "montra-community",
+          "originalUrl": "https://x.com/i_am_vickyd/status/2127677331322155111",
+          "parsedId": "2127677331322155111",
+          "outcome": "outside_72h_window",
+          "normalizedId": "2127677331322155111",
+          "createdAt": "2026-12-01T08:13:00.000Z",
+          "kind": "community-reply"
         }
       ]
     },
@@ -206,36 +205,33 @@
   "errors": [
     "montra-core: exa: no indexed X status URLs",
     "elysium-ecosystem: exa: no indexed X status URLs",
-    "elysium-ecosystem: 1 post hydration failures (first: api.fxtwitter.com returned HTTP 404: Not Found).",
     "montra-markets: exa: no indexed X status URLs",
     "elysium-launches: exa: no indexed X status URLs",
     "elysium-launches: 1 post hydration failures (first: api.fxtwitter.com returned HTTP 404: Not Found).",
     "montra-community: exa: no indexed X status URLs",
-    "@PhilOnChain timeline: api.fxtwitter.com returned HTTP 404: Not Found",
-    "@skyliquidx timeline: api.fxtwitter.com returned HTTP 404: Not Found",
-    "@stringerjoeyy timeline: api.fxtwitter.com returned HTTP 404: Not Found"
+    "api.fxtwitter.com returned HTTP 500: Internal Server Error"
   ],
   "controlTest": [
     {
-      "id": "2136494386192216256",
-      "url": "https://x.com/skyliquidx/status/2136494386192216256",
+      "id": "2136525931841769893",
+      "url": "https://x.com/hylqfi/status/2136525931841769893",
       "outcome": "hydrated",
-      "normalizedId": "2136494386192216256",
-      "createdAt": "2026-12-25T16:08:50.000Z"
+      "normalizedId": "2136525931841769893",
+      "createdAt": "2026-12-25T18:14:11.000Z"
     },
     {
-      "id": "2136468352663203936",
-      "url": "https://x.com/hylqfi/status/2136468352663203936",
+      "id": "2136507269550604421",
+      "url": "https://x.com/hylqfi/status/2136507269550604421",
       "outcome": "hydrated",
-      "normalizedId": "2136468352663203936",
-      "createdAt": "2026-12-25T14:25:23.000Z"
+      "normalizedId": "2136507269550604421",
+      "createdAt": "2026-12-25T17:00:02.000Z"
     },
     {
-      "id": "2136446177864253754",
-      "url": "https://x.com/stringerjoeyy/status/2136446177864253754",
+      "id": "2136506572834832597",
+      "url": "https://x.com/Resolvedotcash/status/2136506572834832597",
       "outcome": "hydrated",
-      "normalizedId": "2136446177864253754",
-      "createdAt": "2026-12-25T12:57:16.000Z"
+      "normalizedId": "2136506572834832597",
+      "createdAt": "2026-12-25T16:57:15.000Z"
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "source": "Parallel/Exa public web indexes + FxTwitter public syndication",
-  "retrievedAt": "2026-12-26T20:27:23.391Z",
+  "retrievedAt": "2026-12-26T20:50:16.909Z",
   "windowHours": 72,
   "status": "partial",
   "scanMode": "keyword-discovery",
@@ -18,9 +18,9 @@
   ],
   "queryErrors": [
     "montra-core: exa: no indexed X status URLs",
-    "montra-core: 1 post hydration failures (first: api.fxtwitter.com returned HTTP 404: Not Found).",
     "montra-markets: exa: no indexed X status URLs",
     "elysium-launches: exa: no indexed X status URLs",
+    "elysium-launches: 1 post hydration failures (first: api.fxtwitter.com returned HTTP 404: Not Found).",
     "montra-community: exa: no indexed X status URLs",
     "api.fxtwitter.com returned HTTP 404: Not Found"
   ],
@@ -40,31 +40,30 @@
     },
     {
       "query": "montra-core",
+      "originalUrl": "https://x.com/MontraXYZ/status/2132165296551333980",
+      "parsedId": "2132165296551333980",
+      "outcome": "outside_72h_window",
+      "normalizedId": "2132165296551333980",
+      "createdAt": "2026-12-13T17:26:35.000Z",
+      "kind": "community-post"
+    },
+    {
+      "query": "montra-core",
+      "originalUrl": "https://x.com/MontraXYZ/status/2128170833197854758",
+      "parsedId": "2128170833197854758",
+      "outcome": "outside_72h_window",
+      "normalizedId": "2128170833197854758",
+      "createdAt": "2026-12-02T16:54:00.000Z",
+      "kind": "community-post"
+    },
+    {
+      "query": "montra-core",
       "originalUrl": "https://x.com/spinor_/status/2128389183870042421",
       "parsedId": "2128389183870042421",
       "outcome": "outside_72h_window",
       "normalizedId": "2128389183870042421",
       "createdAt": "2026-12-03T07:21:39.000Z",
       "kind": "community-post"
-    },
-    {
-      "query": "montra-core",
-      "originalUrl": "https://x.com/MontraXYZ/status/2128387530559303762",
-      "parsedId": "2128387530559303762",
-      "outcome": "outside_72h_window",
-      "normalizedId": "2128387530559303762",
-      "createdAt": "2026-12-03T07:15:05.000Z",
-      "kind": "community-post"
-    },
-    {
-      "query": "montra-core",
-      "originalUrl": "https://x.com/QntmDex/status/2128504278071607722",
-      "parsedId": "2128504278071607722",
-      "outcome": "request_failed",
-      "error": "api.fxtwitter.com returned HTTP 404: Not Found",
-      "httpStatus": 404,
-      "responseMessage": "Not Found",
-      "responseBody": "{\"status\":null,\"thread\":null,\"author\":null,\"code\":404}"
     },
     {
       "query": "elysium-ecosystem",
@@ -100,15 +99,6 @@
       "outcome": "outside_72h_window",
       "normalizedId": "2127690918681542915",
       "createdAt": "2026-12-01T09:07:00.000Z",
-      "kind": "community-post"
-    },
-    {
-      "query": "montra-markets",
-      "originalUrl": "https://x.com/MontraXYZ/status/2132165296551333980",
-      "parsedId": "2132165296551333980",
-      "outcome": "outside_72h_window",
-      "normalizedId": "2132165296551333980",
-      "createdAt": "2026-12-13T17:26:35.000Z",
       "kind": "community-post"
     },
     {
@@ -158,12 +148,22 @@
     },
     {
       "query": "elysium-launches",
+      "originalUrl": "https://x.com/topblast3/status/2125966711782605073",
+      "parsedId": "2125966711782605073",
+      "outcome": "outside_72h_window",
+      "normalizedId": "2125966711782605073",
+      "createdAt": "2026-11-26T14:55:37.000Z",
+      "kind": "community-post"
+    },
+    {
+      "query": "elysium-launches",
       "originalUrl": "https://x.com/motiondotxyz/status/2129993566453633521",
       "parsedId": "2129993566453633521",
-      "outcome": "outside_72h_window",
-      "normalizedId": "2129993566453633521",
-      "createdAt": "2026-12-07T17:36:54.000Z",
-      "kind": "community-post"
+      "outcome": "request_failed",
+      "error": "api.fxtwitter.com returned HTTP 404: Not Found",
+      "httpStatus": 404,
+      "responseMessage": "Not Found",
+      "responseBody": "{\"status\":null,\"thread\":null,\"author\":null,\"code\":404}"
     },
     {
       "query": "montra-community",
@@ -211,7 +211,7 @@
       "kind": "community-post"
     }
   ],
-  "postCount": 72,
+  "postCount": 71,
   "posts": [
     {
       "id": "2136525931841769893",
@@ -1615,26 +1615,6 @@
       "firstSeenAt": "2026-12-24T00:17:23.268Z",
       "conversationRoot": "Montra wrapped: a collection of our first few moments on @Enter_Elysium as we wrap up 2026.\n\nIt has been an honor carrying out our mission standing with our creators and traders to support and build the infrastructure and application space ",
       "conversationRootUrl": "https://x.com/MontraXYZ/status/2135819676194050142"
-    },
-    {
-      "id": "2135834721976221810",
-      "url": "https://x.com/blankabuds/status/2135834721976221810",
-      "text": "@MontraXYZ @Enter_Elysium Just getting started",
-      "author": "blankabuds",
-      "handle": "blankabuds",
-      "avatar": "https://pbs.twimg.com/profile_images/2131859073394212864/gMPVDJnG_200x200.jpg",
-      "createdAt": "2026-12-23T20:27:34.000Z",
-      "likes": 1,
-      "reposts": 0,
-      "replies": 0,
-      "views": 33,
-      "query": "replies to @MontraXYZ",
-      "source": "FxTwitter / FxEmbed",
-      "retrievedAt": "2026-12-26T02:18:58.811Z",
-      "kind": "community-reply",
-      "conversationRoot": "Montra wrapped: a collection of our first few moments on @Enter_Elysium as we wrap up 2026.\n\nIt has been an honor carrying out our mission standing with our creators and traders to support and build the infrastructure and application space ",
-      "conversationRootUrl": "https://x.com/MontraXYZ/status/2135819676194050142",
-      "firstSeenAt": "2026-12-24T00:17:23.268Z"
     }
   ],
   "controlTest": [

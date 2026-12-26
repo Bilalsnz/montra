@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "source": "Parallel/Exa public web indexes + FxTwitter public syndication",
-  "retrievedAt": "2026-12-26T02:38:17.850Z",
+  "retrievedAt": "2026-12-26T09:04:13.663Z",
   "windowHours": 72,
   "status": "partial",
   "scanMode": "keyword-discovery",
@@ -17,10 +17,10 @@
   ],
   "queryErrors": [
     "montra-core: exa: no indexed X status URLs",
+    "montra-core: 1 post hydration failures (first: api.fxtwitter.com returned HTTP 404: Not Found).",
     "elysium-ecosystem: exa: no indexed X status URLs",
     "montra-markets: exa: no indexed X status URLs",
     "elysium-launches: exa: no indexed X status URLs",
-    "elysium-launches: 1 post hydration failures (first: api.fxtwitter.com returned HTTP 404: Not Found).",
     "montra-community: exa: no indexed X status URLs",
     "api.fxtwitter.com returned HTTP 500: Internal Server Error"
   ],
@@ -29,24 +29,6 @@
   "keywordHydratedCount": 1,
   "hydrationFailures": 1,
   "candidateDiagnostics": [
-    {
-      "query": "montra-core",
-      "originalUrl": "https://x.com/MontraXYZ/status/2132165296551333980",
-      "parsedId": "2132165296551333980",
-      "outcome": "outside_72h_window",
-      "normalizedId": "2132165296551333980",
-      "createdAt": "2026-12-13T17:26:35.000Z",
-      "kind": "community-post"
-    },
-    {
-      "query": "montra-core",
-      "originalUrl": "https://x.com/MontraXYZ/status/2128170833197854758",
-      "parsedId": "2128170833197854758",
-      "outcome": "outside_72h_window",
-      "normalizedId": "2128170833197854758",
-      "createdAt": "2026-12-02T16:54:00.000Z",
-      "kind": "community-post"
-    },
     {
       "query": "montra-core",
       "originalUrl": "https://x.com/spinor_/status/2128389183870042421",
@@ -63,6 +45,25 @@
       "outcome": "outside_72h_window",
       "normalizedId": "2128387530559303762",
       "createdAt": "2026-12-03T07:15:05.000Z",
+      "kind": "community-post"
+    },
+    {
+      "query": "montra-core",
+      "originalUrl": "https://x.com/QntmDex/status/2128504278071607722",
+      "parsedId": "2128504278071607722",
+      "outcome": "request_failed",
+      "error": "api.fxtwitter.com returned HTTP 404: Not Found",
+      "httpStatus": 404,
+      "responseMessage": "Not Found",
+      "responseBody": "{\"status\":null,\"thread\":null,\"author\":null,\"code\":404}"
+    },
+    {
+      "query": "montra-core",
+      "originalUrl": "https://x.com/MontraXYZ/status/2132165296551333980",
+      "parsedId": "2132165296551333980",
+      "outcome": "outside_72h_window",
+      "normalizedId": "2132165296551333980",
+      "createdAt": "2026-12-13T17:26:35.000Z",
       "kind": "community-post"
     },
     {
@@ -94,11 +95,11 @@
     },
     {
       "query": "elysium-ecosystem",
-      "originalUrl": "https://x.com/aarupool/status/2127675819187130627",
-      "parsedId": "2127675819187130627",
+      "originalUrl": "https://x.com/ElysiumIndex/status/2130367998145991047",
+      "parsedId": "2130367998145991047",
       "outcome": "outside_72h_window",
-      "normalizedId": "2127675819187130627",
-      "createdAt": "2026-12-01T08:07:00.000Z",
+      "normalizedId": "2130367998145991047",
+      "createdAt": "2026-12-08T18:24:45.000Z",
       "kind": "community-post"
     },
     {
@@ -148,22 +149,21 @@
     },
     {
       "query": "elysium-launches",
-      "originalUrl": "https://x.com/mintrisefun/status/2118540001055228154",
-      "parsedId": "2118540001055228154",
+      "originalUrl": "https://x.com/topblast3/status/2125966711782605073",
+      "parsedId": "2125966711782605073",
       "outcome": "outside_72h_window",
-      "normalizedId": "2118540001055228154",
-      "createdAt": "2026-11-06T03:04:31.000Z",
+      "normalizedId": "2125966711782605073",
+      "createdAt": "2026-11-26T14:55:37.000Z",
       "kind": "community-post"
     },
     {
       "query": "elysium-launches",
-      "originalUrl": "https://x.com/elysanyfun/status/2128158157956346328",
-      "parsedId": "2128158157956346328",
-      "outcome": "request_failed",
-      "error": "api.fxtwitter.com returned HTTP 404: Not Found",
-      "httpStatus": 404,
-      "responseMessage": "Not Found",
-      "responseBody": "{\"status\":null,\"thread\":null,\"author\":null,\"code\":404}"
+      "originalUrl": "https://x.com/Uniswap/status/2123072548124655858",
+      "parsedId": "2123072548124655858",
+      "outcome": "outside_72h_window",
+      "normalizedId": "2123072548124655858",
+      "createdAt": "2026-11-18T15:15:14.000Z",
+      "kind": "community-post"
     },
     {
       "query": "montra-community",
@@ -211,7 +211,7 @@
       "kind": "community-reply"
     }
   ],
-  "postCount": 100,
+  "postCount": 97,
   "posts": [
     {
       "id": "2136525931841769893",
@@ -2123,69 +2123,12 @@
       "likes": 89,
       "reposts": 10,
       "replies": 21,
-      "views": 7780,
+      "views": 7836,
       "query": "Elysium chain ecosystem site:x.com",
       "source": "Parallel/Exa public web index + FxTwitter hydration",
-      "retrievedAt": "2026-12-26T02:38:17.850Z",
+      "retrievedAt": "2026-12-26T09:04:13.663Z",
       "kind": "community-post",
       "firstSeenAt": "2026-12-26T02:38:17.850Z"
-    },
-    {
-      "id": "2135652295035560147",
-      "url": "https://x.com/mayuugscapital/status/2135652295035560147",
-      "text": "Dump all your slop tech and inactive memes on @Enter_Elysium and pivot to @VantaDarkX",
-      "author": "Mayuugs",
-      "handle": "mayuugscapital",
-      "avatar": "https://pbs.twimg.com/profile_images/2116877949068779520/WafJ_gqL_200x200.jpg",
-      "createdAt": "2026-12-23T08:22:40.000Z",
-      "likes": 0,
-      "reposts": 0,
-      "replies": 0,
-      "views": 40,
-      "query": "community author @mayuugscapital",
-      "source": "FxTwitter / FxEmbed",
-      "retrievedAt": "2026-12-24T00:17:23.268Z",
-      "kind": "community-post",
-      "discoverySource": "community-author-timeline",
-      "firstSeenAt": "2026-12-24T00:17:23.268Z"
-    },
-    {
-      "id": "2135601295209963623",
-      "url": "https://x.com/ElysiumDaily/status/2135601295209963623",
-      "text": "Biggest projects on Elysium \n\nWhat bags are you holding tight?👇\n\n$MONTRA @MontraXYZ\n$BLOB @GetBlob\n$LiquidV @liquidvxyz\n$EQTR @equatormarkets\n$HI @HyperFlow_fun\n$POCKET @pocketcoded\n$TIDE @riptidemarket\n$LEASH @getleash_app\n$ELO @eloscapeHQ\n$EACCAT @e_accat",
-      "author": "Elysium Daily",
-      "handle": "ElysiumDaily",
-      "avatar": "https://pbs.twimg.com/profile_images/2135959813444222976/TPFcoUg4_200x200.jpg",
-      "createdAt": "2026-12-23T05:00:00.000Z",
-      "likes": 14,
-      "reposts": 2,
-      "replies": 1,
-      "views": 564,
-      "query": "community author @ElysiumDaily",
-      "source": "FxTwitter / FxEmbed",
-      "retrievedAt": "2026-12-25T09:30:18.064Z",
-      "kind": "community-post",
-      "discoverySource": "community-author-timeline",
-      "firstSeenAt": "2026-12-25T09:30:18.064Z"
-    },
-    {
-      "id": "2135598326276059482",
-      "url": "https://x.com/Clark_AurexV/status/2135598326276059482",
-      "text": "One thing worth understanding about Montra is that it doesn't follow the usual bonding curve launch model.@MontraXYZ\n\nOn many launchpads, a token starts on a bonding curve and later moves to another liquidity pool.\n\nMontra works differently.\n\nWhen a token launches on Montra, its token and Uniswap v4 pool are created in one transaction. Trading starts in that same pool from the beginning.\n\nEven when a token reaches graduation, it doesn't move to a new pool. The original market continues.\n\nI think this is one of the important things new Montra users should understand before exploring the platform.\n\nA launch isn't just about creating a token. Understanding how its market works matters too.",
-      "author": "CLΛRK",
-      "handle": "Clark_AurexV",
-      "avatar": "https://pbs.twimg.com/profile_images/2135404538249314304/Ad4WMgYg_200x200.jpg",
-      "createdAt": "2026-12-23T04:48:13.000Z",
-      "likes": 7,
-      "reposts": 1,
-      "replies": 5,
-      "views": 123,
-      "query": "community author @Clark_AurexV",
-      "source": "FxTwitter / FxEmbed",
-      "retrievedAt": "2026-12-24T21:31:58.330Z",
-      "kind": "community-post",
-      "discoverySource": "community-author-timeline",
-      "firstSeenAt": "2026-12-24T21:16:34.376Z"
     }
   ],
   "controlTest": [

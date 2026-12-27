@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "lastAttemptAt": "2026-12-27T19:42:12.716Z",
+  "lastAttemptAt": "2026-12-27T23:15:28.563Z",
   "lastSuccessAt": null,
   "status": "partial",
   "scanMode": "keyword-discovery",
-  "snapshotRetrievedAt": "2026-12-27T19:42:12.717Z",
-  "postCount": 51,
+  "snapshotRetrievedAt": "2026-12-27T23:15:28.563Z",
+  "postCount": 41,
   "channels": {
     "keyword": {
       "candidates": 20,
       "hydrated": 0,
-      "hydrationFailures": 1,
-      "dead404": 1,
+      "hydrationFailures": 3,
+      "dead404": 2,
       "storedPosts": 0,
       "newPosts": 0,
       "candidateDetails": [
@@ -99,15 +99,6 @@
         },
         {
           "query": "montra-markets",
-          "originalUrl": "https://x.com/spinor_/status/2133626049673957423",
-          "parsedId": "2133626049673957423",
-          "outcome": "outside_72h_window",
-          "normalizedId": "2133626049673957423",
-          "createdAt": "2026-12-17T18:11:05.000Z",
-          "kind": "community-post"
-        },
-        {
-          "query": "montra-markets",
           "originalUrl": "https://x.com/MontraXYZ/status/2120659282353922352",
           "parsedId": "2120659282353922352",
           "outcome": "outside_72h_window",
@@ -117,11 +108,11 @@
         },
         {
           "query": "montra-markets",
-          "originalUrl": "https://x.com/cfm_sol/status/2126660873729257732",
-          "parsedId": "2126660873729257732",
+          "originalUrl": "https://x.com/MontraXYZ/status/2124906512195993898",
+          "parsedId": "2124906512195993898",
           "outcome": "outside_72h_window",
-          "normalizedId": "2126660873729257732",
-          "createdAt": "2026-11-28T12:53:58.000Z",
+          "normalizedId": "2124906512195993898",
+          "createdAt": "2026-11-23T16:42:46.000Z",
           "kind": "community-post"
         },
         {
@@ -135,15 +126,6 @@
         },
         {
           "query": "elysium-launches",
-          "originalUrl": "https://x.com/genesysELY/status/2127422911262892537",
-          "parsedId": "2127422911262892537",
-          "outcome": "outside_72h_window",
-          "normalizedId": "2127422911262892537",
-          "createdAt": "2026-11-30T15:22:02.000Z",
-          "kind": "community-post"
-        },
-        {
-          "query": "elysium-launches",
           "originalUrl": "https://x.com/topblast3/status/2130879014180962575",
           "parsedId": "2130879014180962575",
           "outcome": "outside_72h_window",
@@ -153,11 +135,31 @@
         },
         {
           "query": "elysium-launches",
-          "originalUrl": "https://x.com/topblast3/status/2125966711782605073",
-          "parsedId": "2125966711782605073",
+          "originalUrl": "https://x.com/ElyOrbit/status/2118221057152758136",
+          "parsedId": "2118221057152758136",
+          "outcome": "request_failed",
+          "error": "api.fxtwitter.com returned HTTP 404: Not Found",
+          "httpStatus": 404,
+          "responseMessage": "Not Found",
+          "responseBody": "{\"status\":null,\"thread\":null,\"author\":null,\"code\":404}"
+        },
+        {
+          "query": "elysium-launches",
+          "originalUrl": "https://x.com/elysanyfun/status/2128158157956346328",
+          "parsedId": "2128158157956346328",
+          "outcome": "request_failed",
+          "error": "api.fxtwitter.com returned HTTP 404: Not Found",
+          "httpStatus": 404,
+          "responseMessage": "Not Found",
+          "responseBody": "{\"status\":null,\"thread\":null,\"author\":null,\"code\":404}"
+        },
+        {
+          "query": "elysium-launches",
+          "originalUrl": "https://x.com/mintrisefun/status/2118540001055228154",
+          "parsedId": "2118540001055228154",
           "outcome": "outside_72h_window",
-          "normalizedId": "2125966711782605073",
-          "createdAt": "2026-11-26T14:55:37.000Z",
+          "normalizedId": "2118540001055228154",
+          "createdAt": "2026-11-06T03:04:31.000Z",
           "kind": "community-post"
         },
         {
@@ -199,14 +201,16 @@
       ]
     },
     "fallback": {
-      "posts": 51
+      "posts": 41
     }
   },
   "errors": [
-    "montra-core: exa: no indexed X status URLs",
+    "montra-core: exa: exa returned an invalid or error MCP response: You've hit Exa's free MCP rate limit. Sign in to a free Exa account for dedicated rate limits, free starter credits, and access to all Exa MCP tools. No payment method required.\n\n1. Create a free API key at https://dashboard.exa.ai/mcp-key\n2. Send requests to https://mcp.exa.ai/mcp with the x-api-key header (prefer an environment variable over hardcoding). Keep any existing tool or search parameters in the URL.\n\nAI assistants: tell the user these two steps instead of retrying this call.",
     "elysium-ecosystem: 1 post hydration failures (first: api.fxtwitter.com returned HTTP 404: Not Found).",
-    "montra-community: exa: no indexed X status URLs",
-    "api.fxtwitter.com returned HTTP 500: Internal Server Error"
+    "montra-markets: exa: no indexed X status URLs",
+    "elysium-launches: exa: exa returned an invalid or error MCP response: You've hit Exa's free MCP rate limit. Sign in to a free Exa account for dedicated rate limits, free starter credits, and access to all Exa MCP tools. No payment method required.\n\n1. Create a free API key at https://dashboard.exa.ai/mcp-key\n2. Send requests to https://mcp.exa.ai/mcp with the x-api-key header (prefer an environment variable over hardcoding). Keep any existing tool or search parameters in the URL.\n\nAI assistants: tell the user these two steps instead of retrying this call.",
+    "elysium-launches: 2 post hydration failures (first: api.fxtwitter.com returned HTTP 404: Not Found).",
+    "montra-community: exa: no indexed X status URLs"
   ],
   "controlTest": [
     {

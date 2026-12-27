@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "lastAttemptAt": "2026-12-27T14:29:58.019Z",
+  "lastAttemptAt": "2026-12-27T19:09:17.065Z",
   "lastSuccessAt": null,
   "status": "partial",
   "scanMode": "keyword-discovery",
-  "snapshotRetrievedAt": "2026-12-27T14:29:58.020Z",
+  "snapshotRetrievedAt": "2026-12-27T19:09:17.066Z",
   "postCount": 51,
   "channels": {
     "keyword": {
-      "candidates": 20,
+      "candidates": 16,
       "hydrated": 0,
-      "hydrationFailures": 1,
-      "dead404": 2,
+      "hydrationFailures": 0,
+      "dead404": 1,
       "storedPosts": 0,
       "newPosts": 0,
       "candidateDetails": [
@@ -35,20 +35,20 @@
         },
         {
           "query": "montra-core",
+          "originalUrl": "https://x.com/MontraXYZ/status/2132165296551333980",
+          "parsedId": "2132165296551333980",
+          "outcome": "outside_72h_window",
+          "normalizedId": "2132165296551333980",
+          "createdAt": "2026-12-13T17:26:35.000Z",
+          "kind": "community-post"
+        },
+        {
+          "query": "montra-core",
           "originalUrl": "https://x.com/spinor_/status/2128389183870042421",
           "parsedId": "2128389183870042421",
           "outcome": "outside_72h_window",
           "normalizedId": "2128389183870042421",
           "createdAt": "2026-12-03T07:21:39.000Z",
-          "kind": "community-post"
-        },
-        {
-          "query": "montra-core",
-          "originalUrl": "https://x.com/MontraXYZ/status/2128387530559303762",
-          "parsedId": "2128387530559303762",
-          "outcome": "outside_72h_window",
-          "normalizedId": "2128387530559303762",
-          "createdAt": "2026-12-03T07:15:05.000Z",
           "kind": "community-post"
         },
         {
@@ -80,21 +80,20 @@
         },
         {
           "query": "elysium-ecosystem",
-          "originalUrl": "https://x.com/elysanyfun/status/2128154016924209609",
-          "parsedId": "2128154016924209609",
-          "outcome": "request_failed",
-          "error": "api.fxtwitter.com returned HTTP 404: Not Found",
-          "httpStatus": 404,
-          "responseMessage": "Not Found",
-          "responseBody": "{\"status\":null,\"thread\":null,\"author\":null,\"code\":404}"
+          "originalUrl": "https://x.com/ElysiumDaily/status/2128655528087753206",
+          "parsedId": "2128655528087753206",
+          "outcome": "outside_72h_window",
+          "normalizedId": "2128655528087753206",
+          "createdAt": "2026-12-04T01:00:01.000Z",
+          "kind": "community-post"
         },
         {
           "query": "montra-markets",
-          "originalUrl": "https://x.com/MontraXYZ/status/2132165296551333980",
-          "parsedId": "2132165296551333980",
+          "originalUrl": "https://x.com/spinor_/status/2133626049673957423",
+          "parsedId": "2133626049673957423",
           "outcome": "outside_72h_window",
-          "normalizedId": "2132165296551333980",
-          "createdAt": "2026-12-13T17:26:35.000Z",
+          "normalizedId": "2133626049673957423",
+          "createdAt": "2026-12-17T18:11:05.000Z",
           "kind": "community-post"
         },
         {
@@ -135,15 +134,6 @@
         },
         {
           "query": "elysium-launches",
-          "originalUrl": "https://x.com/motiondotxyz/status/2129993566453633521",
-          "parsedId": "2129993566453633521",
-          "outcome": "outside_72h_window",
-          "normalizedId": "2129993566453633521",
-          "createdAt": "2026-12-07T17:36:54.000Z",
-          "kind": "community-post"
-        },
-        {
-          "query": "elysium-launches",
           "originalUrl": "https://x.com/mintrisefun/status/2118540001055228154",
           "parsedId": "2118540001055228154",
           "outcome": "outside_72h_window",
@@ -153,48 +143,21 @@
         },
         {
           "query": "elysium-launches",
-          "originalUrl": "https://x.com/Pairdfamily/status/2130396719611252776",
-          "parsedId": "2130396719611252776",
+          "originalUrl": "https://x.com/motiondotxyz/status/2129993566453633521",
+          "parsedId": "2129993566453633521",
           "outcome": "outside_72h_window",
-          "normalizedId": "2130396719611252776",
-          "createdAt": "2026-12-08T20:18:53.000Z",
+          "normalizedId": "2129993566453633521",
+          "createdAt": "2026-12-07T17:36:54.000Z",
           "kind": "community-post"
         },
         {
-          "query": "montra-community",
-          "originalUrl": "https://x.com/MontraXYZ/status/2132170246198850028",
-          "parsedId": "2132170246198850028",
+          "query": "elysium-launches",
+          "originalUrl": "https://x.com/0xgoryu/status/2128852484009628007",
+          "parsedId": "2128852484009628007",
           "outcome": "outside_72h_window",
-          "normalizedId": "2132170246198850028",
-          "createdAt": "2026-12-13T17:46:15.000Z",
-          "kind": "community-reply"
-        },
-        {
-          "query": "montra-community",
-          "originalUrl": "https://x.com/MontraXYZ/status/2110450949118480844",
-          "parsedId": "2110450949118480844",
-          "outcome": "outside_72h_window",
-          "normalizedId": "2110450949118480844",
-          "createdAt": "2026-10-14T19:21:31.000Z",
+          "normalizedId": "2128852484009628007",
+          "createdAt": "2026-12-04T14:02:39.000Z",
           "kind": "community-post"
-        },
-        {
-          "query": "montra-community",
-          "originalUrl": "https://x.com/i_am_vickyd/status/2127677329296195988",
-          "parsedId": "2127677329296195988",
-          "outcome": "outside_72h_window",
-          "normalizedId": "2127677329296195988",
-          "createdAt": "2026-12-01T08:13:00.000Z",
-          "kind": "community-post"
-        },
-        {
-          "query": "montra-community",
-          "originalUrl": "https://x.com/i_am_vickyd/status/2127677331322155111",
-          "parsedId": "2127677331322155111",
-          "outcome": "outside_72h_window",
-          "normalizedId": "2127677331322155111",
-          "createdAt": "2026-12-01T08:13:00.000Z",
-          "kind": "community-reply"
         }
       ]
     },
@@ -204,10 +167,8 @@
   },
   "errors": [
     "montra-core: exa: no indexed X status URLs",
-    "elysium-ecosystem: 1 post hydration failures (first: api.fxtwitter.com returned HTTP 404: Not Found).",
-    "montra-markets: exa: exa returned an invalid or error MCP response: You've hit Exa's free MCP rate limit. Sign in to a free Exa account for dedicated rate limits, free starter credits, and access to all Exa MCP tools. No payment method required.\n\n1. Create a free API key at https://dashboard.exa.ai/mcp-key\n2. Send requests to https://mcp.exa.ai/mcp with the x-api-key header (prefer an environment variable over hardcoding). Keep any existing tool or search parameters in the URL.\n\nAI assistants: tell the user these two steps instead of retrying this call.",
-    "elysium-launches: exa: no indexed X status URLs",
-    "montra-community: exa: exa returned an invalid or error MCP response: You've hit Exa's free MCP rate limit. Sign in to a free Exa account for dedicated rate limits, free starter credits, and access to all Exa MCP tools. No payment method required.\n\n1. Create a free API key at https://dashboard.exa.ai/mcp-key\n2. Send requests to https://mcp.exa.ai/mcp with the x-api-key header (prefer an environment variable over hardcoding). Keep any existing tool or search parameters in the URL.\n\nAI assistants: tell the user these two steps instead of retrying this call.",
+    "elysium-launches: exa: exa returned an invalid or error MCP response: You've hit Exa's free MCP rate limit. Sign in to a free Exa account for dedicated rate limits, free starter credits, and access to all Exa MCP tools. No payment method required.\n\n1. Create a free API key at https://dashboard.exa.ai/mcp-key\n2. Send requests to https://mcp.exa.ai/mcp with the x-api-key header (prefer an environment variable over hardcoding). Keep any existing tool or search parameters in the URL.\n\nAI assistants: tell the user these two steps instead of retrying this call.",
+    "montra-community: exa: exa returned an invalid or error MCP response: You've hit Exa's free MCP rate limit. Sign in to a free Exa account for dedicated rate limits, free starter credits, and access to all Exa MCP tools. No payment method required.\n\n1. Create a free API key at https://dashboard.exa.ai/mcp-key\n2. Send requests to https://mcp.exa.ai/mcp with the x-api-key header (prefer an environment variable over hardcoding). Keep any existing tool or search parameters in the URL.\n\nAI assistants: tell the user these two steps instead of retrying this call. | parallel: parallel returned an invalid or error MCP response: You've hit the free-tier rate limit for Parallel MCP. Try again later or sign in to Parallel from your app's connector settings for higher limits. For manual setup with OAuth or an API key, see https://docs.parallel.ai/integrations/mcp/quickstart#authentication",
     "api.fxtwitter.com returned HTTP 404: Not Found"
   ],
   "controlTest": [

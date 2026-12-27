@@ -47,8 +47,8 @@
         "sourceUrl": "https://montramarkets.xyz/airdrop",
         "rulesVersion": null,
         "fetchedAt": null,
-        "attemptedAt": "2026-12-26T22:04:17.972Z",
-        "error": "Airdrop page fetched, but no rules version could be extracted."
+        "attemptedAt": "2026-12-27T06:00:14.091Z",
+        "error": "Airdrop source returned HTTP 404"
       }
     },
     {
@@ -91,7 +91,7 @@
     "sourceUrl": "https://montramarkets.xyz/airdrop",
     "rulesVersion": null,
     "fetchedAt": null,
-    "attemptedAt": "2026-12-26T22:04:17.972Z",
-    "error": "Airdrop page fetched, but no rules version could be extracted."
+    "attemptedAt": "2026-12-27T06:00:14.091Z",
+    "error": "Airdrop source returned HTTP 404"
   }
 }

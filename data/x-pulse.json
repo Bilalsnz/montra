@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "source": "Parallel/Exa public web indexes + FxTwitter public syndication",
-  "retrievedAt": "2026-12-27T07:08:54.602Z",
+  "retrievedAt": "2026-12-27T13:58:15.667Z",
   "windowHours": 72,
   "status": "partial",
   "scanMode": "keyword-discovery",
@@ -18,14 +18,13 @@
   ],
   "queryErrors": [
     "montra-core: exa: no indexed X status URLs",
-    "montra-markets: 1 post hydration failures (first: api.fxtwitter.com returned HTTP 404: Not Found).",
-    "montra-community: exa: exa returned an invalid or error MCP response: You've hit Exa's free MCP rate limit. Sign in to a free Exa account for dedicated rate limits, free starter credits, and access to all Exa MCP tools. No payment method required.\n\n1. Create a free API key at https://dashboard.exa.ai/mcp-key\n2. Send requests to https://mcp.exa.ai/mcp with the x-api-key header (prefer an environment variable over hardcoding). Keep any existing tool or search parameters in the URL.\n\nAI assistants: tell the user these two steps instead of retrying this call.",
+    "montra-community: exa: no indexed X status URLs",
     "api.fxtwitter.com returned HTTP 404: Not Found"
   ],
   "keywordHitCount": 20,
   "keywordPostCount": 0,
   "keywordHydratedCount": 0,
-  "hydrationFailures": 1,
+  "hydrationFailures": 0,
   "candidateDiagnostics": [
     {
       "query": "montra-core",
@@ -47,15 +46,6 @@
     },
     {
       "query": "montra-core",
-      "originalUrl": "https://x.com/MontraXYZ/status/2132165296551333980",
-      "parsedId": "2132165296551333980",
-      "outcome": "outside_72h_window",
-      "normalizedId": "2132165296551333980",
-      "createdAt": "2026-12-13T17:26:35.000Z",
-      "kind": "community-post"
-    },
-    {
-      "query": "montra-core",
       "originalUrl": "https://x.com/spinor_/status/2128389183870042421",
       "parsedId": "2128389183870042421",
       "outcome": "outside_72h_window",
@@ -64,12 +54,21 @@
       "kind": "community-post"
     },
     {
-      "query": "elysium-ecosystem",
-      "originalUrl": "https://x.com/elysium_index/status/2126713261441552421",
-      "parsedId": "2126713261441552421",
+      "query": "montra-core",
+      "originalUrl": "https://x.com/MontraXYZ/status/2128387530559303762",
+      "parsedId": "2128387530559303762",
       "outcome": "outside_72h_window",
-      "normalizedId": "2126713261441552421",
-      "createdAt": "2026-11-28T16:22:08.000Z",
+      "normalizedId": "2128387530559303762",
+      "createdAt": "2026-12-03T07:15:05.000Z",
+      "kind": "community-post"
+    },
+    {
+      "query": "elysium-ecosystem",
+      "originalUrl": "https://x.com/aarupool/status/2127631538091094465",
+      "parsedId": "2127631538091094465",
+      "outcome": "outside_72h_window",
+      "normalizedId": "2127631538091094465",
+      "createdAt": "2026-12-01T05:11:02.000Z",
       "kind": "community-post"
     },
     {
@@ -83,31 +82,39 @@
     },
     {
       "query": "elysium-ecosystem",
-      "originalUrl": "https://x.com/ElysiumHubHB/status/2130127729005666388",
-      "parsedId": "2130127729005666388",
+      "originalUrl": "https://x.com/aarupool/status/2127690918681542915",
+      "parsedId": "2127690918681542915",
       "outcome": "outside_72h_window",
-      "normalizedId": "2130127729005666388",
-      "createdAt": "2026-12-08T02:30:01.000Z",
+      "normalizedId": "2127690918681542915",
+      "createdAt": "2026-12-01T09:07:00.000Z",
       "kind": "community-post"
     },
     {
       "query": "elysium-ecosystem",
-      "originalUrl": "https://x.com/ElysiumHubHB/status/2130089976515744168",
-      "parsedId": "2130089976515744168",
+      "originalUrl": "https://x.com/elysium_index/status/2126713261441552421",
+      "parsedId": "2126713261441552421",
       "outcome": "outside_72h_window",
-      "normalizedId": "2130089976515744168",
-      "createdAt": "2026-12-08T00:00:00.000Z",
+      "normalizedId": "2126713261441552421",
+      "createdAt": "2026-11-28T16:22:08.000Z",
       "kind": "community-post"
     },
     {
       "query": "montra-markets",
-      "originalUrl": "https://x.com/spinor_/status/2133626049673",
-      "parsedId": "2133626049673",
-      "outcome": "request_failed",
-      "error": "api.fxtwitter.com returned HTTP 404: Not Found",
-      "httpStatus": 404,
-      "responseMessage": "Not Found",
-      "responseBody": "{\"status\":null,\"thread\":null,\"author\":null,\"code\":404}"
+      "originalUrl": "https://x.com/MontraXYZ/status/2132165296551333980",
+      "parsedId": "2132165296551333980",
+      "outcome": "outside_72h_window",
+      "normalizedId": "2132165296551333980",
+      "createdAt": "2026-12-13T17:26:35.000Z",
+      "kind": "community-post"
+    },
+    {
+      "query": "montra-markets",
+      "originalUrl": "https://x.com/spinor_/status/2133626049673957423",
+      "parsedId": "2133626049673957423",
+      "outcome": "outside_72h_window",
+      "normalizedId": "2133626049673957423",
+      "createdAt": "2026-12-17T18:11:05.000Z",
+      "kind": "community-post"
     },
     {
       "query": "montra-markets",
@@ -116,15 +123,6 @@
       "outcome": "outside_72h_window",
       "normalizedId": "2120659282353922352",
       "createdAt": "2026-11-11T23:25:47.000Z",
-      "kind": "community-post"
-    },
-    {
-      "query": "montra-markets",
-      "originalUrl": "https://x.com/cfm_sol/status/2126660873729257732",
-      "parsedId": "2126660873729257732",
-      "outcome": "outside_72h_window",
-      "normalizedId": "2126660873729257732",
-      "createdAt": "2026-11-28T12:53:58.000Z",
       "kind": "community-post"
     },
     {
@@ -156,20 +154,20 @@
     },
     {
       "query": "elysium-launches",
+      "originalUrl": "https://x.com/topblast3/status/2125966711782605073",
+      "parsedId": "2125966711782605073",
+      "outcome": "outside_72h_window",
+      "normalizedId": "2125966711782605073",
+      "createdAt": "2026-11-26T14:55:37.000Z",
+      "kind": "community-post"
+    },
+    {
+      "query": "elysium-launches",
       "originalUrl": "https://x.com/motiondotxyz/status/2129993566453633521",
       "parsedId": "2129993566453633521",
       "outcome": "outside_72h_window",
       "normalizedId": "2129993566453633521",
       "createdAt": "2026-12-07T17:36:54.000Z",
-      "kind": "community-post"
-    },
-    {
-      "query": "elysium-launches",
-      "originalUrl": "https://x.com/mintrisefun/status/2118540001055228154",
-      "parsedId": "2118540001055228154",
-      "outcome": "outside_72h_window",
-      "normalizedId": "2118540001055228154",
-      "createdAt": "2026-11-06T03:04:31.000Z",
       "kind": "community-post"
     },
     {
@@ -209,7 +207,7 @@
       "kind": "community-post"
     }
   ],
-  "postCount": 55,
+  "postCount": 51,
   "posts": [
     {
       "id": "2136964547210612890",
@@ -1218,83 +1216,6 @@
       "source": "FxTwitter / FxEmbed",
       "retrievedAt": "2026-12-27T00:02:15.831Z",
       "kind": "official-post",
-      "firstSeenAt": "2026-12-25T09:30:18.064Z"
-    },
-    {
-      "id": "2136084877640613934",
-      "url": "https://x.com/AlvinAgustus/status/2136084877640613934",
-      "text": "LPs earn swap fees. Arbs take LVR. Who wins on @MontraXYZ Composites?\n\nMontra LVR Lab (Track 03): static LP quant terminal on Elysium Mainnet. Live pool scorecard, 7d simulator & atomic arb forensics.\n\nLive: https://montra-lvr-lab.vercel.app\nCode: https://github.com/Alvinagustus/montra-lvr-lab",
-      "author": "suisei/",
-      "handle": "AlvinAgustus",
-      "avatar": "https://pbs.twimg.com/profile_images/2130593336671215616/raoNinWH_200x200.jpg",
-      "createdAt": "2026-12-24T13:01:36.000Z",
-      "likes": 6,
-      "reposts": 0,
-      "replies": 0,
-      "views": 203,
-      "query": "community author @AlvinAgustus",
-      "source": "FxTwitter / FxEmbed",
-      "retrievedAt": "2026-12-27T00:02:15.831Z",
-      "kind": "community-post",
-      "discoverySource": "community-author-timeline",
-      "firstSeenAt": "2026-12-25T16:32:03.229Z"
-    },
-    {
-      "id": "2136067243909775784",
-      "url": "https://x.com/0xWarri_san/status/2136067243909775784",
-      "text": "@MontraXYZ @Enter_Elysium A good year I'd say. Glad to be a part of it",
-      "author": "S ⩜ p i Ξ n",
-      "handle": "0xWarri_san",
-      "avatar": "https://pbs.twimg.com/profile_images/2084463449321373696/ezwg4KI7_200x200.jpg",
-      "createdAt": "2026-12-24T11:51:31.000Z",
-      "likes": 0,
-      "reposts": 0,
-      "replies": 0,
-      "views": 26,
-      "query": "replies to @MontraXYZ",
-      "source": "FxTwitter / FxEmbed",
-      "retrievedAt": "2026-12-27T00:02:15.831Z",
-      "kind": "community-reply",
-      "conversationRoot": "Montra wrapped: a collection of our first few moments on @Enter_Elysium as we wrap up 2026.\n\nIt has been an honor carrying out our mission standing with our creators and traders to support and build the infrastructure and application space ",
-      "conversationRootUrl": "https://x.com/MontraXYZ/status/2135819676194050142",
-      "firstSeenAt": "2026-12-24T21:16:34.376Z"
-    },
-    {
-      "id": "2136054290938753130",
-      "url": "https://x.com/ElysiumDaily/status/2136054290938753130",
-      "text": "Bullish on $MONTRA\nBullish on $ICE\nBullish on $BLOB\nBullish on $POCKET\nBullish on $KALOS\nBullish on $LONGCAT\nBullish on $Unseen\nBullish on $KMEOW\nBullish on $CLU\nBullish on $YTR\nBullish on $RETAIN\nBullish on $PORTED\nBullish on $LEASH\nBullish on $HERMES\nBullish on $VOLTA\n\nElysium season is just getting started. 🔥",
-      "author": "Elysium Daily",
-      "handle": "ElysiumDaily",
-      "avatar": "https://pbs.twimg.com/profile_images/2135959813444222976/TPFcoUg4_200x200.jpg",
-      "createdAt": "2026-12-24T11:00:03.000Z",
-      "likes": 20,
-      "reposts": 2,
-      "replies": 3,
-      "views": 736,
-      "query": "community author @ElysiumDaily",
-      "source": "FxTwitter / FxEmbed",
-      "retrievedAt": "2026-12-25T09:30:18.064Z",
-      "kind": "community-post",
-      "discoverySource": "community-author-timeline",
-      "firstSeenAt": "2026-12-25T09:30:18.064Z"
-    },
-    {
-      "id": "2136024107162419334",
-      "url": "https://x.com/ElysiumHubHB/status/2136024107162419334",
-      "text": "What are the most underrated projects on @Enter_Elysium right now?",
-      "author": "Elysium Hub",
-      "handle": "ElysiumHubHB",
-      "avatar": "https://pbs.twimg.com/profile_images/2115653699636981760/K-xJLceP_200x200.jpg",
-      "createdAt": "2026-12-24T09:00:07.000Z",
-      "likes": 15,
-      "reposts": 2,
-      "replies": 7,
-      "views": 272,
-      "query": "community author @ElysiumHubHB",
-      "source": "FxTwitter / FxEmbed",
-      "retrievedAt": "2026-12-25T09:30:18.064Z",
-      "kind": "community-post",
-      "discoverySource": "community-author-timeline",
       "firstSeenAt": "2026-12-25T09:30:18.064Z"
     }
   ],

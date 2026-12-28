@@ -1,0 +1,119 @@
+{
+  "capturedAt": "2026-12-28T03:27:57.880Z",
+  "week": "2026-W53",
+  "source": "Montra Radar server-side proxy → Montra public market API",
+  "methodology": "Top 10 in the API's trending order at capture time. This is a dated point-in-time market snapshot, not a claim about the official Montra points leaderboard.",
+  "chainId": 99901,
+  "entries": [
+    {
+      "rank": 1,
+      "address": "0x6d1523348ad84210ee51d08676618ff5dd2b2819",
+      "symbol": "UNSEEN",
+      "name": "unseen",
+      "marketCapUsd": 1522024.6399823967,
+      "volume24hUsd": 199261.015713074,
+      "priceUsd": 0.0016265827257920668,
+      "change24hPct": -12.283535415935024,
+      "holders": 4015
+    },
+    {
+      "rank": 2,
+      "address": "0x063f7cc5339f92a5fd7baf3d22233044fda1f327",
+      "symbol": "MONTRA",
+      "name": "Montra",
+      "marketCapUsd": 12657432.533177882,
+      "volume24hUsd": 45082.925393534235,
+      "priceUsd": 0.014664628392351213,
+      "change24hPct": -2.041811414763324,
+      "holders": 11461
+    },
+    {
+      "rank": 3,
+      "address": "0x5ebd8efb0ff0387702365ec0baccda20621f54eb",
+      "symbol": "YTR",
+      "name": "Yutori",
+      "marketCapUsd": 252063.16050867105,
+      "volume24hUsd": 23539.414877786498,
+      "priceUsd": 0.0002539839090558004,
+      "change24hPct": 31.37003531870223,
+      "holders": 2792
+    },
+    {
+      "rank": 4,
+      "address": "0x5946e6c5c981b5f73fc15c2ea470c028725e6c4b",
+      "symbol": "TIDE",
+      "name": "Riptide",
+      "marketCapUsd": 300825.02764773683,
+      "volume24hUsd": 56468.014855437505,
+      "priceUsd": 0.00030082502764773686,
+      "change24hPct": 18.424092796321254,
+      "holders": 444
+    },
+    {
+      "rank": 5,
+      "address": "0x547a2a9c5af6e4372ead794e80eaf3f42dbbaaac",
+      "symbol": "BLOB",
+      "name": "Blob",
+      "marketCapUsd": 829136.2665643318,
+      "volume24hUsd": 39580.35451408172,
+      "priceUsd": 0.0008328611311662381,
+      "change24hPct": 6.521738104501364,
+      "holders": 4307
+    },
+    {
+      "rank": 6,
+      "address": "0x0d442948a8748f0296af853c85ec054d875c010f",
+      "symbol": "LEASH",
+      "name": "Leash",
+      "marketCapUsd": 291666.0217548255,
+      "volume24hUsd": 6022.609834234,
+      "priceUsd": 0.00029393528215643596,
+      "change24hPct": -3.140372196679348,
+      "holders": 1398
+    },
+    {
+      "rank": 7,
+      "address": "0x257db14cb416846629284864baec61f8d8000000",
+      "symbol": "HOLDERS",
+      "name": "World Record Most Holders",
+      "marketCapUsd": 15973.184603748432,
+      "volume24hUsd": 1438.168558099,
+      "priceUsd": 0.00001597318460374843,
+      "change24hPct": -10.438593934760986,
+      "holders": 1406713
+    },
+    {
+      "rank": 8,
+      "address": "0xbf9bbdcca34ff3edf640ced2d78cc1b02b2382a9",
+      "symbol": "EQTR",
+      "name": "Equator",
+      "marketCapUsd": 455741.9723257271,
+      "volume24hUsd": 58603.7905650715,
+      "priceUsd": 0.00045673562488301474,
+      "change24hPct": -3.8482600388272123,
+      "holders": 1078
+    },
+    {
+      "rank": 9,
+      "address": "0x010b675ecd1e71b15f00f147239496fa546d801d",
+      "symbol": "KAI",
+      "name": "Kai",
+      "marketCapUsd": 4095.1259734453974,
+      "volume24hUsd": 397.71818559923,
+      "priceUsd": 0.000004095125973445398,
+      "change24hPct": -24.49404204348292,
+      "holders": 100
+    },
+    {
+      "rank": 10,
+      "address": "0x74f811f35134d73221e5491135e4c8f963316953",
+      "symbol": "AGI",
+      "name": "Agorian",
+      "marketCapUsd": 21006.46858063697,
+      "volume24hUsd": 4969.844254315501,
+      "priceUsd": 0.000021488705778427287,
+      "change24hPct": -2.011724000510686,
+      "holders": 981
+    }
+  ]
+}

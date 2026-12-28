@@ -47,7 +47,7 @@
         "sourceUrl": "https://montramarkets.xyz/airdrop",
         "rulesVersion": null,
         "fetchedAt": null,
-        "attemptedAt": "2026-12-28T06:57:40.277Z",
+        "attemptedAt": "2026-12-28T22:43:23.899Z",
         "error": "Airdrop page fetched, but no rules version could be extracted."
       }
     },
@@ -91,7 +91,7 @@
     "sourceUrl": "https://montramarkets.xyz/airdrop",
     "rulesVersion": null,
     "fetchedAt": null,
-    "attemptedAt": "2026-12-28T06:57:40.277Z",
+    "attemptedAt": "2026-12-28T22:43:23.899Z",
     "error": "Airdrop page fetched, but no rules version could be extracted."
   }
 }

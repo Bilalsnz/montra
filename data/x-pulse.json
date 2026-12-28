@@ -1,13 +1,12 @@
 {
   "schemaVersion": 2,
   "source": "Parallel/Exa public web indexes + FxTwitter public syndication",
-  "retrievedAt": "2026-12-28T12:27:11.476Z",
+  "retrievedAt": "2026-12-28T17:43:20.920Z",
   "windowHours": 72,
   "status": "partial",
   "scanMode": "keyword-discovery",
   "providers": [
-    "parallel",
-    "parallel+exa"
+    "parallel"
   ],
   "queriesSucceeded": [
     "montra-core",
@@ -19,10 +18,11 @@
   "queryErrors": [
     "montra-core: exa: exa returned an invalid or error MCP response: You've hit Exa's free MCP rate limit. Sign in to a free Exa account for dedicated rate limits, free starter credits, and access to all Exa MCP tools. No payment method required.\n\n1. Create a free API key at https://dashboard.exa.ai/mcp-key\n2. Send requests to https://mcp.exa.ai/mcp with the x-api-key header (prefer an environment variable over hardcoding). Keep any existing tool or search parameters in the URL.\n\nAI assistants: tell the user these two steps instead of retrying this call.",
     "montra-core: 1 post hydration failures (first: api.fxtwitter.com returned HTTP 404: Not Found).",
+    "elysium-ecosystem: exa: exa returned an invalid or error MCP response: You've hit Exa's free MCP rate limit. Sign in to a free Exa account for dedicated rate limits, free starter credits, and access to all Exa MCP tools. No payment method required.\n\n1. Create a free API key at https://dashboard.exa.ai/mcp-key\n2. Send requests to https://mcp.exa.ai/mcp with the x-api-key header (prefer an environment variable over hardcoding). Keep any existing tool or search parameters in the URL.\n\nAI assistants: tell the user these two steps instead of retrying this call.",
     "montra-markets: exa: exa returned an invalid or error MCP response: You've hit Exa's free MCP rate limit. Sign in to a free Exa account for dedicated rate limits, free starter credits, and access to all Exa MCP tools. No payment method required.\n\n1. Create a free API key at https://dashboard.exa.ai/mcp-key\n2. Send requests to https://mcp.exa.ai/mcp with the x-api-key header (prefer an environment variable over hardcoding). Keep any existing tool or search parameters in the URL.\n\nAI assistants: tell the user these two steps instead of retrying this call.",
     "elysium-launches: exa: exa returned an invalid or error MCP response: You've hit Exa's free MCP rate limit. Sign in to a free Exa account for dedicated rate limits, free starter credits, and access to all Exa MCP tools. No payment method required.\n\n1. Create a free API key at https://dashboard.exa.ai/mcp-key\n2. Send requests to https://mcp.exa.ai/mcp with the x-api-key header (prefer an environment variable over hardcoding). Keep any existing tool or search parameters in the URL.\n\nAI assistants: tell the user these two steps instead of retrying this call.",
     "montra-community: exa: exa returned an invalid or error MCP response: You've hit Exa's free MCP rate limit. Sign in to a free Exa account for dedicated rate limits, free starter credits, and access to all Exa MCP tools. No payment method required.\n\n1. Create a free API key at https://dashboard.exa.ai/mcp-key\n2. Send requests to https://mcp.exa.ai/mcp with the x-api-key header (prefer an environment variable over hardcoding). Keep any existing tool or search parameters in the URL.\n\nAI assistants: tell the user these two steps instead of retrying this call.",
-    "api.fxtwitter.com returned HTTP 500: Internal Server Error"
+    "api.fxtwitter.com returned HTTP 404: Not Found"
   ],
   "keywordHitCount": 20,
   "keywordPostCount": 0,
@@ -77,15 +77,6 @@
     },
     {
       "query": "elysium-ecosystem",
-      "originalUrl": "https://x.com/Enter_Elysium/status/2132879735617446115",
-      "parsedId": "2132879735617446115",
-      "outcome": "outside_72h_window",
-      "normalizedId": "2132879735617446115",
-      "createdAt": "2026-12-15T16:45:30.000Z",
-      "kind": "community-post"
-    },
-    {
-      "query": "elysium-ecosystem",
       "originalUrl": "https://x.com/aarupool/status/2127690918681542915",
       "parsedId": "2127690918681542915",
       "outcome": "outside_72h_window",
@@ -95,11 +86,20 @@
     },
     {
       "query": "elysium-ecosystem",
-      "originalUrl": "https://x.com/elysium_index/status/2126713261441552421",
-      "parsedId": "2126713261441552421",
+      "originalUrl": "https://x.com/ElysiumHubHB/status/2130127729005666388",
+      "parsedId": "2130127729005666388",
       "outcome": "outside_72h_window",
-      "normalizedId": "2126713261441552421",
-      "createdAt": "2026-11-28T16:22:08.000Z",
+      "normalizedId": "2130127729005666388",
+      "createdAt": "2026-12-08T02:30:01.000Z",
+      "kind": "community-post"
+    },
+    {
+      "query": "elysium-ecosystem",
+      "originalUrl": "https://x.com/ElysiumHubHB/status/2130089976515744168",
+      "parsedId": "2130089976515744168",
+      "outcome": "outside_72h_window",
+      "normalizedId": "2130089976515744168",
+      "createdAt": "2026-12-08T00:00:00.000Z",
       "kind": "community-post"
     },
     {
@@ -131,11 +131,11 @@
     },
     {
       "query": "montra-markets",
-      "originalUrl": "https://x.com/MontraXYZ/status/2124906512195993898",
-      "parsedId": "2124906512195993898",
+      "originalUrl": "https://x.com/MontraXYZ/status/2128170833197854758",
+      "parsedId": "2128170833197854758",
       "outcome": "outside_72h_window",
-      "normalizedId": "2124906512195993898",
-      "createdAt": "2026-11-23T16:42:46.000Z",
+      "normalizedId": "2128170833197854758",
+      "createdAt": "2026-12-02T16:54:00.000Z",
       "kind": "community-post"
     },
     {
@@ -167,11 +167,11 @@
     },
     {
       "query": "elysium-launches",
-      "originalUrl": "https://x.com/mintrisefun/status/2118540001055228154",
-      "parsedId": "2118540001055228154",
+      "originalUrl": "https://x.com/motiondotxyz/status/2129993566453633521",
+      "parsedId": "2129993566453633521",
       "outcome": "outside_72h_window",
-      "normalizedId": "2118540001055228154",
-      "createdAt": "2026-11-06T03:04:31.000Z",
+      "normalizedId": "2129993566453633521",
+      "createdAt": "2026-12-07T17:36:54.000Z",
       "kind": "community-post"
     },
     {
@@ -211,7 +211,7 @@
       "kind": "community-reply"
     }
   ],
-  "postCount": 13,
+  "postCount": 5,
   "posts": [
     {
       "id": "2136964547210612890",
@@ -309,163 +309,6 @@
       "kind": "community-post",
       "discoverySource": "community-author-timeline",
       "firstSeenAt": "2026-12-26T02:18:58.811Z"
-    },
-    {
-      "id": "2136507269550604421",
-      "url": "https://x.com/hylqfi/status/2136507269550604421",
-      "text": "$HYLQ is live on @Enter_Elysium.\n\nCA: 0x21b49410d4d57b2dd4bac12742566946d4bbda08\n\nHere is what you can do with $HYLQ on http://hylq.fi:\n\n• Trade: buy or sell $HYLQ against $HYPE from the pool page, straight from your wallet\n • Track: live price, volume and liquidity by price for the $HYPE/ $HYLQ pool, read from the chain\n • Provide liquidity: add, collect fees and rebalance your $HYPE/ $HYLQ position in one place\n • Vault: deposit once into the $HYPE/ $HYLQ vault, a shared full-range position that compounds its own fees\n • Earn points: Season 1 gives 1 point per $1 of in-range $HYPE/ $HYLQ liquidity, per day",
-      "author": "Hylq",
-      "handle": "hylqfi",
-      "avatar": "https://pbs.twimg.com/profile_images/2136527141537816576/lO3lJfGF_200x200.png",
-      "createdAt": "2026-12-25T17:00:02.000Z",
-      "likes": 0,
-      "reposts": 0,
-      "replies": 1,
-      "views": 103,
-      "query": "community author @hylqfi",
-      "source": "FxTwitter / FxEmbed",
-      "retrievedAt": "2026-12-27T00:02:15.831Z",
-      "kind": "community-post",
-      "discoverySource": "community-author-timeline",
-      "firstSeenAt": "2026-12-26T02:18:58.811Z"
-    },
-    {
-      "id": "2136506572834832597",
-      "url": "https://x.com/Resolvedotcash/status/2136506572834832597",
-      "text": "@Enter_Elysium 🤝",
-      "author": "Resolve",
-      "handle": "Resolvedotcash",
-      "avatar": "https://pbs.twimg.com/profile_images/2132081293466689536/MfFF2wpL_200x200.png",
-      "createdAt": "2026-12-25T16:57:15.000Z",
-      "likes": 1,
-      "reposts": 0,
-      "replies": 0,
-      "views": 39,
-      "query": "replies to @MontraXYZ",
-      "source": "FxTwitter / FxEmbed",
-      "retrievedAt": "2026-12-27T00:02:15.831Z",
-      "kind": "community-reply",
-      "conversationRoot": "Elysium precompiles are now live in alpha on testnet.",
-      "conversationRootUrl": "https://x.com/Enter_Elysium/status/2136200056944607393",
-      "firstSeenAt": "2026-12-26T02:18:58.811Z"
-    },
-    {
-      "id": "2136494386192216256",
-      "url": "https://x.com/skyliquidx/status/2136494386192216256",
-      "text": "@Enter_Elysium Bullish!",
-      "author": "skyLiquid",
-      "handle": "skyliquidx",
-      "avatar": "https://pbs.twimg.com/profile_images/2100980119133470720/7Ap2oAkY_200x200.jpg",
-      "createdAt": "2026-12-25T16:08:50.000Z",
-      "likes": 0,
-      "reposts": 0,
-      "replies": 0,
-      "views": 10,
-      "query": "replies to @MontraXYZ",
-      "source": "FxTwitter / FxEmbed",
-      "retrievedAt": "2026-12-27T00:02:15.831Z",
-      "kind": "community-reply",
-      "conversationRoot": "Elysium precompiles are now live in alpha on testnet.",
-      "conversationRootUrl": "https://x.com/Enter_Elysium/status/2136200056944607393",
-      "firstSeenAt": "2026-12-25T16:32:03.229Z"
-    },
-    {
-      "id": "2136477071538815139",
-      "url": "https://x.com/hylqfi/status/2136477071538815139",
-      "text": "One deposit. One position. Fees that compound on their own.\n\nIntroducing Hylq Vaults on @Enter_Elysium. Here is how they work:\n\n1. Deposit You deposit the two tokens of a pool, for example HYPE and USDC. The vault gives you shares that record your part of it.\n\n2. One shared position The vault holds a single full-range Uniswap v4 position for everyone. Full range means it is always in range, so it earns fees on every trade in that pool.\n\n3. Compounding Each time someone deposits or withdraws, the vault collects its trading fees and adds them back into the position. Anyone can also trigger this from the vault page. Your share count stays the same while each share holds more.\n\n4. Withdraw Burn your shares and receive your part of both tokens, straight to your wallet. Because the position follows the pool price, the mix of the two tokens changes over time.\n\n5. Fee split 90% of trading fees go to depositors. 10% is a protocol fee. Both numbers are fixed in the contract.\n\n6. No keys held The vault has no owner and no upgrade path. Before the page opens a vault, it checks that the code on chain matches the source in the HYLQ repository.\n\n7. Any pool \nOne vault per Uniswap v4 pool, with or",
-      "author": "Hylq",
-      "handle": "hylqfi",
-      "avatar": "https://pbs.twimg.com/profile_images/2136527141537816576/lO3lJfGF_200x200.png",
-      "createdAt": "2026-12-25T15:00:02.000Z",
-      "likes": 0,
-      "reposts": 0,
-      "replies": 1,
-      "views": 105,
-      "query": "community author @hylqfi",
-      "source": "FxTwitter / FxEmbed",
-      "retrievedAt": "2026-12-27T00:02:15.831Z",
-      "kind": "community-post",
-      "discoverySource": "community-author-timeline",
-      "firstSeenAt": "2026-12-26T02:18:58.811Z"
-    },
-    {
-      "id": "2136468352663203936",
-      "url": "https://x.com/hylqfi/status/2136468352663203936",
-      "text": "@Enter_Elysium complies",
-      "author": "Hylq",
-      "handle": "hylqfi",
-      "avatar": "https://pbs.twimg.com/profile_images/2136527141537816576/lO3lJfGF_200x200.png",
-      "createdAt": "2026-12-25T14:25:23.000Z",
-      "likes": 0,
-      "reposts": 0,
-      "replies": 0,
-      "views": 27,
-      "query": "replies to @MontraXYZ",
-      "source": "FxTwitter / FxEmbed",
-      "retrievedAt": "2026-12-27T00:02:15.831Z",
-      "kind": "community-reply",
-      "conversationRoot": "Elysium precompiles are now live in alpha on testnet.",
-      "conversationRootUrl": "https://x.com/Enter_Elysium/status/2136200056944607393",
-      "firstSeenAt": "2026-12-25T16:32:03.229Z"
-    },
-    {
-      "id": "2136461988452761916",
-      "url": "https://x.com/hylqfi/status/2136461988452761916",
-      "text": "2,396 pools were created on @Enter_Elysium in the last 24 hours. Nobody reads that by hand. Intelligence does.\n\nTwo rules today. Volume spike: a pool trades at least 3x its own daily average of the week before. Large price move: the pool price changes 15% or more in 24 hours.\n\nOnly pools with at least $1,000 on the reference side are watched. Today that is 177 pools and 84 signals.\n\n4/ Every card shows the numbers behind it: volume, swap count against its average, liquidity.",
-      "author": "Hylq",
-      "handle": "hylqfi",
-      "avatar": "https://pbs.twimg.com/profile_images/2136527141537816576/lO3lJfGF_200x200.png",
-      "createdAt": "2026-12-25T14:00:06.000Z",
-      "likes": 0,
-      "reposts": 0,
-      "replies": 1,
-      "views": 80,
-      "query": "community author @hylqfi",
-      "source": "FxTwitter / FxEmbed",
-      "retrievedAt": "2026-12-27T00:02:15.831Z",
-      "kind": "community-post",
-      "discoverySource": "community-author-timeline",
-      "firstSeenAt": "2026-12-26T02:18:58.811Z"
-    },
-    {
-      "id": "2136446177864253754",
-      "url": "https://x.com/stringerjoeyy/status/2136446177864253754",
-      "text": "@Enter_Elysium That’s something we been waiting for",
-      "author": "Sid",
-      "handle": "stringerjoeyy",
-      "avatar": "https://pbs.twimg.com/profile_images/2110749187402788865/JlEZfrUb_200x200.jpg",
-      "createdAt": "2026-12-25T12:57:16.000Z",
-      "likes": 0,
-      "reposts": 0,
-      "replies": 0,
-      "views": 62,
-      "query": "replies to @MontraXYZ",
-      "source": "FxTwitter / FxEmbed",
-      "retrievedAt": "2026-12-27T00:02:15.831Z",
-      "kind": "community-reply",
-      "conversationRoot": "Elysium precompiles are now live in alpha on testnet.",
-      "conversationRootUrl": "https://x.com/Enter_Elysium/status/2136200056944607393",
-      "firstSeenAt": "2026-12-25T16:32:03.229Z"
-    },
-    {
-      "id": "2136446094598914302",
-      "url": "https://x.com/fomo/status/2136446094598914302",
-      "text": "@Enter_Elysium Cooking.",
-      "author": "fomo",
-      "handle": "fomo",
-      "avatar": "https://pbs.twimg.com/profile_images/1999626120467996676/pY72IgiB_200x200.jpg",
-      "createdAt": "2026-12-25T12:56:56.000Z",
-      "likes": 6,
-      "reposts": 0,
-      "replies": 4,
-      "views": 1035,
-      "query": "replies to @MontraXYZ",
-      "source": "FxTwitter / FxEmbed",
-      "retrievedAt": "2026-12-27T00:02:15.831Z",
-      "kind": "community-reply",
-      "conversationRoot": "Elysium precompiles are now live in alpha on testnet.",
-      "conversationRootUrl": "https://x.com/Enter_Elysium/status/2136200056944607393",
-      "firstSeenAt": "2026-12-25T16:32:03.229Z"
     }
   ],
   "controlTest": [

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "source": "Parallel/Exa public web indexes + FxTwitter public syndication",
-  "retrievedAt": "2026-12-29T13:57:42.156Z",
+  "retrievedAt": "2026-12-29T17:56:51.638Z",
   "windowHours": 72,
   "status": "partial",
   "scanMode": "keyword-discovery",
@@ -19,23 +19,14 @@
   "queryErrors": [
     "montra-core: exa: no indexed X status URLs",
     "montra-markets: exa: no indexed X status URLs",
-    "montra-community: exa: exa returned an invalid or error MCP response: You've hit Exa's free MCP rate limit. Sign in to a free Exa account for dedicated rate limits, free starter credits, and access to all Exa MCP tools. No payment method required.\n\n1. Create a free API key at https://dashboard.exa.ai/mcp-key\n2. Send requests to https://mcp.exa.ai/mcp with the x-api-key header (prefer an environment variable over hardcoding). Keep any existing tool or search parameters in the URL.\n\nAI assistants: tell the user these two steps instead of retrying this call.",
-    "api.fxtwitter.com returned HTTP 404: Not Found"
+    "montra-community: exa: no indexed X status URLs",
+    "api.fxtwitter.com returned HTTP 500: Internal Server Error"
   ],
   "keywordHitCount": 20,
   "keywordPostCount": 0,
   "keywordHydratedCount": 0,
   "hydrationFailures": 0,
   "candidateDiagnostics": [
-    {
-      "query": "montra-core",
-      "originalUrl": "https://x.com/MontraXYZ/status/2129048566085910642",
-      "parsedId": "2129048566085910642",
-      "outcome": "outside_72h_window",
-      "normalizedId": "2129048566085910642",
-      "createdAt": "2026-12-05T03:01:48.000Z",
-      "kind": "community-post"
-    },
     {
       "query": "montra-core",
       "originalUrl": "https://x.com/MontraXYZ/status/2128170833197854758",
@@ -64,6 +55,15 @@
       "kind": "community-post"
     },
     {
+      "query": "montra-core",
+      "originalUrl": "https://x.com/MontraXYZ/status/2128387530559303762",
+      "parsedId": "2128387530559303762",
+      "outcome": "outside_72h_window",
+      "normalizedId": "2128387530559303762",
+      "createdAt": "2026-12-03T07:15:05.000Z",
+      "kind": "community-post"
+    },
+    {
       "query": "elysium-ecosystem",
       "originalUrl": "https://x.com/elysium_index/status/2126713261441552421",
       "parsedId": "2126713261441552421",
@@ -83,20 +83,20 @@
     },
     {
       "query": "elysium-ecosystem",
-      "originalUrl": "https://x.com/ElysiumDaily/status/2128655528087753206",
-      "parsedId": "2128655528087753206",
+      "originalUrl": "https://x.com/ElysiumIndex/status/2128238106943918106",
+      "parsedId": "2128238106943918106",
       "outcome": "outside_72h_window",
-      "normalizedId": "2128655528087753206",
-      "createdAt": "2026-12-04T01:00:01.000Z",
+      "normalizedId": "2128238106943918106",
+      "createdAt": "2026-12-02T21:21:20.000Z",
       "kind": "community-post"
     },
     {
       "query": "elysium-ecosystem",
-      "originalUrl": "https://x.com/0xSlyth/status/2114590081449402374",
-      "parsedId": "2114590081449402374",
+      "originalUrl": "https://x.com/ElysiumIndex/status/2130367998145991047",
+      "parsedId": "2130367998145991047",
       "outcome": "outside_72h_window",
-      "normalizedId": "2114590081449402374",
-      "createdAt": "2026-10-26T05:28:57.000Z",
+      "normalizedId": "2130367998145991047",
+      "createdAt": "2026-12-08T18:24:45.000Z",
       "kind": "community-post"
     },
     {
@@ -208,7 +208,7 @@
       "kind": "community-reply"
     }
   ],
-  "postCount": 3,
+  "postCount": 1,
   "posts": [
     {
       "id": "2136964547210612890",
@@ -228,44 +228,6 @@
       "kind": "community-reply",
       "conversationRoot": "Montra wrapped: a collection of our first few moments on @Enter_Elysium as we wrap up 2026.\n\nIt has been an honor carrying out our mission standing with our creators and traders to support and build the infrastructure and application space ",
       "conversationRootUrl": "https://x.com/MontraXYZ/status/2135819676194050142",
-      "firstSeenAt": "2026-12-27T00:02:15.831Z"
-    },
-    {
-      "id": "2136874779290599789",
-      "url": "https://x.com/hylqfi/status/2136874779290599789",
-      "text": "One terminal for @Enter_Elysium liquidity.\n\n• Markets: every @Uniswap v4 and v3 pool, read from the chain • Swap: any token, from your own wallet • Pools: add liquidity and pick your range on the price chart • Vaults: one deposit, fees compound on their own • Portfolio: your balances and positions in one view • Optimizer: compare ranges before you commit • Intelligence: what moved in the last 24 hours • Rewards: points for HYPE/HYLQ liquidity providers • Airdrop: $5,000 for the first 1,000 whitelist members • API: the same data for apps, bots and AI agents\n\nHYLQ",
-      "author": "Hylq",
-      "handle": "hylqfi",
-      "avatar": "https://pbs.twimg.com/profile_images/2136527141537816576/lO3lJfGF_200x200.png",
-      "createdAt": "2026-12-26T17:20:23.000Z",
-      "likes": 0,
-      "reposts": 0,
-      "replies": 1,
-      "views": 97,
-      "query": "community author @hylqfi",
-      "source": "FxTwitter / FxEmbed",
-      "retrievedAt": "2026-12-27T00:02:15.831Z",
-      "kind": "community-post",
-      "discoverySource": "community-author-timeline",
-      "firstSeenAt": "2026-12-27T00:02:15.831Z"
-    },
-    {
-      "id": "2136854555484680251",
-      "url": "https://x.com/hylqfi/status/2136854555484680251",
-      "text": "Today @hylqfi is connected to AI agents. http://hylq.fi/terminal/api\n\nAsk an assistant about a pool on @Enter_Elysium and it will usually guess, or tell you it cannot see the chain. The data exists. The model just has no way to reach it.\n\nNow it does.\n\nHere is how it works. Our indexer reads every block on @Enter_Elysium and keeps every @Uniswap v4 and v3 pool up to date, about ten seconds behind the chain. That data was already open as a plain API. The same data now sits behind an MCP server at http://hylq.fi/api/mcp.\n\nAdd that one address to any assistant that speaks MCP and it gets seven tools: chain status, pools, a single pool in full, tokens, a wallet's positions, vaults and a live swap quote.\n\nThen you just ask. \"What are the top pools on Elysium right now?\" The assistant picks the right tool, calls $HYLQ, and answers with numbers read from the chain seconds ago. Ask \"how much $USDC for 1 hyperliquid:native?\" and it returns a real quote from Uniswap's own Quoter, not an estimate.\n\nIf your stack does not use MCP, there is an OpenAPI file for GPT actions and code generators, and an llms.txt so a model that lands on http://hylq.fi knows what to do.\n\nIt needs no key and no sign-",
-      "author": "Hylq",
-      "handle": "hylqfi",
-      "avatar": "https://pbs.twimg.com/profile_images/2136527141537816576/lO3lJfGF_200x200.png",
-      "createdAt": "2026-12-26T16:00:01.000Z",
-      "likes": 0,
-      "reposts": 2,
-      "replies": 4,
-      "views": 126,
-      "query": "community author @hylqfi",
-      "source": "FxTwitter / FxEmbed",
-      "retrievedAt": "2026-12-27T00:02:15.831Z",
-      "kind": "community-post",
-      "discoverySource": "community-author-timeline",
       "firstSeenAt": "2026-12-27T00:02:15.831Z"
     }
   ],

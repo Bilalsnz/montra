@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "source": "Parallel/Exa public web indexes + FxTwitter public syndication",
-  "retrievedAt": "2026-12-29T17:56:51.638Z",
+  "retrievedAt": "2026-12-29T21:33:19.684Z",
   "windowHours": 72,
   "status": "partial",
   "scanMode": "keyword-discovery",
@@ -20,7 +20,7 @@
     "montra-core: exa: no indexed X status URLs",
     "montra-markets: exa: no indexed X status URLs",
     "montra-community: exa: no indexed X status URLs",
-    "api.fxtwitter.com returned HTTP 500: Internal Server Error"
+    "api.fxtwitter.com returned HTTP 404: Not Found"
   ],
   "keywordHitCount": 20,
   "keywordPostCount": 0,
@@ -65,11 +65,11 @@
     },
     {
       "query": "elysium-ecosystem",
-      "originalUrl": "https://x.com/elysium_index/status/2126713261441552421",
-      "parsedId": "2126713261441552421",
+      "originalUrl": "https://x.com/ElysiumIndex/status/2130367998145991047",
+      "parsedId": "2130367998145991047",
       "outcome": "outside_72h_window",
-      "normalizedId": "2126713261441552421",
-      "createdAt": "2026-11-28T16:22:08.000Z",
+      "normalizedId": "2130367998145991047",
+      "createdAt": "2026-12-08T18:24:45.000Z",
       "kind": "community-post"
     },
     {
@@ -83,20 +83,20 @@
     },
     {
       "query": "elysium-ecosystem",
-      "originalUrl": "https://x.com/ElysiumIndex/status/2128238106943918106",
-      "parsedId": "2128238106943918106",
+      "originalUrl": "https://x.com/elysium_index/status/2126713261441552421",
+      "parsedId": "2126713261441552421",
       "outcome": "outside_72h_window",
-      "normalizedId": "2128238106943918106",
-      "createdAt": "2026-12-02T21:21:20.000Z",
+      "normalizedId": "2126713261441552421",
+      "createdAt": "2026-11-28T16:22:08.000Z",
       "kind": "community-post"
     },
     {
       "query": "elysium-ecosystem",
-      "originalUrl": "https://x.com/ElysiumIndex/status/2130367998145991047",
-      "parsedId": "2130367998145991047",
+      "originalUrl": "https://x.com/ElysiumDaily/status/2128655528087753206",
+      "parsedId": "2128655528087753206",
       "outcome": "outside_72h_window",
-      "normalizedId": "2130367998145991047",
-      "createdAt": "2026-12-08T18:24:45.000Z",
+      "normalizedId": "2128655528087753206",
+      "createdAt": "2026-12-04T01:00:01.000Z",
       "kind": "community-post"
     },
     {
@@ -238,20 +238,6 @@
       "outcome": "hydrated",
       "normalizedId": "2136964547210612890",
       "createdAt": "2026-12-26T23:17:05.000Z"
-    },
-    {
-      "id": "2136874779290599789",
-      "url": "https://x.com/hylqfi/status/2136874779290599789",
-      "outcome": "hydrated",
-      "normalizedId": "2136874779290599789",
-      "createdAt": "2026-12-26T17:20:23.000Z"
-    },
-    {
-      "id": "2136854555484680251",
-      "url": "https://x.com/hylqfi/status/2136854555484680251",
-      "outcome": "hydrated",
-      "normalizedId": "2136854555484680251",
-      "createdAt": "2026-12-26T16:00:01.000Z"
     }
   ]
 }

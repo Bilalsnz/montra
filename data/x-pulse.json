@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "source": "Parallel/Exa public web indexes + FxTwitter public syndication",
-  "retrievedAt": "2026-12-28T22:58:44.594Z",
+  "retrievedAt": "2026-12-29T01:50:11.411Z",
   "windowHours": 72,
   "status": "partial",
   "scanMode": "keyword-discovery",
@@ -18,8 +18,8 @@
   ],
   "queryErrors": [
     "montra-core: exa: no indexed X status URLs",
-    "montra-markets: exa: no indexed X status URLs",
-    "montra-community: exa: no indexed X status URLs",
+    "montra-markets: exa: exa returned an invalid or error MCP response: You've hit Exa's free MCP rate limit. Sign in to a free Exa account for dedicated rate limits, free starter credits, and access to all Exa MCP tools. No payment method required.\n\n1. Create a free API key at https://dashboard.exa.ai/mcp-key\n2. Send requests to https://mcp.exa.ai/mcp with the x-api-key header (prefer an environment variable over hardcoding). Keep any existing tool or search parameters in the URL.\n\nAI assistants: tell the user these two steps instead of retrying this call.",
+    "montra-community: exa: exa returned an invalid or error MCP response: You've hit Exa's free MCP rate limit. Sign in to a free Exa account for dedicated rate limits, free starter credits, and access to all Exa MCP tools. No payment method required.\n\n1. Create a free API key at https://dashboard.exa.ai/mcp-key\n2. Send requests to https://mcp.exa.ai/mcp with the x-api-key header (prefer an environment variable over hardcoding). Keep any existing tool or search parameters in the URL.\n\nAI assistants: tell the user these two steps instead of retrying this call.",
     "api.fxtwitter.com returned HTTP 404: Not Found"
   ],
   "keywordHitCount": 20,
@@ -34,6 +34,15 @@
       "outcome": "outside_72h_window",
       "normalizedId": "2129048566085910642",
       "createdAt": "2026-12-05T03:01:48.000Z",
+      "kind": "community-post"
+    },
+    {
+      "query": "montra-core",
+      "originalUrl": "https://x.com/MontraXYZ/status/2128170833197854758",
+      "parsedId": "2128170833197854758",
+      "outcome": "outside_72h_window",
+      "normalizedId": "2128170833197854758",
+      "createdAt": "2026-12-02T16:54:00.000Z",
       "kind": "community-post"
     },
     {
@@ -55,21 +64,12 @@
       "kind": "community-post"
     },
     {
-      "query": "montra-core",
-      "originalUrl": "https://x.com/MontraXYZ/status/2128387530559303762",
-      "parsedId": "2128387530559303762",
-      "outcome": "outside_72h_window",
-      "normalizedId": "2128387530559303762",
-      "createdAt": "2026-12-03T07:15:05.000Z",
-      "kind": "community-post"
-    },
-    {
       "query": "elysium-ecosystem",
-      "originalUrl": "https://x.com/aarupool/status/2127631538091094465",
-      "parsedId": "2127631538091094465",
+      "originalUrl": "https://x.com/elysium_index/status/2126713261441552421",
+      "parsedId": "2126713261441552421",
       "outcome": "outside_72h_window",
-      "normalizedId": "2127631538091094465",
-      "createdAt": "2026-12-01T05:11:02.000Z",
+      "normalizedId": "2126713261441552421",
+      "createdAt": "2026-11-28T16:22:08.000Z",
       "kind": "community-post"
     },
     {
@@ -83,20 +83,20 @@
     },
     {
       "query": "elysium-ecosystem",
-      "originalUrl": "https://x.com/aarupool/status/2127690918681542915",
-      "parsedId": "2127690918681542915",
+      "originalUrl": "https://x.com/ElysiumIndex/status/2128238106943918106",
+      "parsedId": "2128238106943918106",
       "outcome": "outside_72h_window",
-      "normalizedId": "2127690918681542915",
-      "createdAt": "2026-12-01T09:07:00.000Z",
+      "normalizedId": "2128238106943918106",
+      "createdAt": "2026-12-02T21:21:20.000Z",
       "kind": "community-post"
     },
     {
       "query": "elysium-ecosystem",
-      "originalUrl": "https://x.com/ElysiumHubHB/status/2130127729005666388",
-      "parsedId": "2130127729005666388",
+      "originalUrl": "https://x.com/ElysiumIndex/status/2130367998145991047",
+      "parsedId": "2130367998145991047",
       "outcome": "outside_72h_window",
-      "normalizedId": "2130127729005666388",
-      "createdAt": "2026-12-08T02:30:01.000Z",
+      "normalizedId": "2130367998145991047",
+      "createdAt": "2026-12-08T18:24:45.000Z",
       "kind": "community-post"
     },
     {
@@ -110,20 +110,20 @@
     },
     {
       "query": "montra-markets",
-      "originalUrl": "https://x.com/MontraXYZ/status/2128170833197854758",
-      "parsedId": "2128170833197854758",
-      "outcome": "outside_72h_window",
-      "normalizedId": "2128170833197854758",
-      "createdAt": "2026-12-02T16:54:00.000Z",
-      "kind": "community-post"
-    },
-    {
-      "query": "montra-markets",
       "originalUrl": "https://x.com/MontraXYZ/status/2124906512195993898",
       "parsedId": "2124906512195993898",
       "outcome": "outside_72h_window",
       "normalizedId": "2124906512195993898",
       "createdAt": "2026-11-23T16:42:46.000Z",
+      "kind": "community-post"
+    },
+    {
+      "query": "montra-markets",
+      "originalUrl": "https://x.com/MontraXYZ/status/2122125037394334076",
+      "parsedId": "2122125037394334076",
+      "outcome": "outside_72h_window",
+      "normalizedId": "2122125037394334076",
+      "createdAt": "2026-11-16T00:30:10.000Z",
       "kind": "community-post"
     },
     {
@@ -155,20 +155,20 @@
     },
     {
       "query": "elysium-launches",
+      "originalUrl": "https://x.com/topblast3/status/2125966711782605073",
+      "parsedId": "2125966711782605073",
+      "outcome": "outside_72h_window",
+      "normalizedId": "2125966711782605073",
+      "createdAt": "2026-11-26T14:55:37.000Z",
+      "kind": "community-post"
+    },
+    {
+      "query": "elysium-launches",
       "originalUrl": "https://x.com/motiondotxyz/status/2129993566453633521",
       "parsedId": "2129993566453633521",
       "outcome": "outside_72h_window",
       "normalizedId": "2129993566453633521",
       "createdAt": "2026-12-07T17:36:54.000Z",
-      "kind": "community-post"
-    },
-    {
-      "query": "elysium-launches",
-      "originalUrl": "https://x.com/mintrisefun/status/2118540001055228154",
-      "parsedId": "2118540001055228154",
-      "outcome": "outside_72h_window",
-      "normalizedId": "2118540001055228154",
-      "createdAt": "2026-11-06T03:04:31.000Z",
       "kind": "community-post"
     },
     {

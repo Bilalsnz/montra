@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "lastAttemptAt": "2026-12-31T15:44:34.747Z",
+  "lastAttemptAt": "2026-12-31T17:52:18.966Z",
   "lastSuccessAt": null,
   "status": "partial",
   "scanMode": "keyword-discovery",
-  "snapshotRetrievedAt": "2026-12-31T15:44:34.748Z",
+  "snapshotRetrievedAt": "2026-12-31T17:52:18.966Z",
   "postCount": 0,
   "channels": {
     "keyword": {
@@ -125,15 +125,6 @@
         },
         {
           "query": "elysium-launches",
-          "originalUrl": "https://x.com/topblast3/status/2130691252727476591",
-          "parsedId": "2130691252727476591",
-          "outcome": "outside_72h_window",
-          "normalizedId": "2130691252727476591",
-          "createdAt": "2026-12-09T15:49:15.000Z",
-          "kind": "community-post"
-        },
-        {
-          "query": "elysium-launches",
           "originalUrl": "https://x.com/topblast3/status/2130879014180962575",
           "parsedId": "2130879014180962575",
           "outcome": "outside_72h_window",
@@ -152,11 +143,29 @@
         },
         {
           "query": "elysium-launches",
-          "originalUrl": "https://x.com/ElyOrbit/status/2118221057152758136",
-          "parsedId": "2118221057152758136",
+          "originalUrl": "https://x.com/motiondotxyz/status/2129993566453633521",
+          "parsedId": "2129993566453633521",
           "outcome": "outside_72h_window",
-          "normalizedId": "2118221057152758136",
-          "createdAt": "2026-11-05T05:57:09.000Z",
+          "normalizedId": "2129993566453633521",
+          "createdAt": "2026-12-07T17:36:54.000Z",
+          "kind": "community-post"
+        },
+        {
+          "query": "elysium-launches",
+          "originalUrl": "https://x.com/mintrisefun/status/2118540001055228154",
+          "parsedId": "2118540001055228154",
+          "outcome": "outside_72h_window",
+          "normalizedId": "2118540001055228154",
+          "createdAt": "2026-11-06T03:04:31.000Z",
+          "kind": "community-post"
+        },
+        {
+          "query": "montra-community",
+          "originalUrl": "https://x.com/MontraXYZ/status/2110450949118480844",
+          "parsedId": "2110450949118480844",
+          "outcome": "outside_72h_window",
+          "normalizedId": "2110450949118480844",
+          "createdAt": "2026-10-14T19:21:31.000Z",
           "kind": "community-post"
         },
         {
@@ -167,15 +176,6 @@
           "normalizedId": "2132170246198850028",
           "createdAt": "2026-12-13T17:46:15.000Z",
           "kind": "community-reply"
-        },
-        {
-          "query": "montra-community",
-          "originalUrl": "https://x.com/MontraXYZ/status/2110450949118480844",
-          "parsedId": "2110450949118480844",
-          "outcome": "outside_72h_window",
-          "normalizedId": "2110450949118480844",
-          "createdAt": "2026-10-14T19:21:31.000Z",
-          "kind": "community-post"
         },
         {
           "query": "montra-community",

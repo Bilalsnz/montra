@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "lastAttemptAt": "2027-01-02T07:08:04.121Z",
+  "lastAttemptAt": "2027-01-02T10:16:23.315Z",
   "lastSuccessAt": null,
   "status": "partial",
   "scanMode": "keyword-discovery",
-  "snapshotRetrievedAt": "2027-01-02T07:08:04.122Z",
+  "snapshotRetrievedAt": "2027-01-02T10:16:23.316Z",
   "postCount": 0,
   "channels": {
     "keyword": {
       "candidates": 19,
       "hydrated": 0,
-      "hydrationFailures": 1,
-      "dead404": 1,
+      "hydrationFailures": 3,
+      "dead404": 2,
       "storedPosts": 0,
       "newPosts": 0,
       "candidateDetails": [
@@ -44,12 +44,12 @@
         },
         {
           "query": "montra-core",
-          "originalUrl": "https://x.com/Drallio/status/2139060623074070712",
-          "parsedId": "2139060623074070712",
-          "outcome": "excluded_reply",
-          "normalizedId": "2139060623074070712",
-          "createdAt": "2027-01-01T18:06:09.000Z",
-          "kind": "community-reply"
+          "originalUrl": "https://x.com/MontraXYZ/status/2126752937204457919",
+          "parsedId": "2126752937204457919",
+          "outcome": "outside_72h_window",
+          "normalizedId": "2126752937204457919",
+          "createdAt": "2026-11-28T18:59:48.000Z",
+          "kind": "community-post"
         },
         {
           "query": "elysium-ecosystem",
@@ -81,12 +81,22 @@
         },
         {
           "query": "elysium-ecosystem",
-          "originalUrl": "https://x.com/CoinLaunchSpace/status/2117617809114968336",
-          "parsedId": "2117617809114968336",
-          "outcome": "outside_72h_window",
-          "normalizedId": "2117617809114968336",
-          "createdAt": "2026-11-03T14:00:03.000Z",
-          "kind": "community-post"
+          "originalUrl": "https://x.com/0xSlyth/status/2114590081449402374",
+          "parsedId": "2114590081449402374",
+          "outcome": "request_failed",
+          "error": "api.fxtwitter.com returned HTTP 404: Not Found",
+          "httpStatus": 404,
+          "responseMessage": "Not Found",
+          "responseBody": "{\"status\":{\"type\":\"tombstone\",\"provider\":\"twitter\",\"reason\":\"suspended\",\"message\":\"This post is from a suspended account\",\"id\":\"2114590081449402374\",\"url\":\"https://x.com/i/status/2114590081449402374\"},\"thread\":null,\"author\":null,\"code\":404}"
+        },
+        {
+          "query": "montra-markets",
+          "originalUrl": "https://x.com/Drallio/status/2139060623074070712",
+          "parsedId": "2139060623074070712",
+          "outcome": "excluded_reply",
+          "normalizedId": "2139060623074070712",
+          "createdAt": "2027-01-01T18:06:09.000Z",
+          "kind": "community-reply"
         },
         {
           "query": "montra-markets",
@@ -117,20 +127,20 @@
         },
         {
           "query": "elysium-launches",
-          "originalUrl": "https://x.com/topblast3/status/2125966711782605073",
-          "parsedId": "2125966711782605073",
-          "outcome": "outside_72h_window",
-          "normalizedId": "2125966711782605073",
-          "createdAt": "2026-11-26T14:55:37.000Z",
-          "kind": "community-post"
-        },
-        {
-          "query": "elysium-launches",
           "originalUrl": "https://x.com/mintrisefun/status/2118540001055228154",
           "parsedId": "2118540001055228154",
           "outcome": "outside_72h_window",
           "normalizedId": "2118540001055228154",
           "createdAt": "2026-11-06T03:04:31.000Z",
+          "kind": "community-post"
+        },
+        {
+          "query": "elysium-launches",
+          "originalUrl": "https://x.com/Uniswap/status/2123072548124655858",
+          "parsedId": "2123072548124655858",
+          "outcome": "outside_72h_window",
+          "normalizedId": "2123072548124655858",
+          "createdAt": "2026-11-18T15:15:14.000Z",
           "kind": "community-post"
         },
         {
@@ -144,12 +154,13 @@
         },
         {
           "query": "elysium-launches",
-          "originalUrl": "https://x.com/Uniswap/status/2123072548124655858",
-          "parsedId": "2123072548124655858",
-          "outcome": "outside_72h_window",
-          "normalizedId": "2123072548124655858",
-          "createdAt": "2026-11-18T15:15:14.000Z",
-          "kind": "community-post"
+          "originalUrl": "https://x.com/Elytypess/status/2119834009999905269",
+          "parsedId": "2119834009999905269",
+          "outcome": "request_failed",
+          "error": "api.fxtwitter.com returned HTTP 404: Not Found",
+          "httpStatus": 404,
+          "responseMessage": "Not Found",
+          "responseBody": "{\"status\":null,\"thread\":null,\"author\":null,\"code\":404}"
         },
         {
           "query": "montra-community",
@@ -177,15 +188,6 @@
           "normalizedId": "2127677329296195988",
           "createdAt": "2026-12-01T08:13:00.000Z",
           "kind": "community-post"
-        },
-        {
-          "query": "montra-community",
-          "originalUrl": "https://x.com/i_am_vickyd/status/2127677331322155111",
-          "parsedId": "2127677331322155111",
-          "outcome": "outside_72h_window",
-          "normalizedId": "2127677331322155111",
-          "createdAt": "2026-12-01T08:13:00.000Z",
-          "kind": "community-reply"
         }
       ]
     },
@@ -196,11 +198,11 @@
   "errors": [
     "montra-core: exa: no indexed X status URLs",
     "elysium-ecosystem: exa: no indexed X status URLs",
-    "elysium-ecosystem: 1 post hydration failures (first: api.fxtwitter.com returned HTTP 404: Not Found).",
+    "elysium-ecosystem: 2 post hydration failures (first: api.fxtwitter.com returned HTTP 404: Not Found).",
     "montra-markets: exa: no indexed X status URLs",
     "elysium-launches: exa: no indexed X status URLs",
-    "montra-community: exa: exa returned an invalid or error MCP response: You've hit Exa's free MCP rate limit. Sign in to a free Exa account for dedicated rate limits, free starter credits, and access to all Exa MCP tools. No payment method required.\n\n1. Create a free API key at https://dashboard.exa.ai/mcp-key\n2. Send requests to https://mcp.exa.ai/mcp with the x-api-key header (prefer an environment variable over hardcoding). Keep any existing tool or search parameters in the URL.\n\nAI assistants: tell the user these two steps instead of retrying this call.",
-    "api.fxtwitter.com returned HTTP 500: Internal Server Error"
+    "elysium-launches: 1 post hydration failures (first: api.fxtwitter.com returned HTTP 404: Not Found).",
+    "montra-community: exa: no indexed X status URLs"
   ],
   "controlTest": []
 }

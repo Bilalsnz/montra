@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "lastAttemptAt": "2027-01-02T00:11:08.582Z",
+  "lastAttemptAt": "2027-01-02T02:42:33.162Z",
   "lastSuccessAt": null,
   "status": "partial",
   "scanMode": "keyword-discovery",
-  "snapshotRetrievedAt": "2027-01-02T00:11:08.583Z",
+  "snapshotRetrievedAt": "2027-01-02T02:42:33.163Z",
   "postCount": 0,
   "channels": {
     "keyword": {
       "candidates": 19,
       "hydrated": 0,
       "hydrationFailures": 2,
-      "dead404": 2,
+      "dead404": 1,
       "storedPosts": 0,
       "newPosts": 0,
       "candidateDetails": [
@@ -127,6 +127,15 @@
         },
         {
           "query": "elysium-launches",
+          "originalUrl": "https://x.com/genesysELY/status/2127422911262892537",
+          "parsedId": "2127422911262892537",
+          "outcome": "outside_72h_window",
+          "normalizedId": "2127422911262892537",
+          "createdAt": "2026-11-30T15:22:02.000Z",
+          "kind": "community-post"
+        },
+        {
+          "query": "elysium-launches",
           "originalUrl": "https://x.com/topblast3/status/2125966711782605073",
           "parsedId": "2125966711782605073",
           "outcome": "outside_72h_window",
@@ -150,15 +159,6 @@
           "outcome": "outside_72h_window",
           "normalizedId": "2123072548124655858",
           "createdAt": "2026-11-18T15:15:14.000Z",
-          "kind": "community-post"
-        },
-        {
-          "query": "elysium-launches",
-          "originalUrl": "https://x.com/motiondotxyz/status/2129993566453633521",
-          "parsedId": "2129993566453633521",
-          "outcome": "outside_72h_window",
-          "normalizedId": "2129993566453633521",
-          "createdAt": "2026-12-07T17:36:54.000Z",
           "kind": "community-post"
         },
         {
@@ -199,9 +199,8 @@
     "elysium-ecosystem: exa: no indexed X status URLs",
     "elysium-ecosystem: 2 post hydration failures (first: api.fxtwitter.com returned HTTP 404: Not Found).",
     "montra-markets: exa: no indexed X status URLs",
-    "elysium-launches: exa: exa returned an invalid or error MCP response: You've hit Exa's free MCP rate limit. Sign in to a free Exa account for dedicated rate limits, free starter credits, and access to all Exa MCP tools. No payment method required.\n\n1. Create a free API key at https://dashboard.exa.ai/mcp-key\n2. Send requests to https://mcp.exa.ai/mcp with the x-api-key header (prefer an environment variable over hardcoding). Keep any existing tool or search parameters in the URL.\n\nAI assistants: tell the user these two steps instead of retrying this call.",
-    "montra-community: exa: exa returned an invalid or error MCP response: You've hit Exa's free MCP rate limit. Sign in to a free Exa account for dedicated rate limits, free starter credits, and access to all Exa MCP tools. No payment method required.\n\n1. Create a free API key at https://dashboard.exa.ai/mcp-key\n2. Send requests to https://mcp.exa.ai/mcp with the x-api-key header (prefer an environment variable over hardcoding). Keep any existing tool or search parameters in the URL.\n\nAI assistants: tell the user these two steps instead of retrying this call.",
-    "api.fxtwitter.com returned HTTP 404: Not Found"
+    "montra-community: exa: no indexed X status URLs",
+    "api.fxtwitter.com returned HTTP 500: Internal Server Error"
   ],
   "controlTest": []
 }

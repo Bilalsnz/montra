@@ -47,8 +47,8 @@
         "sourceUrl": "https://montramarkets.xyz/airdrop",
         "rulesVersion": null,
         "fetchedAt": null,
-        "attemptedAt": "2027-01-01T20:04:18.715Z",
-        "error": "Airdrop page fetched, but no rules version could be extracted. Season 2 is retained as live based on the currently tracked campaign status; current rules version remains unverified."
+        "attemptedAt": "2027-01-02T06:47:39.203Z",
+        "error": "Airdrop page fetched, but no rules version could be extracted."
       }
     },
     {
@@ -97,7 +97,7 @@
     "sourceUrl": "https://montramarkets.xyz/airdrop",
     "rulesVersion": null,
     "fetchedAt": null,
-    "attemptedAt": "2027-01-01T20:04:18.715Z",
+    "attemptedAt": "2027-01-02T06:47:39.203Z",
     "error": "Airdrop page fetched, but no rules version could be extracted."
   }
 }

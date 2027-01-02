@@ -1,29 +1,29 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-24",
+  "updatedAt": "2027-01-02",
   "campaigns": [
     {
       "id": "montra-holidays-2026",
       "ecosystem": "Montra",
-      "status": "live",
+      "status": "ended",
       "type": "HOLIDAY ECOSYSTEM COMPETITION",
       "title": "Montra Holidays · $15,000 Prize Pool",
-      "description": "Announced by Montra on 18 December 2026. Three competition tracks: Trading, Launch and Builders. Prizes are paid in mYIELD, representing $15,000 of MONTRA and top Montra tokens bought by the treasury. The programme is scheduled to end and pay out on 25 December. Check the official page for category rules and eligibility; no entry cost or trading requirement is assumed here.",
-      "requirement": "Choose Trading, Launch or Builders · verify category rules",
+      "description": "Announced by Montra on 18 December 2026. The three competition tracks were Trading, Launch and Builders, with prizes paid in mYIELD. The programme was scheduled to end and pay out on 25 December 2026. Retained here as a completed campaign for historical reference.",
+      "requirement": "Historical record · programme scheduled to end Dec 25, 2026",
       "endDate": "2026-12-25",
       "url": "https://montramarkets.xyz/holidays",
-      "cta": "View holiday programme",
+      "cta": "View programme",
       "tags": [
         "$15K prize pool",
         "3 competition tracks",
-        "Payout · Dec 25",
+        "Ended · Dec 25",
         "Paid in mYIELD"
       ],
       "sourceCheck": {
         "status": "announcement",
         "sourceUrl": "https://x.com/MontraXYZ",
         "fetchedAt": "2026-12-18",
-        "note": "Official Montra announcement dated 18 Dec 2026; detailed category rules should be checked on the programme page."
+        "note": "Official Montra announcement dated 18 Dec 2026; the announced programme end/payout date was 25 Dec 2026."
       }
     },
     {
@@ -32,7 +32,7 @@
       "status": "live",
       "type": "POINTS & AIRDROP SEASON",
       "title": "Montra Airdrop · Season 2",
-      "description": "Season 2 is the current post-launch activity period. Montra describes a 25% MONTRA airdrop allocation across five parts; the early-adopters' 5% allocation is split between Season 1 and Season 2. Season 1 closed on 10 November 2026 at $MONTRA launch. Season 2 participation is subject to the current published rules, review and anti-abuse controls.",
+      "description": "Season 2 is the current post-launch activity period. Montra describes a 25% MONTRA airdrop allocation across five parts; the early-adopters' 5% allocation is split between Season 1 and Season 2. Season 1 closed on 10 November 2026 at $MONTRA launch. Season 2 participation is subject to the current published rules, review and anti-abuse controls. No end date is currently confirmed in this tracker.",
       "requirement": "Trade, launch or create qualifying ecosystem contributions",
       "endDate": null,
       "url": "https://montramarkets.xyz/airdrop",
@@ -48,42 +48,48 @@
         "rulesVersion": null,
         "fetchedAt": null,
         "attemptedAt": "2027-01-01T20:04:18.715Z",
-        "error": "Airdrop page fetched, but no rules version could be extracted."
+        "error": "Airdrop page fetched, but no rules version could be extracted. Season 2 is retained as live based on the currently tracked campaign status; current rules version remains unverified."
       }
     },
     {
       "id": "markets-competition",
       "ecosystem": "Elysium",
-      "status": "live",
+      "status": "ended",
       "type": "TRADING COMPETITION",
       "title": "Markets.xyz · $50,000 Trading Competition",
-      "description": "Markets.xyz announced a $50,000 competition for 100 traders by volume, split across web ($25,000) and mobile ($25,000) leaderboards. The published entry steps are a $100 deposit, 10 trades and $50,000 trading volume. Trading involves financial risk; do not trade just to chase a prize.",
-      "requirement": "Deposit $100 · 10 trades · $50K volume",
+      "description": "Markets.xyz announced a $50,000 competition for 100 traders by volume, split across web ($25,000) and mobile ($25,000) leaderboards. Published entry steps were a $100 deposit, 10 trades and $50,000 trading volume. The competition end date was 20 December 2026. Retained here as a completed campaign for historical reference.",
+      "requirement": "Historical record · ended Dec 20, 2026",
       "endDate": "2026-12-20",
       "url": "https://markets.xyz/tournaments",
-      "cta": "View leaderboards",
+      "cta": "View tournament page",
       "tags": [
         "$50K prize pool",
         "Web + mobile",
-        "Ends Dec 20"
+        "Ended · Dec 20"
       ]
     },
     {
       "id": "montra-composites-builders",
       "ecosystem": "Montra",
-      "status": "announced",
+      "status": "ended",
       "type": "BUILDER COMPETITION",
       "title": "Montra Composites · $10,000 Builder Competition",
-      "description": "Montra announced a $10,000 competition for builders creating Composites. The announcement said more information was coming; detailed rules, entry requirements and dates were not yet published in the source checked. Listed as announced, not confirmed open for submissions.",
-      "requirement": "Watch for official rules and submission details",
-      "endDate": null,
+      "description": "Montra's $10,000 Composites Builder Competition ended on 28 December 2026. Retained as a completed campaign for historical reference; it is no longer an active opportunity.",
+      "requirement": "Historical record · ended Dec 28, 2026",
+      "endDate": "2026-12-28",
       "url": "https://composites.montramarkets.xyz/",
       "cta": "Explore Composites",
       "tags": [
-        "$10K announced",
-        "Builder opportunity",
-        "Details pending"
-      ]
+        "$10K prize pool",
+        "Builder competition",
+        "Ended · Dec 28"
+      ],
+      "sourceCheck": {
+        "status": "user_reported",
+        "sourceUrl": "https://composites.montramarkets.xyz/",
+        "fetchedAt": "2027-01-02",
+        "note": "End date of 28 December 2026 supplied by the project owner in this conversation; official archived completion notice not independently verified."
+      }
     }
   ],
   "sourceCheck": {
